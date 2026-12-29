@@ -1,33 +1,39 @@
 /**
- *      ACSL 2022-2023 - Contest 4 - Targets - Senior Division
- *
+ * ACSL 2022-2023 - Contest 4 - Targets - Senior Division
  */
 
-#include <bits/stdc++.h>
+#include <array>
+#include <cstddef>
+#include <iostream>
+#include <sstream>
+#include <string>
+#include <vector>
 
-using namespace std;
+namespace {
 
-int dr[8] = {0, -1, 0, 1, -1, -1, 1, 1};
-int dc[8] = {-1, 0, 1, 0, -1, 1, 1, -1};
-char dir[8] = {'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'};
+constexpr std::array<int, 8> kDr = {0, -1, 0, 1, -1, -1, 1, 1};
+constexpr std::array<int, 8> kDc = {-1, 0, 1, 0, -1, 1, 1, -1};
 
-void updateBoard(vector<vector<bool>>& grid, int size, int row, int col, int d)
-{
+void update_board(
+    std::vector<std::vector<bool>>& grid,
+    int size,
+    int row,
+    int col,
+    int direction
+) {
     int sr = row;
     int sc = col;
-
-    while (sr >= 0 && sr < size && sc >= 0 && sc < size)
-    {
-        if (grid[sr][sc])
-        {
-            grid[sr][sc] = false;
+    while (sr >= 0 && sr < size && sc >= 0 && sc < size) {
+        if (grid[static_cast<std::size_t>(sr)][static_cast<std::size_t>(sc)]) {
+            grid[static_cast<std::size_t>(sr)][static_cast<std::size_t>(sc)] = false;
             break;
         }
-
-        sr += dr[d];
-        sc += dc[d];
+        sr += kDr[static_cast<std::size_t>(direction)];
+        sc += kDc[static_cast<std::size_t>(direction)];
     }
 }
+
+}  // namespace
 
 /*
  * Complete the 'missingArrow' function below.
@@ -39,100 +45,120 @@ void updateBoard(vector<vector<bool>>& grid, int size, int row, int col, int d)
  *  3. STRING numbers
  *  4. STRING arrows
  */
-string missingArrow(int size, string targets, string numbers, string arrows)
-{
-    vector<vector<bool>> grid(size, vector<bool>(size, false));
+std::string missing_arrow(
+    int size,
+    const std::string& targets,
+    const std::string& numbers,
+    const std::string& arrows
+) {
+    std::vector<std::vector<bool>> grid(
+        static_cast<std::size_t>(size),
+        std::vector<bool>(static_cast<std::size_t>(size), false)
+    );
 
-    stringstream ss(targets);
-    string token;
-    while (getline(ss, token, ' '))
     {
-        int location = stoi(token);
-        int row = location / 10;
-        int col = location % 10;
-        grid[row][col] = true;
-    }
-
-    vector<int> rowCount(size, 0);
-    vector<int> colCount(size, 0);
-    for (int i = 0; i < size; i++)
-    {
-        rowCount[i] = numbers[i] - '0';
-        colCount[i] = numbers[i+size+1] -'0';
-    }
-
-    vector<vector<int>> board(size, vector<int>(size, -1));
-    
-    stringstream aa(arrows);
-    while (getline(aa, token, ' '))
-    {
-        int r = token[0] - '0';
-        int c = token[1] - '0';
-        int dir = token[2] - 'A';
-        board[r][c] = dir;
-    }
-
-    vector<int> rowSum(size, 0);
-    vector<int> colSum(size, 0);
-    for (int i = 0; i < size; i++)
-        for (int j = 0; j < size; j++)
-        {
-            if (board[i][j] >= 0)
-            {
-                rowSum[i]++;
-                colSum[j]++;
+        std::istringstream iss(targets);
+        std::string token;
+        while (iss >> token) {
+            const int number = std::stoi(token);
+            const int row = number / 10;
+            const int col = number % 10;
+            if (row >= 0 && row < size && col >= 0 && col < size) {
+                grid[static_cast<std::size_t>(row)][static_cast<std::size_t>(col)] = true;
             }
         }
+    }
+
+    std::vector<int> row_count(static_cast<std::size_t>(size), 0);
+    std::vector<int> col_count(static_cast<std::size_t>(size), 0);
+    for (int j = 0; j < size; ++j) {
+        row_count[static_cast<std::size_t>(j)] = numbers[static_cast<std::size_t>(j)] - '0';
+        col_count[static_cast<std::size_t>(j)] =
+            numbers[static_cast<std::size_t>(j + size + 1)] - '0';
+    }
+
+    std::vector<std::vector<int>> board(
+        static_cast<std::size_t>(size),
+        std::vector<int>(static_cast<std::size_t>(size), -1)
+    );
+
+    {
+        std::istringstream iss(arrows);
+        std::string token;
+        while (iss >> token) {
+            const int r = token[0] - '0';
+            const int c = token[1] - '0';
+            const int d = token[2] - 'A';
+            if (r >= 0 && r < size && c >= 0 && c < size) {
+                board[static_cast<std::size_t>(r)][static_cast<std::size_t>(c)] = d;
+            }
+        }
+    }
+
+    std::vector<int> row_sum(static_cast<std::size_t>(size), 0);
+    std::vector<int> col_sum(static_cast<std::size_t>(size), 0);
+    for (int r = 0; r < size; ++r) {
+        for (int c = 0; c < size; ++c) {
+            if (board[static_cast<std::size_t>(r)][static_cast<std::size_t>(c)] >= 0) {
+                ++row_sum[static_cast<std::size_t>(r)];
+                ++col_sum[static_cast<std::size_t>(c)];
+            }
+        }
+    }
 
     int row = -1;
     int col = -1;
-    for (int i = 0; i < size; i++)
-    {
-        if (rowSum[i] < rowCount[i])
-        {
-            row = i;
+    for (int k = 0; k < size; ++k) {
+        if (row_sum[static_cast<std::size_t>(k)] < row_count[static_cast<std::size_t>(k)]) {
+            row = k;
         }
-        if (colSum[i] < colCount[i])
-        {
-            col = i;
+        if (col_sum[static_cast<std::size_t>(k)] < col_count[static_cast<std::size_t>(k)]) {
+            col = k;
         }
     }
 
-    for (int i = 0; i < size; i++)
-        for (int j = 0; j < size; j++)
-        {
-            if (board[i][j] >= 0)
-            {
-                updateBoard(grid, size, i, j, board[i][j]);
+    for (int r = 0; r < size; ++r) {
+        for (int c = 0; c < size; ++c) {
+            const int d = board[static_cast<std::size_t>(r)][static_cast<std::size_t>(c)];
+            if (d >= 0) {
+                update_board(grid, size, r, c, d);
             }
         }
+    }
 
-    int d = -1;
-    for (int i = 0; i < 8; i++)
-    {
+    int direction = -1;
+    for (int k = 0; k < 8; ++k) {
         int sr = row;
         int sc = col;
-
-        while (sr >= 0 && sr < size && sc >= 0 && sc < size)
-        {
-            if (grid[sr][sc])
-            {
-                d = i;
+        while (sr >= 0 && sr < size && sc >= 0 && sc < size) {
+            if (grid[static_cast<std::size_t>(sr)][static_cast<std::size_t>(sc)]) {
+                direction = k;
                 break;
             }
-
-            sr += dr[i];
-            sc += dc[i];
+            sr += kDr[static_cast<std::size_t>(k)];
+            sc += kDc[static_cast<std::size_t>(k)];
+        }
+        if (direction != -1) {
+            break;
         }
     }
 
-    return to_string(row) + to_string(col) + dir[d];
+    if (row == -1 || col == -1 || direction == -1) {
+        return "";
+    }
+    return std::to_string(row) + std::to_string(col)
+         + static_cast<char>(direction + 'A');
 }
 
-int main()
-{
-    string input[10][4] = 
-    {
+int main() {
+    struct TestCase {
+        std::string size;
+        std::string targets;
+        std::string numbers;
+        std::string arrows;
+    };
+
+    const std::array<TestCase, 10> test_input = {{
         {"4", "02 11 20 21", "0103 1012", "13E 30B 33E"},
         {"6", "15 23 24 32 33 34 42 43 51", "401211 401211", "00G 20G 40G 53B 02G 03D 04G 35A"},
         {"6", "00 10 13 20 21 24 30 31 43 50 53", "420113 022124", "01H 02H 03H 04H 15H 14H 45A 51B 55E 52E"},
@@ -142,27 +168,27 @@ int main()
         {"6", "01 10 20 21 22 23 24 31 45 51", "310123 100441", "03A 04D 05H 13A 34A 43E 44E 53A 54F"},
         {"6", "11 12 13 30 35 41 42 43 45 51 52", "323102 422102", "00G 01G 02G 10G 15D 20D 22D 23G 31D 50C"},
         {"6", "11 20 22 31 32 33 40 42 44 50 51 53", "411132 231114", "00D 01D 04H 05H 15H 21D 30D 43A 45A 52A 55A"},
-        {"6", "05 11 20 21 22 23 33 42 43 52 53 54", "321312 401043", "00D 02H 04H 14H 15B 24H 34H 35H 40C 50C 55A"}
-    };
+        {"6", "05 11 20 21 22 23 33 42 43 52 53 54", "321312 401043", "00D 02H 04H 14H 15B 24H 34H 35H 40C 50C 55A"},
+    }};
 
-    string output[10] = 
-    {
-        "32E", "30C", "35H", "55E", "02D", "34D", "50B", "55A", "41H", "30F"
-    };
+    const std::array<std::string, 10> test_output = {{
+        "32E", "30C", "35H", "55E", "02D",
+        "34D", "50B", "55A", "41H", "30F",
+    }};
 
-    for (int i = 0; i < 10; i++)
-    {
-        string result = missingArrow(stoi(input[i][0]), input[i][1], input[i][2], input[i][3]);
-
-        if (output[i].compare(result) == 0) 
-        {
-            cout << "Test Case " << i << ": Passed!" << endl;
-        }
-        else 
-        {
-            cout << "Test Case " << i << ": Failed!" << endl;
-            cout << "Expected output: " << output[i] << endl;
-            cout << "Your output: " << result << endl;
+    for (std::size_t i = 0; i < test_input.size(); ++i) {
+        const std::string actual = missing_arrow(
+            std::stoi(test_input[i].size),
+            test_input[i].targets,
+            test_input[i].numbers,
+            test_input[i].arrows
+        );
+        if (actual == test_output[i]) {
+            std::cout << "Test Case " << i << ": Passed!\n";
+        } else {
+            std::cout << "Test Case " << i << ": Failed!\n";
+            std::cout << "Expected output: " << test_output[i] << '\n';
+            std::cout << "Your output: " << actual << '\n';
         }
     }
 
