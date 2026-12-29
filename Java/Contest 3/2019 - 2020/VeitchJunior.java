@@ -1,78 +1,57 @@
 /**
- *      ACSL 2019-2020 - Contest 3 - Veitch - Junior Division
- *
+ * ACSL 2019-2020 - Contest 3 - Veitch - Junior Division
  */
-
-import java.io.*;
-import java.lang.*;
-import java.util.*;
 
 public class VeitchJunior {
 
-    static String getBooleanExpression (String veitchDiagram) {
+    private record Pattern(int mask, String expression) {}
 
-        int[] masksInOrder = {
-                240, 15, 204, 102, 51, 153,
-                192, 96, 48, 12, 6, 3,
-                136, 68, 34, 17, 144, 9,
-                128, 64, 32, 16,
-                8, 4, 2, 1
-        };
-        String[] booleanExpressionsInOrder = {
-                "B", "~B", "A", "C", "~A", "~C",
-                "AB", "BC", "~AB", "A~B", "~BC", "~A~B",
-                "A~C", "AC", "~AC", "~A~C", "B~C", "~B~C",
-                "AB~C", "ABC", "~ABC", "~AB~C",
-                "A~B~C", "A~BC", "~A~BC", "~A~B~C"
-        };
+    private static final Pattern[] PATTERNS = {
+        new Pattern(240, "B"), new Pattern(15, "~B"), new Pattern(204, "A"),
+        new Pattern(102, "C"), new Pattern(51, "~A"), new Pattern(153, "~C"),
+        new Pattern(192, "AB"), new Pattern(96, "BC"), new Pattern(48, "~AB"),
+        new Pattern(12, "A~B"), new Pattern(6, "~BC"), new Pattern(3, "~A~B"),
+        new Pattern(136, "A~C"), new Pattern(68, "AC"), new Pattern(34, "~AC"),
+        new Pattern(17, "~A~C"), new Pattern(144, "B~C"), new Pattern(9, "~B~C"),
+        new Pattern(128, "AB~C"), new Pattern(64, "ABC"), new Pattern(32, "~ABC"),
+        new Pattern(16, "~AB~C"),
+        new Pattern(8, "A~B~C"), new Pattern(4, "A~BC"), new Pattern(2, "~A~BC"),
+        new Pattern(1, "~A~B~C")
+    };
 
+    static String getBooleanExpression(String veitchDiagram) {
         int number = Integer.parseInt(veitchDiagram, 16);
         StringBuilder sb = new StringBuilder();
 
-        for (int i = 0; i < booleanExpressionsInOrder.length; i++)
-        {
-            number = checkMatch(number, masksInOrder[i], booleanExpressionsInOrder[i], sb);
+        for (Pattern pattern : PATTERNS) {
+            if ((number & pattern.mask()) == pattern.mask()) {
+                if (!sb.isEmpty()) {
+                    sb.append('+');
+                }
+                sb.append(pattern.expression());
+                number -= pattern.mask();
+            }
         }
 
         return sb.toString();
     }
 
-    static int checkMatch (int number, int mask, String expression, StringBuilder sb) {
-
-        if ((number & mask) == mask) {
-            if (!sb.isEmpty()) {
-                sb.append("+");
-            }
-            sb.append(expression);
-
-            number -= mask;
-        }
-
-        return number;
-    }
-
-    public static void main (String [] args) {
-
+    public static void main(String[] args) {
         String[] input = {
-                "33", "3C", "94", "77", "95", "F0", "1D", "9D", "E9", "E7"
+            "33", "3C", "94", "77", "95", "F0", "1D", "9D", "E9", "E7"
         };
 
         String[] output = {
-                "~A", "~AB+A~B", "B~C+A~BC", "C+~A~C", "~A~C+AB~C+A~BC",
-                "B", "A~B+~A~C", "~C+A~BC", "AB+~B~C+~ABC", "C+AB~C+~A~B~C"
+            "~A", "~AB+A~B", "B~C+A~BC", "C+~A~C", "~A~C+AB~C+A~BC",
+            "B", "A~B+~A~C", "~C+A~BC", "AB+~B~C+~ABC", "C+AB~C+~A~B~C"
         };
 
-        for (int i = 0; i < 10; i++)
-        {
+        for (int i = 0; i < input.length; i++) {
             String result = getBooleanExpression(input[i]);
-
             if (output[i].equals(result)) {
-                System.out.println("Test Case " + i + ": Passed!");
-            }
-            else {
-                System.out.println("Test Case " + i + ": Failed!");
-                System.out.println("Expected output: " + output[i]);
-                System.out.println("Your output: " + result);
+                System.out.printf("Test Case %d: Passed!%n", i + 1);
+            } else {
+                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, output[i], result);
             }
         }
     }

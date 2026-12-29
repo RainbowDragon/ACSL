@@ -1,85 +1,70 @@
 /**
- *      ACSL 2019-2020 - Contest 3 - Veitch - Junior Division
- *
+ * ACSL 2019-2020 - Contest 3 - Veitch - Junior Division
  */
 
-#include <bits/stdc++.h>
+#include <array>
+#include <cstddef>
+#include <iostream>
+#include <string>
 
-using namespace std;
+struct Pattern {
+    int mask;
+    const char* expression;
+};
 
-int checkMatch(int number, int mask, string expression, string & result)
-{
-    if ((number & mask) == mask)
-    {
-        if (!result.empty())
-        {
-            result += "+";
+static constexpr std::array<Pattern, 26> kPatterns = {{
+    {240, "B"}, {15, "~B"}, {204, "A"}, {102, "C"}, {51, "~A"}, {153, "~C"},
+    {192, "AB"}, {96, "BC"}, {48, "~AB"}, {12, "A~B"}, {6, "~BC"}, {3, "~A~B"},
+    {136, "A~C"}, {68, "AC"}, {34, "~AC"}, {17, "~A~C"}, {144, "B~C"}, {9, "~B~C"},
+    {128, "AB~C"}, {64, "ABC"}, {32, "~ABC"}, {16, "~AB~C"},
+    {8, "A~B~C"}, {4, "A~BC"}, {2, "~A~BC"}, {1, "~A~B~C"},
+}};
+
+std::string get_boolean_expression(const std::string& veitch_diagram) {
+    int number = std::stoi(veitch_diagram, nullptr, 16);
+    std::string result;
+
+    for (const auto& pattern : kPatterns) {
+        if ((number & pattern.mask) == pattern.mask) {
+            if (!result.empty()) {
+                result.push_back('+');
+            }
+            result += pattern.expression;
+            number -= pattern.mask;
         }
-        result += expression;
-
-        number -= mask;
-    }
-
-    return number;
-}
-
-string getBooleanExpression(string veitchDiagram)
-{
-    int masksInOrder[26] =
-    {
-        240, 15, 204, 102, 51, 153, 
-        192, 96, 48, 12, 6, 3,
-        136, 68, 34, 17, 144, 9,
-        128, 64, 32, 16,
-        8, 4, 2, 1
-    };
-
-    string booleanExpressionsInOrder[26] = 
-    {
-        "B", "~B", "A", "C", "~A", "~C",
-        "AB", "BC", "~AB", "A~B", "~BC", "~A~B",
-        "A~C", "AC", "~AC", "~A~C", "B~C", "~B~C",
-        "AB~C", "ABC", "~ABC", "~AB~C",
-        "A~B~C", "A~BC", "~A~BC", "~A~B~C"
-    };
-
-    int number = stoi(veitchDiagram, 0, 16);
-    string result = "";
-
-    for (int i = 0; i < 26; i++)
-    {
-        number = checkMatch(number, masksInOrder[i], booleanExpressionsInOrder[i], result);
     }
 
     return result;
 }
 
-int main()
-{
-    string input[10] = 
-    {
-        "33", "3C", "94", "77", "95", "F0", "1D", "9D", "E9", "E7"
+int main() {
+    struct TestCase {
+        std::string diagram;
+        std::string expected;
     };
 
-    string output[10] = 
-    {
-        "~A", "~AB+A~B", "B~C+A~BC", "C+~A~C", "~A~C+AB~C+A~BC",
-        "B", "A~B+~A~C", "~C+A~BC", "AB+~B~C+~ABC", "C+AB~C+~A~B~C"
-    };
+    const std::array<TestCase, 10> test_cases = {{
+        {"33", "~A"},
+        {"3C", "~AB+A~B"},
+        {"94", "B~C+A~BC"},
+        {"77", "C+~A~C"},
+        {"95", "~A~C+AB~C+A~BC"},
+        {"F0", "B"},
+        {"1D", "A~B+~A~C"},
+        {"9D", "~C+A~BC"},
+        {"E9", "AB+~B~C+~ABC"},
+        {"E7", "C+AB~C+~A~B~C"},
+    }};
 
-    for (int i = 0; i < 10; i++)
-    {
-        string result = getBooleanExpression(input[i]);
+    for (std::size_t i = 0; i < test_cases.size(); ++i) {
+        const auto& tc = test_cases[i];
+        std::string result = get_boolean_expression(tc.diagram);
 
-        if (output[i].compare(result) == 0) 
-        {
-            cout << "Test Case " << i << ": Passed!" << endl;
-        }
-        else 
-        {
-            cout << "Test Case " << i << ": Failed!" << endl;
-            cout << "Expected output: " << output[i] << endl;
-            cout << "Your output: " << result << endl;
+        if (result == tc.expected) {
+            std::cout << "Test Case " << (i + 1) << ": Passed!\n";
+        } else {
+            std::cout << "Test Case " << (i + 1) << ": Failed! "
+                      << "Expected " << tc.expected << ", got " << result << '\n';
         }
     }
 
