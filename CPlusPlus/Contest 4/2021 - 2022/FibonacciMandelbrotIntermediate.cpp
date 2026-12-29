@@ -1,133 +1,108 @@
 /**
- *      ACSL 2021-2022 - Contest 4 - Fibonacci & Mandelbrot - Intermediate Division
- *
+ * ACSL 2021-2022 - Contest 4 - Fibonacci & Mandelbrot - Intermediate Division
  */
 
-#include <bits/stdc++.h>
+#include <array>
+#include <cmath>
+#include <cstddef>
+#include <iostream>
+#include <string>
+#include <utility>
+#include <vector>
 
-using namespace std;
+using ComplexPair = std::pair<double, double>;
 
-pair<double, double> addition(pair<double, double> A, pair<double, double> B)
-{
-    pair<double, double> result;
-    result.first = A.first + B.first;
-    result.second = A.second + B.second;
-
-    return result;
+ComplexPair add_complex(const ComplexPair& first, const ComplexPair& second) {
+    return {first.first + second.first, first.second + second.second};
 }
 
-pair<double, double> multiplication(pair<double, double> A, pair<double, double> B)
-{
-    pair<double, double> result;
-    result.first = A.first*B.first - A.second*B.second;
-    result.second = A.first*B.second + A.second*B.first;
-
-    return result;
+ComplexPair multiply_complex(const ComplexPair& first, const ComplexPair& second) {
+    double real = first.first * second.first - first.second * second.second;
+    double imag = first.first * second.second + first.second * second.first;
+    return {real, imag};
 }
 
-double absoluteValueSquare(pair<double, double> number)
-{
-    double result = number.first*number.first + number.second*number.second;
-
-    return result;
+double abs_squared(const ComplexPair& number) {
+    return number.first * number.first + number.second * number.second;
 }
 
-pair<double, double> roundNumber(pair<double, double> number)
-{
-    pair<double, double> result;
-    result.first = round(number.first*100) / 100.0;
-    result.second = round(number.second*100) / 100.0;
-
-    return result;
+double round_to_hundredth(double value) {
+    return std::round(value * 100.0) / 100.0;
 }
 
-pair<double, double> transformation(pair<double, double> number, pair<double, double> C)
-{
-    pair<double, double> result = roundNumber(multiplication(number, number));
-    result = roundNumber(addition(result, C)); 
+ComplexPair round_complex_to_hundredth(const ComplexPair& number) {
+    return {round_to_hundredth(number.first), round_to_hundredth(number.second)};
+}
 
-    return result;
+ComplexPair step_function(const ComplexPair& number, const ComplexPair& c) {
+    ComplexPair squared = round_complex_to_hundredth(multiply_complex(number, number));
+    return round_complex_to_hundredth(add_complex(squared, c));
 }
 
 /*
- * Complete the 'cycleLength' function below.
+ * Complete the 'cycle_length' function below.
  *
  * The function is expected to return a STRING.
  * The function accepts following parameters:
- *  1. FLOAT realPartC
- *  2. FLOAT imagPartC
+ *  1. FLOAT real_part_c
+ *  2. FLOAT imag_part_c
  */
-string cycleLength(float realPartC, float imagPartC)
-{
-    pair<double, double> C = {(double)realPartC, (double)imagPartC};
-    pair<double, double> number = {0.0, 0.0};
+std::string cycle_length(double real_part_c, double imag_part_c) {
+    const ComplexPair c{real_part_c, imag_part_c};
+    ComplexPair current{0.0, 0.0};
+    std::vector<ComplexPair> history;
+    history.reserve(502);
+    history.push_back(current);
 
-    vector<pair<double, double>> numberList;
-    numberList.push_back(number);
+    for (int iteration = 1; iteration <= 501; ++iteration) {
+        current = step_function(current, c);
 
-    string result = "";
-    int n = 0;
-
-    while (n <= 500)
-    {
-        n++;
-        number = transformation(number, C);
-
-        if (absoluteValueSquare(number) > 16)
-        {
-            result = "ESCAPES " + to_string(n);
-            break;
+        if (abs_squared(current) > 16.0) {
+            return "ESCAPES " + std::to_string(iteration);
         }
 
-        bool found = false;
-        for (int i = 0; i < n; i++)
-        {
-            if (numberList[i].first == number.first && numberList[i].second == number.second)
-            {
-                found = true;
-                result = to_string(n - i);
-                break;
+        for (std::size_t prev_idx = 0; prev_idx < history.size(); ++prev_idx) {
+            const ComplexPair& prev = history[prev_idx];
+            if (prev.first == current.first && prev.second == current.second) {
+                return std::to_string(iteration - static_cast<int>(prev_idx));
             }
         }
 
-        if (found)
-        {
-            break;
-        }
-
-        numberList.push_back(number);
+        history.push_back(current);
     }
 
-    return result;
+    return "";
 }
 
-int main()
-{
-    float input[10][2] = 
-    {
-        {-0.1f, 0.75f}, {2.0f, -0.3f}, {-0.5f, 0.56f}, {-1.21f, -0.32f}, {0.01f, -0.64f},
-        {-0.52f, 0.57f}, {-1.07f, -0.2f}, {-1.04f, -0.28f}, {0.33f, 0.77f}, {0.26f, -0.02f}
+int main() {
+    struct TestCase {
+        double real_part_c;
+        double imag_part_c;
+        std::string expected;
     };
 
-    string output[10] = 
-    {
-        "3", "ESCAPES 2", "5", "8", "13",
-        "5", "8", "21", "ESCAPES 6", "1"
-    };
+    const std::array<TestCase, 10> test_cases = {{
+        {-0.1, 0.75, "3"},
+        {2.0, -0.3, "ESCAPES 2"},
+        {-0.5, 0.56, "5"},
+        {-1.21, -0.32, "8"},
+        {0.01, -0.64, "13"},
+        {-0.52, 0.57, "5"},
+        {-1.07, -0.2, "8"},
+        {-1.04, -0.28, "21"},
+        {0.33, 0.77, "ESCAPES 6"},
+        {0.26, -0.02, "1"},
+    }};
 
-    for (int i = 0; i < 10; i++)
-    {
-        string result = cycleLength(input[i][0], input[i][1]);
+    for (std::size_t i = 0; i < test_cases.size(); ++i) {
+        const auto& tc = test_cases[i];
+        std::string result = cycle_length(tc.real_part_c, tc.imag_part_c);
 
-        if (output[i].compare(result) == 0) 
-        {
-            cout << "Test Case " << i << ": Passed!" << endl;
-        }
-        else 
-        {
-            cout << "Test Case " << i << ": Failed!" << endl;
-            cout << "Expected output: " << output[i] << endl;
-            cout << "Your output: " << result << endl;
+        if (result == tc.expected) {
+            std::cout << "Test Case " << (i + 1) << ": Passed!\n";
+        } else {
+            std::cout << "Test Case " << (i + 1) << ": Failed! "
+                      << "Expected " << tc.expected << ", got " << result << '\n';
         }
     }
 

@@ -1,75 +1,75 @@
 #
 # ACSL 2021-2022 - Contest 4 - Fibonacci & Mandelbrot - Intermediate Division
 #
-#
+
+def add_complex(first, second):
+    return [first[0] + second[0], first[1] + second[1]]
+
+
+def multiply_complex(first, second):
+    real = first[0] * second[0] - first[1] * second[1]
+    imag = first[0] * second[1] + first[1] * second[0]
+    return [real, imag]
+
+
+def abs_squared(number):
+    return number[0] * number[0] + number[1] * number[1]
+
+
+def round_to_hundredth(number):
+    return [round(number[0], 2), round(number[1], 2)]
+
+
+def step_function(number, c):
+    squared = round_to_hundredth(multiply_complex(number, number))
+    return round_to_hundredth(add_complex(squared, c))
+
 
 #
-# Complete the 'cycleLength' function below.
+# Complete the 'cycle_length' function below.
 #
 # The function is expected to return a STRING.
 # The function accepts following parameters:
-#  1. FLOAT realPartC
-#  2. FLOAT imagPartC
+#  1. FLOAT real_part_c
+#  2. FLOAT imag_part_c
 #
 def cycle_length(real_part_c, imag_part_c):
-
     c = [real_part_c, imag_part_c]
-    number = [0.0, 0.0]
-    number_list = [number]
-    n = 0
+    current = [0.0, 0.0]
+    history = [current]
 
-    while n <= 500:
-        n += 1
-        number = function(number, c)
+    for iteration in range(1, 502):
+        current = step_function(current, c)
 
-        if absolute_value_square(number) > 16:
-            return "ESCAPES " + str(n)
+        if abs_squared(current) > 16.0:
+            return f"ESCAPES {iteration}"
 
-        for k in range(n):
-            if number_list[k][0] == number[0] and number_list[k][1] == number[1]:
-                return str(n - k)
+        for prev_idx, prev in enumerate(history):
+            if prev[0] == current[0] and prev[1] == current[1]:
+                return str(iteration - prev_idx)
 
-        number_list.append(number)
+        history.append(current)
 
     return ""
 
 
-def addition(first, second):
-    return [first[0]+second[0], first[1]+second[1]]
+if __name__ == "__main__":
+    test_cases = [
+        (-0.1, 0.75, "3"),
+        (2.0, -0.3, "ESCAPES 2"),
+        (-0.5, 0.56, "5"),
+        (-1.21, -0.32, "8"),
+        (0.01, -0.64, "13"),
+        (-0.52, 0.57, "5"),
+        (-1.07, -0.2, "8"),
+        (-1.04, -0.28, "21"),
+        (0.33, 0.77, "ESCAPES 6"),
+        (0.26, -0.02, "1"),
+    ]
 
-
-def multiplication(first, second):
-    return [first[0]*second[0] - first[1]*second[1], first[0]*second[1] + first[1]*second[0]]
-
-
-def absolute_value_square(number):
-    return number[0]*number[0] + number[1]*number[1]
-
-
-def round_to_decimal(number):
-    return [round(number[0], 2), round(number[1], 2)]
-
-
-def function(number, c):
-    return round_to_decimal(addition(round_to_decimal(multiplication(number, number)), c))
-
-
-test_input = [
-    [-0.1, 0.75], [2.0, -0.3], [-0.5, 0.56], [-1.21, -0.32], [0.01, -0.64],
-    [-0.52, 0.57], [-1.07, -0.2], [-1.04, -0.28], [0.33, 0.77], [0.26, -0.02]
-]
-
-test_output = [
-    "3", "ESCAPES 2", "5", "8", "13",
-    "5", "8", "21", "ESCAPES 6", "1"
-]
-
-for i in range(10):
-    test_result = cycle_length(test_input[i][0], test_input[i][1])
-
-    if test_result == test_output[i]:
-        print("Test Case " + str(i) + ": Passed!")
-    else:
-        print("Test Case " + str(i) + ": Failed!")
-        print("Expected output: " + test_output[i])
-        print("Your output: " + test_result)
+    for i, (real_c, imag_c, expected) in enumerate(test_cases, start=1):
+        actual = cycle_length(real_c, imag_c)
+        if actual == expected:
+            print(f"Test Case {i}: Passed!")
+        else:
+            print(f"Test Case {i}: Failed! Expected {expected}, got {actual}")

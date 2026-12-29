@@ -1,131 +1,107 @@
+import java.util.ArrayList;
+import java.util.List;
+
 /**
- *      ACSL 2021-2022 - Contest 4 - Fibonacci & Mandelbrot - Intermediate Division
- *
+ * ACSL 2021-2022 - Contest 4 - Fibonacci & Mandelbrot - Intermediate Division
  */
 
-import java.io.*;
-import java.lang.*;
-import java.util.*;
-
 public class FibonacciMandelbrotIntermediate {
+
+    private static double[] addComplex(double[] first, double[] second) {
+        return new double[]{first[0] + second[0], first[1] + second[1]};
+    }
+
+    private static double[] multiplyComplex(double[] first, double[] second) {
+        double real = first[0] * second[0] - first[1] * second[1];
+        double imag = first[0] * second[1] + first[1] * second[0];
+        return new double[]{real, imag};
+    }
+
+    private static double absSquared(double[] number) {
+        return number[0] * number[0] + number[1] * number[1];
+    }
+
+    private static double roundToHundredth(double value) {
+        return Math.round(value * 100.0) / 100.0;
+    }
+
+    private static double[] roundComplexToHundredth(double[] number) {
+        return new double[]{roundToHundredth(number[0]), roundToHundredth(number[1])};
+    }
+
+    private static double[] stepFunction(double[] number, double[] c) {
+        double[] squared = roundComplexToHundredth(multiplyComplex(number, number));
+        return roundComplexToHundredth(addComplex(squared, c));
+    }
 
     /*
      * Complete the 'cycleLength' function below.
      *
      * The function is expected to return a STRING.
      * The function accepts following parameters:
-     * 1. FLOAT realPartC
-     * 2. FLOAT imagPartC
+     *  1. DOUBLE realPartC
+     *  2. DOUBLE imagPartC
      */
-    static String cycleLength (float realPartC, float imagPartC) {
+    static String cycleLength(double realPartC, double imagPartC) {
+        double[] c = {realPartC, imagPartC};
+        double[] current = {0.0, 0.0};
+        List<double[]> history = new ArrayList<>();
+        history.add(current);
 
-        double[] C = new double[]{(double)realPartC, (double)imagPartC};
-        double[] number = new double[]{0f, 0f};
+        for (int iteration = 1; iteration <= 501; iteration++) {
+            current = stepFunction(current, c);
 
-        ArrayList<Double> realList = new ArrayList<>();
-        ArrayList<Double> imagList = new ArrayList<>();
-        realList.add(number[0]);
-        imagList.add(number[1]);
-
-        String result = "";
-        int n = 0;
-
-        while (n <= 500)
-        {
-            n++;
-            number = function(number, C);
-
-            if (absoluteValueSquare(number) > 16) {
-                result = "ESCAPES " + n;
-                break;
+            if (absSquared(current) > 16.0) {
+                return "ESCAPES " + iteration;
             }
 
-            boolean found = false;
-            for (int i = 0; i < n; i++)
-            {
-                if (realList.get(i) == number[0] && imagList.get(i) == number[1]) {
-                    found = true;
-                    result += n - i;
-                    break;
+            for (int prevIdx = 0; prevIdx < history.size(); prevIdx++) {
+                double[] prev = history.get(prevIdx);
+                if (Double.compare(prev[0], current[0]) == 0
+                        && Double.compare(prev[1], current[1]) == 0) {
+                    return Integer.toString(iteration - prevIdx);
                 }
             }
 
-            if (found) {
-                break;
-            }
-
-            realList.add(number[0]);
-            imagList.add(number[1]);
+            history.add(current);
         }
 
-        return result;
+        return "";
     }
 
-    static double[] addition (double[] first, double[] second) {
-
-        double[] result = new double[2];
-        result[0] = first[0] + second[0];
-        result[1] = first[1] + second[1];
-
-        return result;
-    }
-
-    static double[] multiplication (double[] first, double[] second) {
-
-        double[] result = new double[2];
-        result[0] = first[0]*second[0] - first[1]*second[1];
-        result[1] = first[0]*second[1] + first[1]*second[0];
-
-        return result;
-    }
-
-    static double absoluteValueSquare (double[] number) {
-
-        double result = number[0]*number[0] + number[1]*number[1];
-
-        return result;
-    }
-
-    static double[] round (double[] number) {
-
-        double[] result = new double[2];
-        result[0] = Math.round(number[0]*100) / 100.0;
-        result[1] = Math.round(number[1]*100) / 100.0;
-
-        return result;
-    }
-
-    static double[] function (double[] number, double[] C) {
-
-        double[] result = round(multiplication(number, number));
-        result = round(addition(result, C));
-
-        return result;
-    }
-
-    public static void main (String [] args) {
-
-        float[][] input = {
-                {-0.1f, 0.75f}, {2.0f, -0.3f}, {-0.5f, 0.56f}, {-1.21f, -0.32f}, {0.01f, -0.64f},
-                {-0.52f, 0.57f}, {-1.07f, -0.2f}, {-1.04f, -0.28f}, {0.33f, 0.77f}, {0.26f, -0.02f}
+    public static void main(String[] args) {
+        double[][] input = {
+            {-0.1, 0.75},
+            {2.0, -0.3},
+            {-0.5, 0.56},
+            {-1.21, -0.32},
+            {0.01, -0.64},
+            {-0.52, 0.57},
+            {-1.07, -0.2},
+            {-1.04, -0.28},
+            {0.33, 0.77},
+            {0.26, -0.02}
         };
 
         String[] output = {
-                "3", "ESCAPES 2", "5", "8", "13",
-                "5", "8", "21", "ESCAPES 6", "1"
+            "3",
+            "ESCAPES 2",
+            "5",
+            "8",
+            "13",
+            "5",
+            "8",
+            "21",
+            "ESCAPES 6",
+            "1"
         };
 
-        for (int i = 0; i < 10; i++)
-        {
+        for (int i = 0; i < input.length; i++) {
             String result = cycleLength(input[i][0], input[i][1]);
-
             if (output[i].equals(result)) {
-                System.out.println("Test Case " + i + ": Passed!");
-            }
-            else {
-                System.out.println("Test Case " + i + ": Failed!");
-                System.out.println("Expected output: " + output[i]);
-                System.out.println("Your output: " + result);
+                System.out.printf("Test Case %d: Passed!%n", i + 1);
+            } else {
+                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, output[i], result);
             }
         }
     }
