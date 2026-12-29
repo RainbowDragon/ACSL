@@ -1,120 +1,88 @@
 /**
- *      ACSL 2019-2020 - Contest 1 - Number Transformation - Senior Division
- *
+ * ACSL 2019-2020 - Contest 1 - Number Transformation - Senior Division
  */
+#include <array>
+#include <cstddef>
+#include <cstdlib>
+#include <iostream>
+#include <string>
 
-#include <bits/stdc++.h>
-
-using namespace std;
-
-int countPrimeFactors (long long num)
-{
+int count_prime_factors(long long num) {
     int count = 0;
 
-    if (num % 2 == 0) 
-    {
-        count++;
-
-        while (num % 2 == 0) 
-        {
+    if (num % 2 == 0) {
+        ++count;
+        while (num % 2 == 0) {
             num /= 2;
         }
     }
 
-    for (long long i = 3; i <= sqrt(num); i += 2)
-    {
-        if (num % i == 0) 
-        {
-            count++;
-
-            while (num % i == 0) 
-            {
+    for (long long i = 3; i * i <= num; i += 2) {
+        if (num % i == 0) {
+            ++count;
+            while (num % i == 0) {
                 num /= i;
             }
         }
     }
 
-    if (num > 2) 
-    {
-        count++;
+    if (num > 1) {
+        ++count;
     }
 
     return count;
 }
 
-long long transformNumber(long long num, int pos)
-{
-    long long result = 0;
+std::string transform_number(long long num, int pos) {
+    std::string s = std::to_string(num);
+    std::size_t pivot_idx = s.size() - static_cast<std::size_t>(pos);
+    int pivot = s[pivot_idx] - '0';
+    int prime_factor_count = count_prime_factors(num);
 
-    long long digits[20];
-    int count = countPrimeFactors(num);
-    int index = 0;
-    while (num > 0)
-    {
-        digits[index] = num % 10;
-        num /= 10;
-        index++;        
-    }
-
-    pos -= 1;
-    for (int i = 0; i < index; i++)
-    {
-        if (i > pos) 
-        {
-            digits[i] += digits[pos];
-        }
-        else if (i < pos) 
-        {
-            digits[i] -= digits[pos];
-            if (digits[i] < 0) 
-            {
-                digits[i] *= -1;
-            }
-        }
-    }
-    digits[pos] = count;
-
-    long long base = 1;
-    for (int i = 0; i < index; i++)
-    {
-        result += digits[i] * base;
-        base *= 10;
-        if (digits[i] > 9) 
-        {
-            base *= 10;
+    std::string result;
+    for (std::size_t i = 0; i < s.size(); ++i) {
+        int digit = s[i] - '0';
+        if (i < pivot_idx) {
+            result += std::to_string(digit + pivot);
+        } else if (i == pivot_idx) {
+            result += std::to_string(prime_factor_count);
+        } else {
+            result += std::to_string(std::abs(digit - pivot));
         }
     }
 
     return result;
 }
 
-int main()
-{
-    long long input[10][2] = 
-    {
-        {102438LL, 3}, {4329LL, 1}, {6710LL, 2}, {16807LL, 1}, {60098065452LL, 7},
-        {43287LL, 3}, {72431685LL, 1}, {246897531573LL, 12}, {96783LL, 5}, {16058314729LL, 3}
+int main() {
+    struct TestCase {
+        long long num;
+        int pos;
+        std::string expected;
     };
 
-    long long output[10] = 
-    {
-        546414LL, 1312113LL, 7841LL, 8131571LL, 1488173823436LL,
-        65365LL, 12798611133LL, 424675311351LL, 23216LL, 8137121510811152LL
-    };
+    const std::array<TestCase, 10> test_cases = {{
+        {102438LL, 3, "546414"},
+        {4329LL, 1, "1312113"},
+        {6710LL, 2, "7841"},
+        {16807LL, 1, "8131571"},
+        {60098065452LL, 7, "1488173823436"},
+        {43287LL, 3, "65365"},
+        {72431685LL, 1, "12798611133"},
+        {246897531573LL, 12, "424675311351"},
+        {96783LL, 5, "23216"},
+        {16058314729LL, 3, "8137121510811152"},
+    }};
 
-    for (int i = 0; i < 10; i++)
-    {
-        long long result = transformNumber(input[i][0], (int)input[i][1]);
+    for (std::size_t i = 0; i < test_cases.size(); ++i) {
+        const auto& tc = test_cases[i];
+        std::string result = transform_number(tc.num, tc.pos);
 
-        if (output[i] == result) 
-        {
-            cout << "Test Case " << i << ": Passed!" << endl;
-        }
-        else 
-        {
-            cout << "Test Case " << i << ": Failed!" << endl;
-            cout << "Expected output: " << output[i] << endl;
-            cout << "Your output: " << result << endl;
+        if (result == tc.expected) {
+            std::cout << "Test Case " << (i + 1) << ": Passed!\n";
+        } else {
+            std::cout << "Test Case " << (i + 1) << ": Failed! "
+                      << "Expected " << tc.expected << ", got " << result << '\n';
         }
     }
 
