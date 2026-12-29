@@ -4,7 +4,7 @@
 #
 
 #
-# Complete the 'sumOfLastRow' function below.
+# Complete the 'sum_of_last_row' function below.
 #
 # The function is expected to return an INTEGER.
 # The function accepts following parameters:
@@ -22,6 +22,7 @@ def sum_of_last_row(s, d, r):
         total += current
         current = transform_to_single_digit(current + step)
     return total
+
 
 def transform_to_single_digit(number):
     return (number - 1) % 9 + 1
