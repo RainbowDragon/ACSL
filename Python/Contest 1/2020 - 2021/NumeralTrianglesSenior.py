@@ -4,7 +4,7 @@
 #
 
 #
-# Complete the 'sumOfLastRow' function below.
+# Complete the 'sum_of_last_row' function below.
 #
 # The function is expected to return a CHARACTER.
 # The function accepts following parameters:
@@ -13,43 +13,32 @@
 #  3. INTEGER r
 #
 def sum_of_last_row(s, d, r):
-    result = 0
-    numbers_to_skip = r * (r - 1) // 2
-    start_number = int(s, 16)
-    delta = int(d, 16)
-    current_number = start_number + delta * numbers_to_skip
-    for k in range(r):
-        result += transform_to_single_hex_digit(current_number)
-        current_number += delta
-    result = transform_to_single_hex_digit(result)
-    hex_digits = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "A", "B", "C", "D", "E", "F"]
-    return hex_digits[result]
+    start = int(s, 16) % 15
+    delta = int(d, 16) % 15
+    skipped = (r * (r - 1) // 2) % 15
 
-def transform_to_single_hex_digit(number):
-    while number > 15:
-        digit_sum = 0
-        while number > 0:
-            digit_sum += number % 16
-            number //= 16
-        number = digit_sum
-    return number
+    first_in_row = (start + delta * skipped) % 15
+    total = (r % 15 * first_in_row + delta * skipped) % 15
+    return f"{total or 15:X}"
 
 
-test_input = [
-    ["A", "9", "5"], ["ABC", "F", "4"], ["BAD", "50", "10"], ["FED", "ABC", "25"], ["184", "231", "35"],
-    ["ABE", "CAB", "40"], ["31415", "92653", "60"], ["DEAF", "BED", "72"], ["BAD", "DAD", "100"], ["704", "1776", "244"]
-]
+if __name__ == "__main__":
+    test_cases = [
+        ("A", "9", 5, "5"),
+        ("ABC", "F", 4, "C"),
+        ("BAD", "50", 10, "A"),
+        ("FED", "ABC", 25, "F"),
+        ("184", "231", 35, "5"),
+        ("ABE", "CAB", 40, "5"),
+        ("31415", "92653", 60, "F"),
+        ("DEAF", "BED", 72, "3"),
+        ("BAD", "DAD", 100, "A"),
+        ("704", "1776", 244, "E"),
+    ]
 
-test_output = [
-    "5", "C", "A", "F", "5", "5", "F", "3", "A", "E"
-]
-
-for i in range(10):
-    test_result = sum_of_last_row(test_input[i][0], test_input[i][1], int(test_input[i][2]))
-
-    if test_result == test_output[i]:
-        print("Test Case " + str(i) + ": Passed!")
-    else:
-        print("Test Case " + str(i) + ": Failed!")
-        print("Expected output: " + str(test_output[i]))
-        print("Your output: " + str(test_result))
+    for i, (s, d, r, expected) in enumerate(test_cases, start=1):
+        actual = sum_of_last_row(s, d, r)
+        if actual == expected:
+            print(f"Test Case {i}: Passed!")
+        else:
+            print(f"Test Case {i}: Failed! Expected {expected}, got {actual}")
