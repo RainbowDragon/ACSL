@@ -1,92 +1,88 @@
 /**
- *      ACSL 2021-2022 - Contest 3 - Fibonacci & Pascal - Intermediate Division
- *
+ * ACSL 2021-2022 - Contest 3 - Fibonacci & Pascal - Intermediate Division
  */
 
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <array>
+#include <cstddef>
+#include <iostream>
+#include <string>
 
-using namespace std;
-
-int getFibonacciIndex(int fibNumber)
-{
+int get_fibonacci_index(int fib_number) {
     int index = 1;
     int first = 1;
     int second = 1;
 
-    while (second < fibNumber)
-    {
+    while (second < fib_number) {
         int temp = first;
         first = second;
         second += temp;
-        index++;
+        ++index;
     }
 
     return index;
 }
 
 /*
- * Complete the 'findOddEvenMax' function below.
+ * Complete the 'find_odd_even_max' function below.
  *
  * The function is expected to return a STRING.
- * The function accepts INTEGER fibNumber as parameter.
+ * The function accepts INTEGER fib_number as parameter.
  */
-string findOddEvenMax(int fibNumber)
-{
-    int n = getFibonacciIndex(fibNumber);
-    int i = 0;
+std::string find_odd_even_max(int fib_number) {
+    int n = get_fibonacci_index(fib_number);
+    int k = 0;
 
-    int curOdd = 1;
-    int curEven = 0;
-    long long curMax = 1;
+    int odd_count = 1;
+    int even_count = 0;
+    long long max_val = 1;
     long long current = 1;
 
-    while (i + 1 < n)
-    {
-        current = (current * (n - i) * (n - i - 1)) / (n * (i + 1));
-        n--;
-        i++;
-        
-        if (current % 2 == 0)
-        {
-            curEven++;
+    while (k + 1 < n) {
+        current = (current * (n - k) * (n - k - 1)) / (static_cast<long long>(n) * (k + 1));
+        --n;
+        ++k;
+        if (current % 2 == 0) {
+            ++even_count;
+        } else {
+            ++odd_count;
         }
-        else
-        {
-            curOdd++;
-        }
-
-        curMax = max(curMax, current);
+        max_val = std::max(max_val, current);
     }
 
-    return to_string(curOdd) + " " + to_string(curEven) + " " + to_string(curMax);
+    return std::to_string(odd_count) + " "
+        + std::to_string(even_count) + " "
+        + std::to_string(max_val);
 }
 
-int main()
-{
-    int input[10] = 
-    {
-        8, 89, 610, 10946, 317811, 55, 1597, 832040, 9227465, 1836311903
+int main() {
+    struct TestCase {
+        int fib_number;
+        std::string expected;
     };
 
-    string output[10] = 
-    {
-        "2 1 4", "5 1 35", "4 4 210", "8 3 3003", "3 11 77520",
-        "3 2 21", "5 4 495", "4 11 203490", "9 9 2042975", "7 16 354817320"
-    };
+    const std::array<TestCase, 10> test_cases = {{
+        {8, "2 1 4"},
+        {89, "5 1 35"},
+        {610, "4 4 210"},
+        {10946, "8 3 3003"},
+        {317811, "3 11 77520"},
+        {55, "3 2 21"},
+        {1597, "5 4 495"},
+        {832040, "4 11 203490"},
+        {9227465, "9 9 2042975"},
+        {1836311903, "7 16 354817320"},
+    }};
 
-    for (int i = 0; i < 10; i++)
-    {
-        string result = findOddEvenMax(input[i]);
+    for (std::size_t i = 0; i < test_cases.size(); ++i) {
+        const auto& tc = test_cases[i];
+        std::string result = find_odd_even_max(tc.fib_number);
 
-        if (output[i].compare(result) == 0) 
-        {
-            cout << "Test Case " << i << ": Passed!" << endl;
-        }
-        else 
-        {
-            cout << "Test Case " << i << ": Failed!" << endl;
-            cout << "Expected output: " << output[i] << endl;
-            cout << "Your output: " << result << endl;
+        if (result == tc.expected) {
+            std::cout << "Test Case " << (i + 1) << ": Passed!\n";
+        } else {
+            std::cout << "Test Case " << (i + 1) << ": Failed! "
+                      << "Expected " << tc.expected << ", got " << result << '\n';
         }
     }
 

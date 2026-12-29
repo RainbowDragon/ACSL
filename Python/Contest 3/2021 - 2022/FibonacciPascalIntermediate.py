@@ -1,16 +1,23 @@
 #
 # ACSL 2021-2022 - Contest 3 - Fibonacci & Pascal - Intermediate Division
 #
-#
+
+def get_fibonacci_index(fib):
+    index = 1
+    first, second = 1, 1
+    while second < fib:
+        first, second = second, first + second
+        index += 1
+    return index
+
 
 #
-# Complete the 'findOddEvenMax' function below.
+# Complete the 'find_odd_even_max' function below.
 #
 # The function is expected to return a STRING.
-# The function accepts INTEGER fibNumber as parameter.
+# The function accepts INTEGER fib as parameter.
 #
 def find_odd_even_max(fib):
-
     n = get_fibonacci_index(fib)
     k = 0
     current = 1
@@ -28,39 +35,26 @@ def find_odd_even_max(fib):
             count_odd += 1
         cur_max = max(cur_max, current)
 
-    return str(count_odd) + " " + str(count_even) + " " + str(cur_max)
+    return f"{count_odd} {count_even} {cur_max}"
 
 
-def get_fibonacci_index(fib):
+if __name__ == "__main__":
+    test_cases = [
+        (8, "2 1 4"),
+        (89, "5 1 35"),
+        (610, "4 4 210"),
+        (10946, "8 3 3003"),
+        (317811, "3 11 77520"),
+        (55, "3 2 21"),
+        (1597, "5 4 495"),
+        (832040, "4 11 203490"),
+        (9227465, "9 9 2042975"),
+        (1836311903, "7 16 354817320"),
+    ]
 
-    index = 1
-    first = 1
-    second = 1
-
-    while second < fib:
-        temp = first
-        first = second
-        second += temp
-        index += 1
-
-    return index
-
-
-test_input = [
-    8, 89, 610, 10946, 317811, 55, 1597, 832040, 9227465, 1836311903
-]
-
-test_output = [
-    "2 1 4", "5 1 35", "4 4 210", "8 3 3003", "3 11 77520",
-    "3 2 21", "5 4 495", "4 11 203490", "9 9 2042975", "7 16 354817320"
-]
-
-for i in range(10):
-    test_result = find_odd_even_max(test_input[i])
-
-    if test_result == test_output[i]:
-        print("Test Case " + str(i) + ": Passed!")
-    else:
-        print("Test Case " + str(i) + ": Failed!")
-        print("Expected output: " + test_output[i])
-        print("Your output: " + test_result)
+    for i, (fib, expected) in enumerate(test_cases, start=1):
+        actual = find_odd_even_max(fib)
+        if actual == expected:
+            print(f"Test Case {i}: Passed!")
+        else:
+            print(f"Test Case {i}: Failed! Expected {expected}, got {actual}")
