@@ -1,135 +1,120 @@
 /**
- *      ACSL 2019-2020 - Contest 2 - String Differences - Junior Division
- *
+ * ACSL 2019-2020 - Contest 2 - String Differences - Junior Division
  */
 
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <array>
+#include <cstddef>
+#include <iostream>
+#include <string>
+#include <utility>
 
-using namespace std;
+bool is_vowel(char ch) {
+    return ch == 'A' || ch == 'E' || ch == 'I' || ch == 'O' || ch == 'U';
+}
 
-string deleteDouble(string s)
-{
-    string result = "";
+std::string delete_double_consonants(const std::string& s) {
+    std::string result;
+    result.reserve(s.size());
 
-    char last = ' ';
-    for (int i = 0; i < s.length(); i++)
-    {
-        if (last != s[i]) 
-        {
-            result += s[i];
-            last = s[i];
+    char last = '\0';
+    for (char ch : s) {
+        if (ch != last || is_vowel(ch)) {
+            result.push_back(ch);
+        }
+        last = ch;
+    }
+
+    return result;
+}
+
+std::string delete_vowels(const std::string& s) {
+    if (s.empty()) {
+        return s;
+    }
+
+    std::string result;
+    result.reserve(s.size());
+    result.push_back(s[0]);
+
+    for (std::size_t i = 1; i < s.size(); ++i) {
+        if (!is_vowel(s[i])) {
+            result.push_back(s[i]);
         }
     }
 
     return result;
 }
 
-string deleteVowels(string s)
-{
-    string result = "";
+std::pair<std::string, std::string> remove_matching_positions(
+    const std::string& s1,
+    const std::string& s2
+) {
+    std::size_t min_len = std::min(s1.size(), s2.size());
+    std::string r1;
+    std::string r2;
+    r1.reserve(s1.size());
+    r2.reserve(s2.size());
 
-    for (int i = 0; i < s.length(); i++)
-    {
-        if (i == 0 || (s[i] != 'A' && s[i] != 'E' && s[i] != 'I' && s[i] != 'O' && s[i] != 'U')) 
-        {
-            result += s[i];
+    for (std::size_t i = 0; i < min_len; ++i) {
+        if (s1[i] != s2[i]) {
+            r1.push_back(s1[i]);
+            r2.push_back(s2[i]);
         }
     }
 
-    return result;
+    r1 += s1.substr(min_len);
+    r2 += s2.substr(min_len);
+    return {r1, r2};
 }
 
-string stringDifferences(string s1, string s2)
-{
-    s1 = deleteDouble(s1);
-    s2 = deleteDouble(s2);
+std::string string_differences(const std::string& input1, const std::string& input2) {
+    std::string s1 = delete_vowels(delete_double_consonants(input1));
+    std::string s2 = delete_vowels(delete_double_consonants(input2));
 
-    s1 = deleteVowels(s1);
-    s2 = deleteVowels(s2);
+    auto [l1, l2] = remove_matching_positions(s1, s2);
+    std::reverse(l1.begin(), l1.end());
+    std::reverse(l2.begin(), l2.end());
 
-    string ss1 = "";
-    string ss2 = "";
-    int len = min(s1.length(), s2.length());
-    for (int i = 0; i < len; i++)
-    {
-        if (s1[i] != s2[i]) 
-        {
-            ss1 += s1[i];
-            ss2 += s2[i];
-        }
-    }
-    ss1 += s1.substr(len);
-    ss2 += s2.substr(len);
+    auto [r1, r2] = remove_matching_positions(l1, l2);
+    std::reverse(r1.begin(), r1.end());
+    std::reverse(r2.begin(), r2.end());
 
-    s1 = ss1;
-    s2 = ss2;
-    ss1 = "";
-    ss2 = "";
-    int l1 = s1.length();
-    int l2 = s2.length();
-    len = min(l1, l2);
-    for (int i = 1; i <= len; i++)
-    {
-        if (s1[l1-i] != s2[l2-i]) 
-        {
-            ss1 = s1[l1-i] + ss1;
-            ss2 = s2[l2-i] + ss2;
-        }
+    if (r1.size() != r2.size()) {
+        return r1.size() < r2.size() ? r1 : r2;
     }
-    ss1 = s1.substr(0, l1-len) + ss1;
-    ss2 = s2.substr(0, l2-len) + ss2;
-
-    string result = "";
-    if (ss1.length() < ss2.length()) 
-    {
-        result = ss1;
-    }
-    else if (ss1.length() > ss2.length()) 
-    {
-        result = ss2;
-    }
-    else 
-    {
-        result = ss1.compare(s2) < 0 ? ss1 : ss2;
-    }
-
-    return result;
+    return r1 < r2 ? r1 : r2;
 }
 
-int main()
-{
-    string input[10][2] = 
-    {
-        {"MISSISSIPPI", "MISSOURI"},
-        {"CATHERINE", "KATHERYNE"},
-        {"CONSTITUTIONAL", "CONVENTIONAL"},
-        {"COMPARTMENTALIZATION", "SEMIAUTOBIOGRAPHICAL"},
-        {"PHYSICIAN", "PHARMACY"},
-        {"FEEFIFOFUM", "FIDDLEDEEDEE"},
-        {"MYLOLLIPOPS", "MYLARBALLOONS"},
-        {"CONNECTICUTCT", "CONSTITUTIONSTATE"},
-        {"MASSACHUSETTSBAYCOLONY", "MINUTEMANNATIONALHISTORICALPARK"},
-        {"AMERICANCOMPUTERSCIENCELEAGUE", "NATIONALACADEMICGAMESLEAGUE"}
+int main() {
+    struct TestCase {
+        std::string s1;
+        std::string s2;
+        std::string expected;
     };
 
-    string output[10] = 
-    {
-        "R", "C", "VN", "SBGRPHCL", "RMY", "DLDD", "LPP", "CCC", "SCSBYCLNY", "NTNLCDGM"
-    };
+    const std::array<TestCase, 10> test_cases = {{
+        {"MISSISSIPPI", "MISSOURI", "R"},
+        {"CATHERINE", "KATHERYNE", "C"},
+        {"CONSTITUTIONAL", "CONVENTIONAL", "VN"},
+        {"COMPARTMENTALIZATION", "SEMIAUTOBIOGRAPHICAL", "SBGRPHCL"},
+        {"PHYSICIAN", "PHARMACY", "RMY"},
+        {"FEEFIFOFUM", "FIDDLEDEEDEE", "DLDD"},
+        {"MYLOLLIPOPS", "MYLARBALLOONS", "LPP"},
+        {"CONNECTICUTCT", "CONSTITUTIONSTATE", "CCC"},
+        {"MASSACHUSETTSBAYCOLONY", "MINUTEMANNATIONALHISTORICALPARK", "SCSBYCLNY"},
+        {"AMERICANCOMPUTERSCIENCELEAGUE", "NATIONALACADEMICGAMESLEAGUE", "NTNLCDGM"},
+    }};
 
-    for (int i = 0; i < 10; i++)
-    {
-        string result = stringDifferences(input[i][0], input[i][1]);
+    for (std::size_t i = 0; i < test_cases.size(); ++i) {
+        const auto& tc = test_cases[i];
+        std::string result = string_differences(tc.s1, tc.s2);
 
-        if (output[i].compare(result) == 0) 
-        {
-            cout << "Test Case " << i << ": Passed!" << endl;
-        }
-        else 
-        {
-            cout << "Test Case " << i << ": Failed!" << endl;
-            cout << "Expected output: " << output[i] << endl;
-            cout << "Your output: " << result << endl;
+        if (result == tc.expected) {
+            std::cout << "Test Case " << (i + 1) << ": Passed!\n";
+        } else {
+            std::cout << "Test Case " << (i + 1) << ": Failed! "
+                      << "Expected " << tc.expected << ", got " << result << '\n';
         }
     }
 

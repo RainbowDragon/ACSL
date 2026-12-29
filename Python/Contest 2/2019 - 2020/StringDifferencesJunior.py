@@ -1,101 +1,61 @@
 #
 # ACSL 2019-2020 - Contest 2 - String Differences - Junior Division
 #
-#
 
-def string_differences(s1, s2):
-
-    s1 = delete_double(s1)
-    s2 = delete_double(s2)
-
-    s1 = delete_vowels(s1)
-    s2 = delete_vowels(s2)
-    str_s1 = ""
-    str_s2 = ""
-    min_len = min(len(s1), len(s2))
-    for k in range(min_len):
-        if s1[k] != s2[k]:
-            str_s1 += s1[k]
-            str_s2 += s2[k]
-
-    str_s1 += s1[min_len:]
-    str_s2 += s2[min_len:]
-
-    s1 = str_s1[::-1]
-    s2 = str_s2[::-1]
-
-    str_s1 = ""
-    str_s2 = ""
-    min_len = min(len(s1), len(s2))
-    for k in range(min_len):
-        if s1[k] != s2[k]:
-            str_s1 += s1[k]
-            str_s2 += s2[k]
-
-    str_s1 += s1[min_len:]
-    str_s2 += s2[min_len:]
-
-    s1 = str_s1[::-1]
-    s2 = str_s2[::-1]
-
-    if len(s1) < len(s2):
-        return s1
-    elif len(s1) > len(s2):
-        return s2
-    else:
-        if s1 < s2:
-            return s1
-        else:
-            return s2
+VOWELS = set("AEIOU")
 
 
-def delete_double(s):
-
-    str_single = ""
-    last = ' '
-    for j in range(len(s)):
-        if last != s[j]:
-            str_single += s[j]
-            last = s[j]
-
-    return str_single
+def delete_double_consonants(s):
+    result = []
+    last = ""
+    for ch in s:
+        if ch != last or ch in VOWELS:
+            result.append(ch)
+        last = ch
+    return "".join(result)
 
 
 def delete_vowels(s):
-
-    str_non_vowel = ""
-    for j in range(len(s)):
-        if j == 0:
-            str_non_vowel += s[j]
-        elif not s[j] in "AEIOU":
-            str_non_vowel += s[j]
-
-    return str_non_vowel
+    if not s:
+        return s
+    return s[0] + "".join(ch for ch in s[1:] if ch not in VOWELS)
 
 
-test_input = [
-    ["MISSISSIPPI", "MISSOURI"],
-    ["CATHERINE", "KATHERYNE"],
-    ["CONSTITUTIONAL", "CONVENTIONAL"],
-    ["COMPARTMENTALIZATION", "SEMIAUTOBIOGRAPHICAL"],
-    ["PHYSICIAN", "PHARMACY"],
-    ["FEEFIFOFUM", "FIDDLEDEEDEE"],
-    ["MYLOLLIPOPS", "MYLARBALLOONS"],
-    ["CONNECTICUTCT", "CONSTITUTIONSTATE"],
-    ["MASSACHUSETTSBAYCOLONY", "MINUTEMANNATIONALHISTORICALPARK"],
-    ["AMERICANCOMPUTERSCIENCELEAGUE", "NATIONALACADEMICGAMESLEAGUE"]
-]
+def remove_matching_positions(s1, s2):
+    min_len = min(len(s1), len(s2))
+    r1 = [c1 for c1, c2 in zip(s1, s2) if c1 != c2]
+    r2 = [c2 for c1, c2 in zip(s1, s2) if c1 != c2]
+    return "".join(r1) + s1[min_len:], "".join(r2) + s2[min_len:]
 
-test_output = [
-    "R", "C", "VN", "SBGRPHCL", "RMY", "DLDD", "LPP", "CCC", "SCSBYCLNY", "NTNLCDGM"
-]
 
-for i in range(10):
-    test_result = string_differences(test_input[i][0], test_input[i][1])
+def string_differences(s1, s2):
+    s1 = delete_vowels(delete_double_consonants(s1))
+    s2 = delete_vowels(delete_double_consonants(s2))
 
-    if test_result == test_output[i]:
-        print("Test Case " + str(i) + ": Passed!")
-    else:
-        print("Test Case " + str(i) + ": Failed!")
-        print("Expected output: " + str(test_output[i]))
-        print("Your output: " + str(test_result))
+    s1, s2 = remove_matching_positions(s1, s2)
+    s1, s2 = remove_matching_positions(s1[::-1], s2[::-1])
+    s1, s2 = s1[::-1], s2[::-1]
+
+    return min(s1, s2, key=lambda s: (len(s), s))
+
+
+if __name__ == "__main__":
+    test_cases = [
+        ("MISSISSIPPI", "MISSOURI", "R"),
+        ("CATHERINE", "KATHERYNE", "C"),
+        ("CONSTITUTIONAL", "CONVENTIONAL", "VN"),
+        ("COMPARTMENTALIZATION", "SEMIAUTOBIOGRAPHICAL", "SBGRPHCL"),
+        ("PHYSICIAN", "PHARMACY", "RMY"),
+        ("FEEFIFOFUM", "FIDDLEDEEDEE", "DLDD"),
+        ("MYLOLLIPOPS", "MYLARBALLOONS", "LPP"),
+        ("CONNECTICUTCT", "CONSTITUTIONSTATE", "CCC"),
+        ("MASSACHUSETTSBAYCOLONY", "MINUTEMANNATIONALHISTORICALPARK", "SCSBYCLNY"),
+        ("AMERICANCOMPUTERSCIENCELEAGUE", "NATIONALACADEMICGAMESLEAGUE", "NTNLCDGM"),
+    ]
+
+    for i, (s1, s2, expected) in enumerate(test_cases, start=1):
+        actual = string_differences(s1, s2)
+        if actual == expected:
+            print(f"Test Case {i}: Passed!")
+        else:
+            print(f"Test Case {i}: Failed! Expected {expected}, got {actual}")
