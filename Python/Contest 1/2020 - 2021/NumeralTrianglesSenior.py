@@ -1,7 +1,6 @@
 #
 # ACSL 2020-2021 - Contest 1 - Numeral Triangles - Senior Division
 #
-#
 
 #
 # Complete the 'sum_of_last_row' function below.
