@@ -1,64 +1,61 @@
 #
-# ACSL 2022-2023 - Contest 3 - Create A Tree - Junior Division
+# ACSL 2022-2023 - Contest 3 - Create a Tree - Junior Division
 #
-#
+from bisect import bisect_left
+
 
 #
-# Complete the 'listByValue' function below.
+# Complete the 'create_tree' function below.
 #
 # The function is expected to return a STRING.
-# The function accepts STRING input as parameter.
+# The function accepts STRING text as parameter.
 #
-def list_by_value(s):
+def create_tree(text):
+    if not text:
+        return ""
 
-    letters = []
-    values = []
+    letters = [text[0]]
+    values = [0]
 
-    for k in range(len(s)):
-        if k == 0:
-            letters.append(s[k])
-            values.append(0)
+    for ch in text[1:]:
+        idx = bisect_left(letters, ch)
+        if idx == 0:
+            depth = values[0] + 1
+        elif idx == len(letters):
+            depth = values[-1] + 1
         else:
-            pos = 0
-            for letter in letters:
-                if ord(s[k]) > ord(letter):
-                    pos += 1
-            letters.insert(pos, s[k])
+            depth = max(values[idx - 1], values[idx]) + 1
 
-            index = letters.index(s[k])
-            if index == 0:
-                values.insert(index, values[0]+1)
-            elif index == len(values):
-                values.insert(index, values[index-1]+1)
-            else:
-                values.insert(index, max(values[index-1], values[index])+1)
+        letters.insert(idx, ch)
+        values.insert(idx, depth)
 
-    zip_list = zip(values, letters)
-    sort_list = sorted(zip_list)
+    max_depth = max(values)
+    result = []
+    for target_depth in range(max_depth + 1):
+        for ch, depth in zip(letters, values):
+            if depth == target_depth:
+                result.append(ch)
 
-    result = ""
-    for item in sort_list:
-        result += item[1]
-
-    return result
+    return "".join(result)
 
 
-test_input = [
-    "PYTHONN", "BINARYSEARCHTREE", "CORONAVIRUS", "FINALSFORACSL", "HACKERRANKPLATFORM",
-    "MOTHER", "ACSLCONTEST", "SUPERCALIFRAGILISTIC", "JAVAPROGRAMMING", "ABDFHKMOQTVWYZ"
-]
+if __name__ == "__main__":
+    test_cases = [
+        ("PYTHONN", "PHYOTNN"),
+        ("BINARYSEARCHTREE", "BAIAENCHRERYERST"),
+        ("CORONAVIRUS", "CAOORNRVIUS"),
+        ("FINALSFORACSL", "FAIAFNCLSLORS"),
+        ("HACKERRANKPLATFORM", "HAKACKRAERTFNLPMOR"),
+        ("MOTHER", "MHOETR"),
+        ("ACSLCONTEST", "ACCSLTEOTNS"),
+        ("SUPERCALIFRAGILISTIC", "SPUERTCLRSAIACFLGIII"),
+        ("JAVAPROGRAMMING", "JAVAGPAGIORMRMN"),
+        ("ABDFHKMOQTVWYZ", "ABDFHKMOQTVWYZ"),
+    ]
 
-test_output = [
-    "PHYOTNN", "BAIAENCHRERYERST", "CAOORNRVIUS", "FAIAFNCLSLORS", "HAKACKRAERTFNLPMOR",
-    "MHOETR", "ACCSLTEOTNS", "SPUERTCLRSAIACFLGIII", "JAVAGPAGIORMRMN", "ABDFHKMOQTVWYZ"
-]
-
-for i in range(10):
-    test_result = list_by_value(test_input[i])
-
-    if test_result == test_output[i]:
-        print("Test Case " + str(i) + ": Passed!")
-    else:
-        print("Test Case " + str(i) + ": Failed!")
-        print("Expected output: " + test_output[i])
-        print("Your output: " + test_result)
+    for i, (text, expected) in enumerate(test_cases, start=1):
+        actual = create_tree(text)
+        if actual == expected:
+            print(f"Test Case {i}: Passed!")
+        else:
+            print(f"Test Case {i}: Failed! Expected {expected}, got {actual}")

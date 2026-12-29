@@ -1,107 +1,105 @@
-/**
- *      ACSL 2022-2023 - Contest 3 - Create A Tree - Junior Division
- *
- */
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
-import java.io.*;
-import java.lang.*;
-import java.util.*;
+/**
+ * ACSL 2022-2023 - Contest 3 - Create a Tree - Junior Division
+ */
 
 public class CreateATreeJunior {
 
-    /*
-     * Complete the 'listByValue' function below.
-     *
-     * The function is expected to return a STRING.
-     * The function accepts STRING input as parameter.
-     */
-    static String listByValue (String input) {
-
-        int n = input.length();
-        char[] letters = new char[n];
-        int[] values = new int[n];
-
-        letters[0] = input.charAt(0);
-        values[0] = 0;
-        int maxValue = 0;
-        for (int i = 1; i < n; i++)
-        {
-            int j = 0;
-            char c = input.charAt(i);
-            while (j < i && c > letters[j]) {
-                j++;
+    private static int lowerBound(List<Character> letters, char target) {
+        int left = 0;
+        int right = letters.size();
+        while (left < right) {
+            int mid = left + (right - left) / 2;
+            if (letters.get(mid) < target) {
+                left = mid + 1;
+            } else {
+                right = mid;
             }
-            for (int k = i; k > j; k--)
-            {
-                letters[k] = letters[k-1];
-                values[k] = values[k-1];
-            }
-
-            letters[j] = c;
-            if (j == 0) {
-                values[j] = values[j+1] + 1;
-            }
-            else if (j == i) {
-                values[j] = values[j-1] + 1;
-            }
-            else {
-                values[j] = Math.max(values[j-1], values[j+1]) + 1;
-            }
-
-            maxValue = Math.max(maxValue, values[j]);
         }
-
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i <= maxValue; i++)
-            for (int j = 0; j < n; j++)
-            {
-                if (values[j] == i) {
-                    sb.append(letters[j]);
-                }
-            }
-
-        return sb.toString();
+        return left;
     }
 
-    public static void main (String [] args) {
+    /*
+     * Complete the 'createTree' function below.
+     *
+     * The function is expected to return a STRING.
+     * The function accepts STRING text as parameter.
+     */
+    static String createTree(String text) {
+        if (text == null || text.isEmpty()) {
+            return "";
+        }
 
+        List<Character> letters = new ArrayList<>();
+        List<Integer> values = new ArrayList<>();
+        letters.add(text.charAt(0));
+        values.add(0);
+
+        for (int i = 1; i < text.length(); i++) {
+            char ch = text.charAt(i);
+            int idx = lowerBound(letters, ch);
+            int depth;
+            if (idx == 0) {
+                depth = values.get(0) + 1;
+            } else if (idx == letters.size()) {
+                depth = values.get(values.size() - 1) + 1;
+            } else {
+                depth = Math.max(values.get(idx - 1), values.get(idx)) + 1;
+            }
+
+            letters.add(idx, ch);
+            values.add(idx, depth);
+        }
+
+        int maxDepth = Collections.max(values);
+        StringBuilder result = new StringBuilder(text.length());
+        for (int targetDepth = 0; targetDepth <= maxDepth; targetDepth++) {
+            for (int i = 0; i < letters.size(); i++) {
+                if (values.get(i) == targetDepth) {
+                    result.append(letters.get(i));
+                }
+            }
+        }
+
+        return result.toString();
+    }
+
+    public static void main(String[] args) {
         String[] input = {
-                "PYTHONN",
-                "BINARYSEARCHTREE",
-                "CORONAVIRUS",
-                "FINALSFORACSL",
-                "HACKERRANKPLATFORM",
-                "MOTHER",
-                "ACSLCONTEST",
-                "SUPERCALIFRAGILISTIC",
-                "JAVAPROGRAMMING",
-                "ABDFHKMOQTVWYZ"
+            "PYTHONN",
+            "BINARYSEARCHTREE",
+            "CORONAVIRUS",
+            "FINALSFORACSL",
+            "HACKERRANKPLATFORM",
+            "MOTHER",
+            "ACSLCONTEST",
+            "SUPERCALIFRAGILISTIC",
+            "JAVAPROGRAMMING",
+            "ABDFHKMOQTVWYZ"
         };
 
         String[] output = {
-                "PHYOTNN",
-                "BAIAENCHRERYERST",
-                "CAOORNRVIUS",
-                "FAIAFNCLSLORS",
-                "HAKACKRAERTFNLPMOR",
-                "MHOETR",
-                "ACCSLTEOTNS",
-                "SPUERTCLRSAIACFLGIII",
-                "JAVAGPAGIORMRMN",
-                "ABDFHKMOQTVWYZ"
+            "PHYOTNN",
+            "BAIAENCHRERYERST",
+            "CAOORNRVIUS",
+            "FAIAFNCLSLORS",
+            "HAKACKRAERTFNLPMOR",
+            "MHOETR",
+            "ACCSLTEOTNS",
+            "SPUERTCLRSAIACFLGIII",
+            "JAVAGPAGIORMRMN",
+            "ABDFHKMOQTVWYZ"
         };
 
-        for (int i = 0; i < 10; i++)
-        {
-            String result = listByValue(input[i]);
-
+        for (int i = 0; i < input.length; i++) {
+            String result = createTree(input[i]);
             if (output[i].equals(result)) {
-                System.out.println("Test Case " + i + ": Passed!");
-            }
-            else {
-                System.out.println("Test Case " + i + ": Failed!");
-                System.out.println("Expected output: " + output[i]);
-                System.out.println("Your output: " + result);
+                System.out.printf("Test Case %d: Passed!%n", i + 1);
+            } else {
+                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, output[i], result);
             }
         }
     }

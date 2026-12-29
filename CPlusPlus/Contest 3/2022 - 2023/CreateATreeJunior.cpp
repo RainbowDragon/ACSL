@@ -1,114 +1,89 @@
 /**
- *      ACSL 2022-2023 - Contest 3 - Create A Tree - Junior Division
- *
+ * ACSL 2022-2023 - Contest 3 - Create a Tree - Junior Division
  */
 
-#include <bits/stdc++.h>
-
-using namespace std;
+#include <algorithm>
+#include <array>
+#include <cstddef>
+#include <iostream>
+#include <string>
+#include <vector>
 
 /*
- * Complete the 'listByValue' function below.
+ * Complete the 'create_tree' function below.
  *
  * The function is expected to return a STRING.
- * The function accepts STRING input as parameter.
+ * The function accepts STRING text as parameter.
  */
-string listByValue(string input)
-{
-    int n = input.length();
-    char letters[n];
-    int values[n];
-
-    letters[0] = input[0];
-    values[0] = 0;
-    int maxValue = 0;
-    for (int i = 1; i < n; i++)
-    {
-        int j = 0;
-        char c = input[i];
-        while (j < i && c > letters[j])
-        {
-            j++;
-        }
-        for (int k = i; k > j; k--)
-        {
-            letters[k] = letters[k-1];
-            values[k] = values[k-1];
-        }
-
-        letters[j] = c;
-        if (j == 0)
-        {
-            values[j] = values[j+1] + 1;
-        }
-        else if (j == i)
-        {
-            values[j] = values[j-1] + 1;
-        }
-        else
-        {
-            values[j] = max(values[j-1], values[j+1]) + 1;
-        }
-
-        maxValue = max(maxValue, values[j]);
+std::string create_tree(const std::string& text) {
+    if (text.empty()) {
+        return "";
     }
 
-    string result = "";
-    for (int i = 0; i <= maxValue; i++)
-        for (int j = 0; j < n; j++)
-        {
-            if (values[j] == i)
-            {
-                result += letters[j];
+    std::vector<char> letters{text[0]};
+    std::vector<int> values{0};
+
+    for (std::size_t i = 1; i < text.size(); ++i) {
+        const char ch = text[i];
+        const auto it = std::lower_bound(letters.begin(), letters.end(), ch);
+        const std::size_t idx = static_cast<std::size_t>(it - letters.begin());
+
+        int depth = 0;
+        if (idx == 0) {
+            depth = values.front() + 1;
+        } else if (idx == letters.size()) {
+            depth = values.back() + 1;
+        } else {
+            depth = std::max(values[idx - 1], values[idx]) + 1;
+        }
+
+        letters.insert(letters.begin() + static_cast<std::ptrdiff_t>(idx), ch);
+        values.insert(values.begin() + static_cast<std::ptrdiff_t>(idx), depth);
+    }
+
+    const int max_depth = *std::max_element(values.begin(), values.end());
+    std::string result;
+    result.reserve(text.size());
+
+    for (int target_depth = 0; target_depth <= max_depth; ++target_depth) {
+        for (std::size_t i = 0; i < letters.size(); ++i) {
+            if (values[i] == target_depth) {
+                result.push_back(letters[i]);
             }
         }
+    }
 
     return result;
 }
 
-int main()
-{
-    string input[10] = 
-    {
-        "PYTHONN",
-        "BINARYSEARCHTREE",
-        "CORONAVIRUS",
-        "FINALSFORACSL",
-        "HACKERRANKPLATFORM",
-        "MOTHER",
-        "ACSLCONTEST",
-        "SUPERCALIFRAGILISTIC",
-        "JAVAPROGRAMMING",
-        "ABDFHKMOQTVWYZ"
+int main() {
+    struct TestCase {
+        std::string text;
+        std::string expected;
     };
 
-    string output[10] = 
-    {
-        "PHYOTNN",
-        "BAIAENCHRERYERST",
-        "CAOORNRVIUS",
-        "FAIAFNCLSLORS",
-        "HAKACKRAERTFNLPMOR",
-        "MHOETR",
-        "ACCSLTEOTNS",
-        "SPUERTCLRSAIACFLGIII",
-        "JAVAGPAGIORMRMN",
-        "ABDFHKMOQTVWYZ"
-    };
+    const std::array<TestCase, 10> test_cases = {{
+        {"PYTHONN", "PHYOTNN"},
+        {"BINARYSEARCHTREE", "BAIAENCHRERYERST"},
+        {"CORONAVIRUS", "CAOORNRVIUS"},
+        {"FINALSFORACSL", "FAIAFNCLSLORS"},
+        {"HACKERRANKPLATFORM", "HAKACKRAERTFNLPMOR"},
+        {"MOTHER", "MHOETR"},
+        {"ACSLCONTEST", "ACCSLTEOTNS"},
+        {"SUPERCALIFRAGILISTIC", "SPUERTCLRSAIACFLGIII"},
+        {"JAVAPROGRAMMING", "JAVAGPAGIORMRMN"},
+        {"ABDFHKMOQTVWYZ", "ABDFHKMOQTVWYZ"},
+    }};
 
-    for (int i = 0; i < 10; i++)
-    {
-        string result = listByValue(input[i]);
+    for (std::size_t i = 0; i < test_cases.size(); ++i) {
+        const auto& tc = test_cases[i];
+        const std::string result = create_tree(tc.text);
 
-        if (output[i].compare(result) == 0) 
-        {
-            cout << "Test Case " << i << ": Passed!" << endl;
-        }
-        else 
-        {
-            cout << "Test Case " << i << ": Failed!" << endl;
-            cout << "Expected output: " << output[i] << endl;
-            cout << "Your output: " << result << endl;
+        if (result == tc.expected) {
+            std::cout << "Test Case " << (i + 1) << ": Passed!\n";
+        } else {
+            std::cout << "Test Case " << (i + 1) << ": Failed! "
+                      << "Expected " << tc.expected << ", got " << result << '\n';
         }
     }
 
