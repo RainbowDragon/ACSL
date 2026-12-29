@@ -3,10 +3,6 @@
  *
  */
 
-import java.io.*;
-import java.lang.*;
-import java.util.*;
-
 public class NumeralTrianglesJunior {
 
     /*
@@ -18,65 +14,38 @@ public class NumeralTrianglesJunior {
      *  2. INTEGER d
      *  3. INTEGER r
      */
-    static int sumOfLastRow (int s, int d, int r) {
+    static int sumOfLastRow(int s, int d, int r) {
+        long numbersToSkip = (long) r * (r - 1) / 2;
+        int start = transformToSingleDigit(s);
+        int step = transformToSingleDigit(d);
+        int current = transformToSingleDigit((int) (start + (numbersToSkip % 9) * step));
 
         int sum = 0;
-        int numbersToSkip = r * (r - 1) / 2;
-
-        int firstNumberRthRow = transformToSingleDigit(s);
-        for (int i = 0; i < numbersToSkip; i++)
-        {
-            firstNumberRthRow += d;
-            firstNumberRthRow = transformToSingleDigit(firstNumberRthRow);
+        for (int i = 0; i < r; i++) {
+            sum += current;
+            current = transformToSingleDigit(current + step);
         }
-
-        for (int i = 0; i < r; i++)
-        {
-            sum += transformToSingleDigit(firstNumberRthRow);
-            firstNumberRthRow += d;
-        }
-
         return sum;
     }
 
-    static int transformToSingleDigit (int number) {
-
-        while (number > 9)
-        {
-            int sum = 0;
-            while (number > 0)
-            {
-                sum += number % 10;
-                number /= 10;
-            }
-            number = sum;
-        }
-
-        return number;
+    static int transformToSingleDigit(int number) {
+        return (number - 1) % 9 + 1;
     }
 
-    public static void main (String [] args) {
-
+    public static void main(String[] args) {
         int[][] input = {
-                {2, 3, 5}, {221, 2, 4}, {184, 231, 35}, {71, 5, 27}, {1, 24, 100},
-                {599, 23, 43}, {4326, 1234, 80}, {704, 1776, 200}, {6283, 185, 31}, {3141, 59, 26}
+            {2, 3, 5}, {221, 2, 4}, {184, 231, 35}, {71, 5, 27}, {1, 24, 100},
+            {599, 23, 43}, {4326, 1234, 80}, {704, 1776, 200}, {6283, 185, 31}, {3141, 59, 26}
         };
 
-        int[] output = {
-                28, 17, 140, 135, 397, 218, 399, 1003, 154, 126
-        };
+        int[] output = {28, 17, 140, 135, 397, 218, 399, 1003, 154, 126};
 
-        for (int i = 0; i < 10; i++)
-        {
+        for (int i = 0; i < input.length; i++) {
             int result = sumOfLastRow(input[i][0], input[i][1], input[i][2]);
-
             if (output[i] == result) {
-                System.out.println("Test Case " + i + ": Passed!");
-            }
-            else {
-                System.out.println("Test Case " + i + ": Failed!");
-                System.out.println("Expected output: " + output[i]);
-                System.out.println("Your output: " + result);
+                System.out.printf("Test Case %d: Passed!%n", i + 1);
+            } else {
+                System.out.printf("Test Case %d: Failed! Expected %d, got %d%n", i + 1, output[i], result);
             }
         }
     }
