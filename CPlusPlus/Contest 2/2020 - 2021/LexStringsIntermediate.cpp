@@ -1,124 +1,93 @@
 /**
- *      ACSL 2020-2021 - Contest 2 - Lex Strings - Intermediate Division
- *
+ * ACSL 2020-2021 - Contest 2 - Lex Strings - Intermediate Division
  */
 
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <array>
+#include <cstddef>
+#include <iostream>
+#include <string>
+#include <utility>
+#include <vector>
 
-using namespace std;
-
-bool comparePair(pair<char, int>& a,  pair<char, int>& b)
-{
-    if (a.second == b.second)
-    {
+bool compare_pair(const std::pair<char, int>& a, const std::pair<char, int>& b) {
+    if (a.second == b.second) {
         return a.first < b.first;
     }
-    else
-    {
-        return a.second > b.second;
-    }
+    return a.second > b.second;
 }
 
 /*
- * Complete the 'rearrangeString' function below.
+ * Complete the 'rearrange_string' function below.
  *
  * The function is expected to return a STRING.
  * The function accepts following parameters:
  *  1. STRING s
  *  2. INTEGER n
  */
-string rearrangeString(string s, int n)
-{
-    vector<pair<char, int>> blocks;
-
-    char lastChar = ' ';
+std::string rearrange_string(const std::string& s, int n) {
+    std::vector<std::pair<char, int>> blocks;
+    char last_char = '\0';
     int count = 0;
-    for (int i = 0; i < s.length(); i++)
-    {
-        if (s[i] == lastChar)
-        {
-            count++;
-        }
-        else
-        {
-            count = 1;
-        }
 
-        if (i == s.length() - 1 || s[i] != s[i+1])
-        {
-            blocks.push_back({s[i], count});
-        }
+    for (std::size_t i = 0; i < s.size(); ++i) {
+        count = (s[i] == last_char) ? count + 1 : 1;
 
-        lastChar = s[i];
+        if (i + 1 == s.size() || s[i] != s[i + 1]) {
+            blocks.emplace_back(s[i], count);
+        }
+        last_char = s[i];
     }
 
-    sort(blocks.begin(), blocks.end(), comparePair);
+    std::sort(blocks.begin(), blocks.end(), compare_pair);
 
-    string result = "";
-    lastChar = ' ';
-    int maxLoop = n;
-    for (int i = 0; i < blocks.size(); i++)
-    {
-        char curChar = blocks[i].first;
-        if (curChar != lastChar)
-        {
-            maxLoop = n;
+    std::string result;
+    result.reserve(s.size());
+    last_char = '\0';
+    int remaining = n;
+
+    for (const auto& [ch, block_count] : blocks) {
+        if (ch != last_char) {
+            remaining = n;
         }
-        int loop = min(maxLoop, blocks[i].second);
-        for (int j = 0; j < loop; j++)
-        {
-            result += curChar;
-        }
-        lastChar = curChar;
-        maxLoop -= loop;
+        int append_count = std::min(remaining, block_count);
+        result.append(static_cast<std::size_t>(append_count), ch);
+        last_char = ch;
+        remaining -= append_count;
     }
 
     return result;
 }
 
-int main()
-{
-    string input[10][2] = 
-    {
-        {"MBAMMDXXMMMGGMMZ", "3"},
-        {"MHHHHJLDDHHDDD", "3"},
-        {"THETENNESSEEVOLUNTEERS", "2"},
-        {"MISSISSIPPI", "3"},
-        {"BOOOKEEEPEEERR", "4"},
-        {"BOOOKEEEPEERBBBBUZZZOOKEEEEPEER", "2"},
-        {"MASSACHUSETTSVSMISSISSIPPI", "2"},
-        {"OOOOZESSPPOOOOOYYYSSSUPY", "4"},
-        {"SHESELLSSEASHELLSANDBALLOONS", "3"},
-        {"HHHGGRDDCFFFGGGTTTYUIKJHHH", "1"}
+int main() {
+    struct TestCase {
+        std::string s;
+        int n;
+        std::string expected;
     };
 
-    string output[10] = 
-    {
-        "MMMGGMMMXXABDMZ",
-        "HHHDDDHHJLM",
-        "EENNSSEEHLNORSTTUV",
-        "PPSSSIIIM",
-        "EEEEOOORRBKP",
-        "BBEEOOZZEEOOBKKPPRRU",
-        "PPSSTTAACEHIIMMSSUV",
-        "OOOOSSSYYYPPSSEPUYZ",
-        "LLLOOSSAAABDEEEHHNNSSS",
-        "FGHTDGCIJKRUY"
-    };
+    const std::array<TestCase, 10> test_cases = {{
+        {"MBAMMDXXMMMGGMMZ", 3, "MMMGGMMMXXABDMZ"},
+        {"MHHHHJLDDHHDDD", 3, "HHHDDDHHJLM"},
+        {"THETENNESSEEVOLUNTEERS", 2, "EENNSSEEHLNORSTTUV"},
+        {"MISSISSIPPI", 3, "PPSSSIIIM"},
+        {"BOOOKEEEPEEERR", 4, "EEEEOOORRBKP"},
+        {"BOOOKEEEPEERBBBBUZZZOOKEEEEPEER", 2, "BBEEOOZZEEOOBKKPPRRU"},
+        {"MASSACHUSETTSVSMISSISSIPPI", 2, "PPSSTTAACEHIIMMSSUV"},
+        {"OOOOZESSPPOOOOOYYYSSSUPY", 4, "OOOOSSSYYYPPSSEPUYZ"},
+        {"SHESELLSSEASHELLSANDBALLOONS", 3, "LLLOOSSAAABDEEEHHNNSSS"},
+        {"HHHGGRDDCFFFGGGTTTYUIKJHHH", 1, "FGHTDGCIJKRUY"},
+    }};
 
-    for (int i = 0; i < 10; i++)
-    {
-        string result = rearrangeString(input[i][0], stoi(input[i][1]));
+    for (std::size_t i = 0; i < test_cases.size(); ++i) {
+        const auto& tc = test_cases[i];
+        std::string result = rearrange_string(tc.s, tc.n);
 
-        if (output[i].compare(result) == 0)
-        {
-            cout << "Test Case " << i << ": Passed!" << endl;
-        }
-        else 
-        {
-            cout << "Test Case " << i << ": Failed!" << endl;
-            cout << "Expected output: " << output[i] << endl;
-            cout << "Your output: " << result << endl;
+        if (result == tc.expected) {
+            std::cout << "Test Case " << (i + 1) << ": Passed!\n";
+        } else {
+            std::cout << "Test Case " << (i + 1) << ": Failed! "
+                      << "Expected " << tc.expected << ", got " << result << '\n';
         }
     }
 

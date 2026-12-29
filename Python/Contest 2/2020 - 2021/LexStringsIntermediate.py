@@ -1,10 +1,11 @@
 #
 # ACSL 2020-2021 - Contest 2 - Lex Strings - Intermediate Division
 #
-#
+from itertools import groupby
+
 
 #
-# Complete the 'rearrangeString' function below.
+# Complete the 'rearranged_string' function below.
 #
 # The function is expected to return a STRING.
 # The function accepts following parameters:
@@ -12,69 +13,30 @@
 #  2. INTEGER n
 #
 def rearranged_string(s, n):
+    blocks = ["".join(group) for _, group in groupby(s)]
+    blocks.sort(key=lambda block: (-len(block), block))
 
-    blocks = find_blocks(s)
-
-    blocks.sort()
-    blocks.sort(key=len, reverse=True)
-
-    blocks = find_blocks("".join(blocks))
-
-    for k in range(len(blocks)):
-        if len(blocks[k]) > n:
-            blocks[k] = blocks[k][:n]
-
-    return "".join(blocks)
+    rearranged = "".join(blocks)
+    return "".join("".join(group)[:n] for _, group in groupby(rearranged))
 
 
-def find_blocks(s):
+if __name__ == "__main__":
+    test_cases = [
+        ("MBAMMDXXMMMGGMMZ", 3, "MMMGGMMMXXABDMZ"),
+        ("MHHHHJLDDHHDDD", 3, "HHHDDDHHJLM"),
+        ("THETENNESSEEVOLUNTEERS", 2, "EENNSSEEHLNORSTTUV"),
+        ("MISSISSIPPI", 3, "PPSSSIIIM"),
+        ("BOOOKEEEPEEERR", 4, "EEEEOOORRBKP"),
+        ("BOOOKEEEPEERBBBBUZZZOOKEEEEPEER", 2, "BBEEOOZZEEOOBKKPPRRU"),
+        ("MASSACHUSETTSVSMISSISSIPPI", 2, "PPSSTTAACEHIIMMSSUV"),
+        ("OOOOZESSPPOOOOOYYYSSSUPY", 4, "OOOOSSSYYYPPSSEPUYZ"),
+        ("SHESELLSSEASHELLSANDBALLOONS", 3, "LLLOOSSAAABDEEEHHNNSSS"),
+        ("HHHGGRDDCFFFGGGTTTYUIKJHHH", 1, "FGHTDGCIJKRUY"),
+    ]
 
-    blocks = []
-    last_index = 0
-    last_char = ' '
-    for k in range(len(s)):
-        if s[k] != last_char:
-            blocks.append(s[last_index:k])
-            last_index = k
-            last_char = s[k]
-
-    blocks.append(s[last_index:len(s)])
-
-    return blocks
-
-
-test_input = [
-    ["MBAMMDXXMMMGGMMZ", "3"],
-    ["MHHHHJLDDHHDDD", "3"],
-    ["THETENNESSEEVOLUNTEERS", "2"],
-    ["MISSISSIPPI", "3"],
-    ["BOOOKEEEPEEERR", "4"],
-    ["BOOOKEEEPEERBBBBUZZZOOKEEEEPEER", "2"],
-    ["MASSACHUSETTSVSMISSISSIPPI", "2"],
-    ["OOOOZESSPPOOOOOYYYSSSUPY", "4"],
-    ["SHESELLSSEASHELLSANDBALLOONS", "3"],
-    ["HHHGGRDDCFFFGGGTTTYUIKJHHH", "1"]
-]
-
-test_output = [
-    "MMMGGMMMXXABDMZ",
-    "HHHDDDHHJLM",
-    "EENNSSEEHLNORSTTUV",
-    "PPSSSIIIM",
-    "EEEEOOORRBKP",
-    "BBEEOOZZEEOOBKKPPRRU",
-    "PPSSTTAACEHIIMMSSUV",
-    "OOOOSSSYYYPPSSEPUYZ",
-    "LLLOOSSAAABDEEEHHNNSSS",
-    "FGHTDGCIJKRUY"
-]
-
-for i in range(10):
-    test_result = rearranged_string(test_input[i][0], int(test_input[i][1]))
-
-    if test_result == test_output[i]:
-        print("Test Case " + str(i) + ": Passed!")
-    else:
-        print("Test Case " + str(i) + ": Failed!")
-        print("Expected output: " + str(test_output[i]))
-        print("Your output: " + str(test_result))
+    for i, (s, n, expected) in enumerate(test_cases, start=1):
+        actual = rearranged_string(s, n)
+        if actual == expected:
+            print(f"Test Case {i}: Passed!")
+        else:
+            print(f"Test Case {i}: Failed! Expected {expected}, got {actual}")
