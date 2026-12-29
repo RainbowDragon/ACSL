@@ -1,11 +1,6 @@
 /**
- *      ACSL 2021-2022 - Contest 4 - Fibonacci & Mandelbrot - Junior Division
- *
+ * ACSL 2021-2022 - Contest 4 - Fibonacci & Mandelbrot - Junior Division
  */
-
-import java.io.*;
-import java.lang.*;
-import java.util.*;
 
 public class FibonacciMandelbrotJunior {
 
@@ -14,89 +9,61 @@ public class FibonacciMandelbrotJunior {
      *
      * The function is expected to return a STRING.
      * The function accepts following parameters:
-     * 1. FLOAT realPartC
-     * 2. FLOAT imagPartC
+     *  1. DOUBLE realPartC
+     *  2. DOUBLE imagPartC
      */
-    static String absResult (float realPartC, float imagPartC) {
+    static String absResult(double realPartC, double imagPartC) {
+        double realZ = 0.0;
+        double imagZ = 0.0;
 
-        float[] C = new float[]{realPartC, imagPartC};
-        float[] number = new float[]{0f, 0f};
+        for (int iteration = 1; iteration <= 5; iteration++) {
+            double nextReal = realZ * realZ - imagZ * imagZ + realPartC;
+            double nextImag = 2.0 * realZ * imagZ + imagPartC;
+            realZ = nextReal;
+            imagZ = nextImag;
 
-        String result = "";
-        boolean escape = false;
-        for (int i = 1; i <= 5; i++)
-        {
-            number = function(number, C);
-            if (absoluteValueSquare(number) > 16) {
-                result = "ESCAPES " + i;
-                escape = true;
-                break;
+            double magnitude = Math.hypot(realZ, imagZ);
+            if (magnitude > 4.0) {
+                return "ESCAPES " + iteration;
             }
         }
 
-        if (!escape) {
-            result = String.format("%.3f", Math.sqrt((double)absoluteValueSquare(number)));
-        }
-
-        return result;
+        return String.format("%.3f", Math.hypot(realZ, imagZ));
     }
 
-    static float[] addition (float[] first, float[] second) {
-
-        float[] result = new float[2];
-        result[0] = first[0] + second[0];
-        result[1] = first[1] + second[1];
-
-        return result;
-    }
-
-    static float[] multiplication (float[] first, float[] second) {
-
-        float[] result = new float[2];
-        result[0] = first[0]*second[0] - first[1]*second[1];
-        result[1] = first[0]*second[1] + first[1]*second[0];
-
-        return result;
-    }
-
-    static float absoluteValueSquare (float[] number) {
-
-        float result = number[0]*number[0] + number[1]*number[1];
-
-        return result;
-    }
-
-    static float[] function (float[] number, float[] C) {
-
-        float[] result = multiplication(number, number);
-        result = addition(result, C);
-
-        return result;
-    }
-
-    public static void main (String [] args) {
-
-        float[][] input = {
-                {0.3f, -0.67f}, {2.0f, -0.3f}, {-0.5f, 0.56f}, {-0.62f, 0.43f}, {0.0f, 0.543f},
-                {0.45f, -0.56f}, {-0.325f, 0.765f}, {0.561f, -0.456f}, {-0.213f, 0.729f}, {-0.053f, 0.0f}
+    public static void main(String[] args) {
+        double[][] input = {
+            {0.3, -0.67},
+            {2.0, -0.3},
+            {-0.5, 0.56},
+            {-0.62, 0.43},
+            {0.0, 0.543},
+            {0.45, -0.56},
+            {-0.325, 0.765},
+            {0.561, -0.456},
+            {-0.213, 0.729},
+            {-0.053, 0.0}
         };
 
         String[] output = {
-                "0.817", "ESCAPES 2", "0.018", "0.508", "0.574",
-                "2.153", "1.057", "ESCAPES 5", "0.834", "0.050"
+            "0.817",
+            "ESCAPES 2",
+            "0.018",
+            "0.508",
+            "0.574",
+            "2.153",
+            "1.057",
+            "ESCAPES 5",
+            "0.834",
+            "0.050"
         };
 
-        for (int i = 0; i < 10; i++)
-        {
+        for (int i = 0; i < input.length; i++) {
             String result = absResult(input[i][0], input[i][1]);
-
             if (output[i].equals(result)) {
-                System.out.println("Test Case " + i + ": Passed!");
-            }
-            else {
-                System.out.println("Test Case " + i + ": Failed!");
-                System.out.println("Expected output: " + output[i]);
-                System.out.println("Your output: " + result);
+                System.out.printf("Test Case %d: Passed!%n", i + 1);
+            } else {
+                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, output[i], result);
             }
         }
     }

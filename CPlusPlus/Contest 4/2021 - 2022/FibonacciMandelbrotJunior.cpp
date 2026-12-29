@@ -1,108 +1,70 @@
 /**
- *      ACSL 2021-2022 - Contest 4 - Fibonacci & Mandelbrot - Junior Division
- *
+ * ACSL 2021-2022 - Contest 4 - Fibonacci & Mandelbrot - Junior Division
  */
 
-#include <bits/stdc++.h>
-
-using namespace std;
-
-pair<float, float> addition(pair<float, float> A, pair<float, float> B)
-{
-    pair<float, float> result;
-    result.first = A.first + B.first;
-    result.second = A.second + B.second;
-
-    return result;
-}
-
-pair<float, float> multiplication(pair<float, float> A, pair<float, float> B)
-{
-    pair<float, float> result;
-    result.first = A.first*B.first - A.second*B.second;
-    result.second = A.first*B.second + A.second*B.first;
-
-    return result;
-}
-
-float absoluteValueSquare(pair<float, float> number)
-{
-    float result = number.first*number.first + number.second*number.second;
-
-    return result;
-}
-
-pair<float, float> transformation(pair<float, float> number, pair<float, float> C)
-{
-    pair<float, float> result = multiplication(number, number);
-    result = addition(result, C); 
-
-    return result;
-}
+#include <array>
+#include <cmath>
+#include <complex>
+#include <cstddef>
+#include <iomanip>
+#include <iostream>
+#include <sstream>
+#include <string>
 
 /*
- * Complete the 'absResult' function below.
+ * Complete the 'abs_result' function below.
  *
  * The function is expected to return a STRING.
  * The function accepts following parameters:
- *  1. FLOAT realPartC
- *  2. FLOAT imagPartC
+ *  1. DOUBLE real_part_c
+ *  2. DOUBLE imag_part_c
  */
-string absResult(float realPartC, float imagPartC)
-{
-    pair<float, float> C = {realPartC, imagPartC};
-    pair<float, float> number = {0.0f, 0.0f};
+std::string abs_result(double real_part_c, double imag_part_c) {
+    const std::complex<double> c(real_part_c, imag_part_c);
+    std::complex<double> z(0.0, 0.0);
 
-    string result = "";
-    bool escape = false;
-    for (int i = 1; i <= 5; i++)
-    {
-        number = transformation(number, C);
-        if (absoluteValueSquare(number) > 16)
-        {
-            result = "ESCAPES " + to_string(i);
-            escape = true;
-            break;
+    for (int iteration = 1; iteration <= 5; ++iteration) {
+        z = z * z + c;
+        double magnitude = std::abs(z);
+        if (magnitude > 4.0) {
+            return "ESCAPES " + std::to_string(iteration);
         }
     }
 
-    if (!escape)
-    {
-        stringstream ss;
-        ss << fixed << setprecision(3) << sqrt(absoluteValueSquare(number));
-        result = ss.str();
-    }
-
-    return result;
+    std::ostringstream oss;
+    oss << std::fixed << std::setprecision(3) << std::abs(z);
+    return oss.str();
 }
 
-int main()
-{
-    float input[10][2] = 
-    {
-        {0.3f, -0.67f}, {2.0f, -0.3f}, {-0.5f, 0.56f}, {-0.62f, 0.43f}, {0.0f, 0.543f},
-        {0.45f, -0.56f}, {-0.325f, 0.765f}, {0.561f, -0.456f}, {-0.213f, 0.729f}, {-0.053f, 0.0f}
+int main() {
+    struct TestCase {
+        double real_part_c;
+        double imag_part_c;
+        std::string expected;
     };
 
-    string output[10] = 
-    {
-        "0.817", "ESCAPES 2", "0.018", "0.508", "0.574", 
-        "2.153", "1.057", "ESCAPES 5", "0.834", "0.050"
-    };
+    const std::array<TestCase, 10> test_cases = {{
+        {0.3, -0.67, "0.817"},
+        {2.0, -0.3, "ESCAPES 2"},
+        {-0.5, 0.56, "0.018"},
+        {-0.62, 0.43, "0.508"},
+        {0.0, 0.543, "0.574"},
+        {0.45, -0.56, "2.153"},
+        {-0.325, 0.765, "1.057"},
+        {0.561, -0.456, "ESCAPES 5"},
+        {-0.213, 0.729, "0.834"},
+        {-0.053, 0.0, "0.050"},
+    }};
 
-    for (int i = 0; i < 10; i++)
-    {
-        string result = absResult(input[i][0], input[i][1]);
+    for (std::size_t i = 0; i < test_cases.size(); ++i) {
+        const auto& tc = test_cases[i];
+        std::string result = abs_result(tc.real_part_c, tc.imag_part_c);
 
-        if (output[i].compare(result) == 0) 
-        {
-            cout << "Test Case " << i << ": Passed!" << endl;
-        }
-        else 
-        {
-            cout << "Test Case " << i << ": Failed!" << endl;
-            cout << "Expected output: " << output[i] << endl;
-            cout << "Your output: " << result << endl;
+        if (result == tc.expected) {
+            std::cout << "Test Case " << (i + 1) << ": Passed!\n";
+        } else {
+            std::cout << "Test Case " << (i + 1) << ": Failed! "
+                      << "Expected " << tc.expected << ", got " << result << '\n';
         }
     }
 
