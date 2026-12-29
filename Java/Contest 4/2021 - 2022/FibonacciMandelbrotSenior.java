@@ -1,183 +1,143 @@
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
 /**
- *      ACSL 2021-2022 - Contest 4 - Fibonacci & Mandelbrot - Senior Division
- *
+ * ACSL 2021-2022 - Contest 4 - Fibonacci & Mandelbrot - Senior Division
  */
 
-import java.io.*;
-import java.lang.*;
-import java.text.DecimalFormat;
-import java.util.*;
-
 public class FibonacciMandelbrotSenior {
+
+    private static Set<Integer> buildFibonacciSet(int limit) {
+        Set<Integer> fibs = new HashSet<>();
+        fibs.add(1);
+        fibs.add(2);
+        int first = 1;
+        int second = 2;
+        while (true) {
+            int next = first + second;
+            first = second;
+            second = next;
+            if (second > limit) {
+                break;
+            }
+            fibs.add(second);
+        }
+        return fibs;
+    }
+
+    private static double roundToThousandth(double value) {
+        return Math.round(value * 1000.0) / 1000.0;
+    }
+
+    private static double[] addComplex(double[] first, double[] second) {
+        return new double[]{first[0] + second[0], first[1] + second[1]};
+    }
+
+    private static double[] multiplyComplex(double[] first, double[] second) {
+        double real = first[0] * second[0] - first[1] * second[1];
+        double imag = first[0] * second[1] + first[1] * second[0];
+        return new double[]{real, imag};
+    }
+
+    private static double absSquared(double[] number) {
+        return number[0] * number[0] + number[1] * number[1];
+    }
+
+    private static double[] stepFunction(double[] number, double[] c) {
+        double[] sum = addComplex(multiplyComplex(number, number), c);
+        return new double[]{roundToThousandth(sum[0]), roundToThousandth(sum[1])};
+    }
+
+    private static int cycleLengthForPoint(double realC, double imagC) {
+        double[] c = {roundToThousandth(realC), roundToThousandth(imagC)};
+        double[] current = {0.0, 0.0};
+        List<double[]> history = new ArrayList<>();
+        history.add(current);
+
+        for (int iteration = 1; iteration <= 501; iteration++) {
+            current = stepFunction(current, c);
+
+            if (absSquared(current) > 16.0) {
+                return 0;
+            }
+
+            for (int prevIdx = 0; prevIdx < history.size(); prevIdx++) {
+                double[] prev = history.get(prevIdx);
+                if (Double.compare(prev[0], current[0]) == 0
+                        && Double.compare(prev[1], current[1]) == 0) {
+                    return iteration - prevIdx;
+                }
+            }
+
+            history.add(current);
+        }
+
+        return 0;
+    }
 
     /*
      * Complete the 'numFibonacciCycles' function below.
      *
      * The function is expected to return an INTEGER.
      * The function accepts following parameters:
-     * 1. FLOAT realPartLL
-     * 2. FLOAT imagPartLL
-     * 3. FLOAT realPartUR
-     * 4. FLOAT imagPartUR
-     * 5. FLOAT incr
+     *  1. DOUBLE realPartLL
+     *  2. DOUBLE imagPartLL
+     *  3. DOUBLE realPartUR
+     *  4. DOUBLE imagPartUR
+     *  5. DOUBLE incr
      */
-    static int numFibonacciCycles (float realPartLL, float imagPartLL, float realPartUR, float imagPartUR, float incr) {
+    static int numFibonacciCycles(
+            double realPartLL,
+            double imagPartLL,
+            double realPartUR,
+            double imagPartUR,
+            double incr
+    ) {
+        int nx = (int) Math.round((realPartUR - realPartLL) / incr) + 1;
+        int ny = (int) Math.round((imagPartUR - imagPartLL) / incr) + 1;
+        Set<Integer> fibSet = buildFibonacciSet(500);
 
-        int nx = Math.round((realPartUR - realPartLL) / incr);
-        int ny = Math.round((imagPartUR - imagPartLL) / incr);
-
-        int result = 0;
-        HashSet<Integer> fibonacciSet = getFibonacciSet();
-
-        for (int i = 0; i <= nx; i++)
-            for (int j = 0; j <= ny; j++)
-            {
-                float realPart = Float.parseFloat(df.format(realPartLL+incr*i));
-                float imagPart = Float.parseFloat(df.format(imagPartLL+incr*j));
-                int cycleLength = getCycleLength(realPart, imagPart);
-
-                if (fibonacciSet.contains(cycleLength)) {
-                    result++;
+        int total = 0;
+        for (int x = 0; x < nx; x++) {
+            double realC = realPartLL + incr * x;
+            for (int y = 0; y < ny; y++) {
+                double imagC = imagPartLL + incr * y;
+                int length = cycleLengthForPoint(realC, imagC);
+                if (fibSet.contains(length)) {
+                    total++;
                 }
             }
-
-        return result;
-    }
-
-    static HashSet<Integer> getFibonacciSet () {
-
-        HashSet<Integer> fibonacciSet = new HashSet<>();
-        int first = 1;
-        int second = 2;
-        fibonacciSet.add(1);
-        fibonacciSet.add(2);
-
-        while (second <= 500)
-        {
-            int temp = first;
-            first = second;
-            second = temp + first;
-            fibonacciSet.add(second);
         }
 
-        return fibonacciSet;
-    }
-    static int getCycleLength (double realPartC, double imagPartC) {
-
-        double[] C = round(new double[]{realPartC, imagPartC});
-        double[] number = new double[]{0f, 0f};
-
-        ArrayList<Double> realList = new ArrayList<>();
-        ArrayList<Double> imagList = new ArrayList<>();
-        realList.add(number[0]);
-        imagList.add(number[1]);
-
-        int result = 0;
-        int n = 0;
-        while (n <= 500)
-        {
-            n++;
-            number = function(number, C);
-
-            if (absoluteValueSquare(number) > 16) {
-                result = 0;
-                break;
-            }
-
-            boolean found = false;
-            for (int i = 0; i < n; i++)
-            {
-                if (realList.get(i) == number[0] && imagList.get(i) == number[1]) {
-                    found = true;
-                    result = n - i;
-                    break;
-                }
-            }
-
-            if (found) {
-                break;
-            }
-
-            realList.add(number[0]);
-            imagList.add(number[1]);
-        }
-
-        return result;
+        return total;
     }
 
-    static double[] addition (double[] first, double[] second) {
-
-        double[] result = new double[2];
-        result[0] = first[0] + second[0];
-        result[1] = first[1] + second[1];
-
-        return result;
-    }
-
-    static double[] multiplication (double[] first, double[] second) {
-
-        double[] result = new double[2];
-        result[0] = first[0]*second[0] - first[1]*second[1];
-        result[1] = first[0]*second[1] + first[1]*second[0];
-
-        return result;
-    }
-
-    static double absoluteValueSquare (double[] number) {
-
-        double result = number[0]*number[0] + number[1]*number[1];
-
-        return result;
-    }
-
-    private static final DecimalFormat df = new DecimalFormat("0.000");
-    static double[] round (double[] number) {
-
-        double[] result = new double[2];
-        result[0] = Double.parseDouble(df.format(number[0]));
-        result[1] = Double.parseDouble(df.format(number[1]));
-
-        return result;
-    }
-
-    static double[] function (double[] number, double[] C) {
-
-        double[] result = round(multiplication(number, number));
-        result = round(addition(result, C));
-
-        return result;
-    }
-
-    public static void main (String [] args) {
-
-        float[][] input = {
-                {0.1f, 0.2f, 0.4f, 0.35f, 0.075f},
-                {-0.1f, -0.1f, 0.0f, 0.1f, 0.05f},
-                {-2.5f, -1.0f, -2.0f, 0.0f, 0.05f},
-                {-0.1f, -0.3f, -0.05f, -0.2f, 0.005f},
-                {-0.3f, -0.3f, 0.2f, 0.2f, 0.1f},
-                {-1.5f, -1.5f, 1.5f, 1.5f, 0.2f},
-                {-0.4f, -0.3f, 0.4f, 0.3f, 0.06f},
-                {0.175f, -0.1f, 0.235f, 0.4f, 0.006f},
-                {-0.2f, -0.2f, 0.0f, 0.5f, 0.02f},
-                {-0.375f, -0.1f, 0.075f, 0.5f, 0.025f}
+    public static void main(String[] args) {
+        double[][] input = {
+            {0.1, 0.2, 0.4, 0.35, 0.075},
+            {-0.1, -0.1, 0.0, 0.1, 0.05},
+            {-2.5, -1.0, -2.0, 0.0, 0.05},
+            {-0.1, -0.3, -0.05, -0.2, 0.005},
+            {-0.3, -0.3, 0.2, 0.2, 0.1},
+            {-1.5, -1.5, 1.5, 1.5, 0.2},
+            {-0.4, -0.3, 0.4, 0.3, 0.06},
+            {0.175, -0.1, 0.235, 0.4, 0.006},
+            {-0.2, -0.2, 0.0, 0.5, 0.02},
+            {-0.375, -0.1, 0.075, 0.5, 0.025}
         };
 
-        int[] output = {
-                9, 15, 1, 222, 34, 30, 127, 764, 388, 456
-        };
+        int[] output = {9, 15, 1, 222, 34, 30, 127, 764, 388, 456};
 
-        for (int i = 0; i < 10; i++)
-        {
-            int result = numFibonacciCycles(input[i][0], input[i][1], input[i][2], input[i][3], input[i][4]);
-
+        for (int i = 0; i < input.length; i++) {
+            int result = numFibonacciCycles(
+                input[i][0], input[i][1], input[i][2], input[i][3], input[i][4]
+            );
             if (output[i] == result) {
-                System.out.println("Test Case " + i + ": Passed!");
-            }
-            else {
-                System.out.println("Test Case " + i + ": Failed!");
-                System.out.println("Expected output: " + output[i]);
-                System.out.println("Your output: " + result);
+                System.out.printf("Test Case %d: Passed!%n", i + 1);
+            } else {
+                System.out.printf("Test Case %d: Failed! Expected %d, got %d%n", i + 1, output[i], result);
             }
         }
     }
