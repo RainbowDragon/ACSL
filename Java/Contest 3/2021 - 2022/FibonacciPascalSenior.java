@@ -1,69 +1,19 @@
-/**
- *      ACSL 2021-2022 - Contest 3 - Fibonacci & Pascal - Senior Division
- *
- */
+import java.util.HashMap;
+import java.util.Map;
 
-import java.io.*;
-import java.lang.*;
-import java.util.*;
+/**
+ * ACSL 2021-2022 - Contest 3 - Fibonacci & Pascal - Senior Division
+ */
 
 public class FibonacciPascalSenior {
 
-    /*
-     * Complete the 'countUniqueValues' function below.
-     *
-     * The function is expected to return an INTEGER.
-     * The function accepts INTEGER fibNumber as parameter.
-     */
-    static int countUniqueValues (int fibNumber) {
-
-        int index = getFibonacciIndex(fibNumber);
-
-        HashMap<Long, Integer> countMap = new HashMap<>();
-        for (int k = 1; k <= index; k++)
-        {
-            int i = 0;
-            int n = k;
-            long current = 1;
-            if (countMap.containsKey(current)) {
-                countMap.put(current, countMap.get(current)+1);
-            }
-            else {
-                countMap.put(current, 1);
-            }
-
-            while (i + 1 < n) {
-                current = (current * (n - i) * (n - i - 1)) / n / (i + 1);
-                n--;
-                i++;
-                if (countMap.containsKey(current)) {
-                    countMap.put(current, countMap.get(current)+1);
-                }
-                else {
-                    countMap.put(current, 1);
-                }
-            }
-        }
-
-        int result = 0;
-        for (long key : countMap.keySet())
-        {
-            if (countMap.get(key) == 1) {
-                result++;
-            }
-        }
-
-        return result;
-    }
-
-    static int getFibonacciIndex (int fibNumber) {
-
+    private static int getFibonacciIndex(long fibNumber) {
         int index = 1;
-        int first = 1;
-        int second = 1;
+        long first = 1;
+        long second = 1;
 
         while (second < fibNumber) {
-            int temp = first;
+            long temp = first;
             first = second;
             second += temp;
             index++;
@@ -72,27 +22,53 @@ public class FibonacciPascalSenior {
         return index;
     }
 
-    public static void main (String [] args) {
+    /*
+     * Complete the 'countUniqueValues' function below.
+     *
+     * The function is expected to return an INTEGER.
+     * The function accepts LONG_INTEGER fibNumber as parameter.
+     */
+    static int countUniqueValues(long fibNumber) {
+        int index = getFibonacciIndex(fibNumber);
+        Map<Long, Integer> countMap = new HashMap<>();
 
-        int[] input = {
-                8, 89, 610, 10946, 317811, 55, 1597, 832040, 9227465, 1836311903
-        };
+        for (int k = 1; k <= index; k++) {
+            int i = 0;
+            int n = k;
+            long current = 1;
+            countMap.merge(current, 1, Integer::sum);
 
-        int[] output = {
-                2, 8, 16, 31, 58, 6, 21, 67, 96, 171
-        };
-
-        for (int i = 0; i < 10; i++)
-        {
-            int result = countUniqueValues(input[i]);
-
-            if (output[i] == result) {
-                System.out.println("Test Case " + i + ": Passed!");
+            while (i + 1 < n) {
+                current = (current * (n - i) * (n - i - 1)) / ((long) n * (i + 1));
+                n--;
+                i++;
+                countMap.merge(current, 1, Integer::sum);
             }
-            else {
-                System.out.println("Test Case " + i + ": Failed!");
-                System.out.println("Expected output: " + output[i]);
-                System.out.println("Your output: " + result);
+        }
+
+        int result = 0;
+        for (int count : countMap.values()) {
+            if (count == 1) {
+                result++;
+            }
+        }
+
+        return result;
+    }
+
+    public static void main(String[] args) {
+        long[] input = {
+            8, 89, 610, 10946, 317811, 55, 1597, 832040, 9227465, 1836311903
+        };
+
+        int[] output = {2, 8, 16, 31, 58, 6, 21, 67, 96, 171};
+
+        for (int i = 0; i < input.length; i++) {
+            int result = countUniqueValues(input[i]);
+            if (output[i] == result) {
+                System.out.printf("Test Case %d: Passed!%n", i + 1);
+            } else {
+                System.out.printf("Test Case %d: Failed! Expected %d, got %d%n", i + 1, output[i], result);
             }
         }
     }
