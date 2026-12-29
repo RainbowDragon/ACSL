@@ -1,12 +1,6 @@
 /**
- *      ACSL 2020-2021 - Contest 1 - Numeral Triangles - Intermediate Division
- *
+ * ACSL 2020-2021 - Contest 1 - Numeral Triangles - Intermediate Division
  */
-
-import java.io.*;
-import java.lang.*;
-import java.util.*;
-
 public class NumeralTrianglesIntermediate {
 
     /*
@@ -18,74 +12,57 @@ public class NumeralTrianglesIntermediate {
      *  2. INTEGER d
      *  3. INTEGER r
      */
-    static int sumOfLastRow (int s, int d, int r) {
+    static int sumOfLastRow(int s, int d, int r) {
+        long numbersToSkip = (long) r * (r - 1) / 2;
+        long start = octToDecimal(s);
+        long delta = octToDecimal(d);
+        long current = start + delta * numbersToSkip;
 
         int sum = 0;
-        int numbersToSkip = r * (r - 1) / 2;
-
-        int startingNumber = oct2decimal(s);
-        int delta = oct2decimal(d);
-        int firstNumberRthRow = startingNumber + delta * numbersToSkip;
-
-        for (int i = 0; i < r; i++)
-        {
-            sum += sumOfOctDigit(firstNumberRthRow);
-            firstNumberRthRow += delta;
+        for (int i = 0; i < r; i++) {
+            sum += sumOfOctDigit(current);
+            current += delta;
         }
-
         return sum;
     }
 
-    static int oct2decimal (int octNumber) {
-
+    static int octToDecimal(int octNumber) {
         int number = 0;
         int base = 1;
 
-        while (octNumber > 0)
-        {
+        while (octNumber > 0) {
             int digit = octNumber % 10;
             number += digit * base;
             base *= 8;
             octNumber /= 10;
         }
-
         return number;
     }
 
-    static int sumOfOctDigit (int number) {
-
+    static int sumOfOctDigit(long number) {
         int sum = 0;
 
         while (number > 0) {
-            sum += number % 8;
+            sum += (int) (number % 8);
             number /= 8;
         }
-
         return sum;
     }
 
-    public static void main (String [] args) {
-
+    public static void main(String[] args) {
         int[][] input = {
-                {2, 3, 5}, {221, 2, 4}, {1, 4, 20}, {10, 10, 10}, {3245, 5, 11},
-                {4567, 7, 65}, {3141, 5, 26}, {765, 43, 21}, {704, 1776, 20}, {77, 7, 100}
+            {2, 3, 5}, {221, 2, 4}, {1, 4, 20}, {10, 10, 10}, {3245, 5, 11},
+            {4567, 7, 65}, {3141, 5, 26}, {765, 43, 21}, {704, 1776, 20}, {77, 7, 100}
         };
 
-        int[] output = {
-                36, 38, 230, 99, 178, 1038, 429, 329, 374, 1547
-        };
+        int[] output = {36, 38, 230, 99, 178, 1038, 429, 329, 374, 1547};
 
-        for (int i = 0; i < 10; i++)
-        {
+        for (int i = 0; i < input.length; i++) {
             int result = sumOfLastRow(input[i][0], input[i][1], input[i][2]);
-
             if (output[i] == result) {
-                System.out.println("Test Case " + i + ": Passed!");
-            }
-            else {
-                System.out.println("Test Case " + i + ": Failed!");
-                System.out.println("Expected output: " + output[i]);
-                System.out.println("Your output: " + result);
+                System.out.printf("Test Case %d: Passed!%n", i + 1);
+            } else {
+                System.out.printf("Test Case %d: Failed! Expected %d, got %d%n", i + 1, output[i], result);
             }
         }
     }
