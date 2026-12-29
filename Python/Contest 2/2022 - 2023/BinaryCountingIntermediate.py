@@ -1,82 +1,49 @@
 #
 # ACSL 2022-2023 - Contest 2 - Binary Counting - Intermediate Division
 #
-#
 
 #
-# Complete the 'findLastBinary' function below.
+# Complete the 'find_last_binary' function below.
 #
 # The function is expected to return an INTEGER.
 # The function accepts STRING s as parameter.
 #
 def find_last_binary(s):
-
-    concatenated_str = ""
-    for k in range(len(s)):
-        binary_str = get_binary_string_for_char(s[k])
-        concatenated_str += binary_str
+    binary_str = "".join(f"{ord(ch):08b}" for ch in s)
 
     number = 0
-    found = False
-    while not found:
-        number_str = get_binary_string_for_int(number)
-        len_number_str = len(number_str)
+    while True:
+        target = f"{number:b}"
+        first = binary_str.find(target)
+        if first == -1:
+            return number - 1
 
-        first = concatenated_str.find(number_str)
-        if first != -1:
-            concatenated_str = concatenated_str[0:first] + concatenated_str[(first+len_number_str):]
+        binary_str = binary_str[:first] + binary_str[first + len(target):]
 
-        last = concatenated_str.rfind(number_str)
+        last = binary_str.rfind(target)
         if last != -1:
-            concatenated_str = concatenated_str[0:last] + concatenated_str[(last+len_number_str):]
+            binary_str = binary_str[:last] + binary_str[last + len(target):]
 
-        if first == -1 and last == -1:
-            number -= 1
-            found = True
+        number += 1
+
+
+if __name__ == "__main__":
+    test_cases = [
+        ("Roses are red.", 12),
+        ("A is Alpha; B is Bravo; C is Charlie.", 20),
+        ("A stitch in time saves nine.", 14),
+        ("1, 2: Buckle my shoe! 3, 4: Shut the door!", 22),
+        ("Is HackerRank the platform used by ACSL?", 27),
+        ("The quick brown fox jumped over the lazy dogs.", 29),
+        ("ACSL is 45 years old and going strong.", 27),
+        ("What was the first computer programming language you learned?", 30),
+        ("Supercalifragilisticexpialidocious!", 20),
+        ("Lions and Tigers and Bears, Oh My! This is from The Wizard of Oz.", 26),
+    ]
+
+    for i, (s, expected) in enumerate(test_cases, start=1):
+        actual = find_last_binary(s)
+        if actual == expected:
+            print(f"Test Case {i}: Passed!")
         else:
-            number += 1
-
-    return number
-
-
-def get_binary_string_for_char(c):
-
-    char_str = get_binary_string_for_int(ord(c))
-    len_char_str = len(char_str)
-    if len_char_str < 8:
-        char_str = ("0" * (8 - len_char_str)) + char_str
-
-    return char_str
-
-
-def get_binary_string_for_int(num):
-
-    return str(bin(num)[2:])
-
-
-test_input = [
-    "Roses are red.",
-    "A is Alpha; B is Bravo; C is Charlie.",
-    "A stitch in time saves nine.",
-    "1, 2: Buckle my shoe! 3, 4: Shut the door!",
-    "Is HackerRank the platform used by ACSL?",
-    "The quick brown fox jumped over the lazy dogs.",
-    "ACSL is 45 years old and going strong.",
-    "What was the first computer programming language you learned?",
-    "Supercalifragilisticexpialidocious!",
-    "Lions and Tigers and Bears, Oh My! This is from The Wizard of Oz."
-]
-
-test_output = [
-    12, 20, 14, 22, 27, 29, 27, 30, 20, 26
-]
-
-for i in range(10):
-    test_result = find_last_binary(test_input[i])
-
-    if test_result == test_output[i]:
-        print("Test Case " + str(i) + ": Passed!")
-    else:
-        print("Test Case " + str(i) + ": Failed!")
-        print("Expected output: " + str(test_output[i]))
-        print("Your output: " + str(test_result))
+            print(f"Test Case {i}: Failed! Expected {expected}, got {actual}")

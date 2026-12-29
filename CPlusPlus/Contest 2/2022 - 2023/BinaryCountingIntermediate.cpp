@@ -1,128 +1,87 @@
 /**
- *      ACSL 2022-2023 - Contest 2 - Binary Counting - Intermediate Division
- *
+ * ACSL 2022-2023 - Contest 2 - Binary Counting - Intermediate Division
  */
+#include <algorithm>
+#include <array>
+#include <bitset>
+#include <cstddef>
+#include <iostream>
+#include <string>
 
-#include <bits/stdc++.h>
-
-using namespace std;
-
-string getBinaryStringForChar(char c)
-{
-    string result = "00000000";
-
-    int number = c;
-    int index = 7;
-    while (number > 0)
-    {
-        result[index] = (number % 2 == 0) ? '0' : '1';
-        number /= 2;
-        index--;
-    }
-
-    return result;
-}
-
-string getBinaryStringForInt(int number)
-{
-    if (number == 0)
-    {
+std::string get_binary_string_for_int(int number) {
+    if (number == 0) {
         return "0";
     }
 
-    string result = "";
-    while (number > 0)
-    {
-        int remainder = number % 2;
+    std::string result;
+    while (number > 0) {
+        result.push_back((number % 2 == 0) ? '0' : '1');
         number /= 2;
-        result = to_string(remainder) + result;
     }
-
+    std::reverse(result.begin(), result.end());
     return result;
 }
 
 /*
- * Complete the 'findLastBinary' function below.
+ * Complete the 'find_last_binary' function below.
  *
  * The function is expected to return an INTEGER.
  * The function accepts STRING s as parameter.
  */
-int findLastBinary(string s)
-{
-    string binaryString = "";
-    for (int i = 0; i < s.length(); i++)
-    {
-        string charBinaryString = getBinaryStringForChar(s[i]);
-        binaryString += charBinaryString;
+int find_last_binary(const std::string& s) {
+    std::string binary_string;
+    binary_string.reserve(s.size() * 8);
+
+    for (unsigned char ch : s) {
+        binary_string += std::bitset<8>(ch).to_string();
     }
-   
+
     int number = 0;
-    bool found = false;
-    while (!found)
-    {
-        string numberString = getBinaryStringForInt(number);
-        int length = numberString.length();
-
-        int first = binaryString.find(numberString);
-        if (first != string::npos)
-        {
-            binaryString = binaryString.substr(0, first) + binaryString.substr(first+length);
+    while (true) {
+        std::string target = get_binary_string_for_int(number);
+        std::size_t first = binary_string.find(target);
+        if (first == std::string::npos) {
+            return number - 1;
         }
+        binary_string.erase(first, target.size());
 
-        int last = binaryString.rfind(numberString);
-        if (last != string::npos)
-        {
-            binaryString = binaryString.substr(0, last) + binaryString.substr(last+length);
+        std::size_t last = binary_string.rfind(target);
+        if (last != std::string::npos) {
+            binary_string.erase(last, target.size());
         }
 
-        if (first == string::npos && last == string::npos)
-        {
-            found = true;
-            number--;
-        }
-        else
-        {
-            number++;
-        }
+        ++number;
     }
-
-    return number;
 }
 
-int main()
-{
-    string input[10] = 
-    {
-        "Roses are red.",
-        "A is Alpha; B is Bravo; C is Charlie.",
-        "A stitch in time saves nine.",
-        "1, 2: Buckle my shoe! 3, 4: Shut the door!",
-        "Is HackerRank the platform used by ACSL?",
-        "The quick brown fox jumped over the lazy dogs.",
-        "ACSL is 45 years old and going strong.",
-        "What was the first computer programming language you learned?",
-        "Supercalifragilisticexpialidocious!",
-        "Lions and Tigers and Bears, Oh My! This is from The Wizard of Oz."
+int main() {
+    struct TestCase {
+        std::string input;
+        int expected;
     };
 
-    int output[10] = 
-    {
-        12, 20, 14, 22, 27, 29, 27, 30, 20, 26
-    };
+    const std::array<TestCase, 10> test_cases = {{
+        {"Roses are red.", 12},
+        {"A is Alpha; B is Bravo; C is Charlie.", 20},
+        {"A stitch in time saves nine.", 14},
+        {"1, 2: Buckle my shoe! 3, 4: Shut the door!", 22},
+        {"Is HackerRank the platform used by ACSL?", 27},
+        {"The quick brown fox jumped over the lazy dogs.", 29},
+        {"ACSL is 45 years old and going strong.", 27},
+        {"What was the first computer programming language you learned?", 30},
+        {"Supercalifragilisticexpialidocious!", 20},
+        {"Lions and Tigers and Bears, Oh My! This is from The Wizard of Oz.", 26},
+    }};
 
-    for (int i = 0; i < 10; i++)
-    {
-        int result = findLastBinary(input[i]);
+    for (std::size_t i = 0; i < test_cases.size(); ++i) {
+        const auto& tc = test_cases[i];
+        int result = find_last_binary(tc.input);
 
-        if (output[i] == result)
-        {
-            cout << "Test Case " << i << ": Passed!" << endl;
-        }
-        else 
-        {
-            cout << "Test Case " << i << ": Failed!" << endl;
-            cout << "Expected output: " << output[i] << endl;
-            cout << "Your output: " << result << endl;
+        if (result == tc.expected) {
+            std::cout << "Test Case " << (i + 1) << ": Passed!\n";
+        } else {
+            std::cout << "Test Case " << (i + 1) << ": Failed! "
+                      << "Expected " << tc.expected << ", got " << result << '\n';
         }
     }
 
