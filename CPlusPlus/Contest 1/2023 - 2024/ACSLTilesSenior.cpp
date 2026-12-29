@@ -2,7 +2,7 @@
  * ACSL 2023-2024 - Contest 1 - ACSL Tiles - Senior Division
  */
 
- #include <array>
+#include <array>
 #include <cstddef>
 #include <deque>
 #include <iostream>

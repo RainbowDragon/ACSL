@@ -2,7 +2,7 @@
  * ACSL 2023-2024 - Contest 1 - ACSL Tiles - Intermediate Division
  */
 
- #include <array>
+#include <array>
 #include <cstddef>
 #include <iostream>
 #include <sstream>
