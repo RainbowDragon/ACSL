@@ -1,100 +1,93 @@
 #
-# ACSL 2022-2023 - Contest 3 - Create A Tree - Senior Division
+# ACSL 2022-2023 - Contest 3 - Create a Tree - Senior Division
 #
-#
+from bisect import bisect_left
+
+
+def _find_left_child(values, idx, left_bound):
+    target = values[idx] + 1
+    for j in range(idx - 1, left_bound - 1, -1):
+        if values[j] < values[idx]:
+            break
+        if values[j] == target:
+            return j
+    return -1
+
+
+def _find_right_child(values, idx, right_bound):
+    target = values[idx] + 1
+    for j in range(idx + 1, right_bound + 1):
+        if values[j] < values[idx]:
+            break
+        if values[j] == target:
+            return j
+    return -1
+
+
+def _traverse(letters, values, idx, left_bound, right_bound, preorder, postorder):
+    preorder.append(letters[idx])
+
+    left_child = _find_left_child(values, idx, left_bound)
+    if left_child != -1:
+        _traverse(letters, values, left_child, left_bound, idx - 1, preorder, postorder)
+
+    right_child = _find_right_child(values, idx, right_bound)
+    if right_child != -1:
+        _traverse(letters, values, right_child, idx + 1, right_bound, preorder, postorder)
+
+    postorder.append(letters[idx])
+
 
 #
-# Complete the 'getTraversals' function below.
+# Complete the 'preorder_and_postorder' function below.
 #
 # The function is expected to return a STRING.
-# The function accepts STRING input as parameter.
+# The function accepts STRING text as parameter.
 #
-def get_traversals(s):
+def preorder_and_postorder(text):
+    if not text:
+        return ""
 
-    letters = []
-    values = []
+    letters = [text[0]]
+    values = [0]
 
-    for k in range(len(s)):
-        if k == 0:
-            letters.append(s[k])
-            values.append(0)
+    for ch in text[1:]:
+        idx = bisect_left(letters, ch)
+        if idx == 0:
+            depth = values[0] + 1
+        elif idx == len(letters):
+            depth = values[-1] + 1
         else:
-            pos = 0
-            for letter in letters:
-                if ord(s[k]) > ord(letter):
-                    pos += 1
-            letters.insert(pos, s[k])
+            depth = max(values[idx - 1], values[idx]) + 1
 
-            index = letters.index(s[k])
-            if index == 0:
-                values.insert(index, values[0]+1)
-            elif index == len(values):
-                values.insert(index, values[index-1]+1)
-            else:
-                values.insert(index, max(values[index-1], values[index])+1)
+        letters.insert(idx, ch)
+        values.insert(idx, depth)
 
-    left_str = preorder(letters, values, 0, len(s)-1, 0)
-    right_str = postorder(letters, values, 0, len(s)-1, 0)
+    root_idx = values.index(0)
+    preorder = []
+    postorder = []
+    _traverse(letters, values, root_idx, 0, len(letters) - 1, preorder, postorder)
 
-    return left_str + " " + right_str
+    return f"{''.join(preorder)} {''.join(postorder)}"
 
 
-def preorder(letters, values, left, right, level):
+if __name__ == "__main__":
+    test_cases = [
+        ("PYTHONN", "PHONNYT NNOHTYP"),
+        ("BINARYSEARCHTREE", "BAAIECEEHNRRRYST AAEECHERRTSYRNIB"),
+        ("CORONAVIRUS", "CAOONIRRVUS AINORSUVROC"),
+        ("FINALSFORACSL", "FAAFCINLLSORS ACFALLSROSNIF"),
+        ("HACKERRANKPLATFORM", "HAAACEFKKRRNLMPORT AAFECAKMLORPNRTRKH"),
+        ("MOTHER", "MHEOTR EHRTOM"),
+        ("ACSLCONTEST", "ACCSLEONSTT CENSOLTTSCA"),
+        ("SUPERCALIFRAGILISTIC", "SPECAACLIFGIIILRRSUT ACACIIIGFLILERSRPTUS"),
+        ("JAVAPROGRAMMING", "JAAAGGIVPOMMNRR AAGIGAMNMORRPVJ"),
+        ("ABDFHKMOQTVWYZ", "ABDFHKMOQTVWYZ ZYWVTQOMKHFDBA"),
+    ]
 
-    found = False
-    index = left
-    while index <= right:
-        if values[index] == level:
-            found = True
-            break
-        index += 1
-
-    if not found:
-        return ""
-
-    left_str = preorder(letters, values, left, index-1, level+1)
-    right_str = preorder(letters, values, index+1, right, level+1)
-
-    return letters[index] + left_str + right_str
-
-
-def postorder(letters, values, left, right, level):
-    found = False
-    index = left
-    while index <= right:
-        if values[index] == level:
-            found = True
-            break
-        index += 1
-
-    if not found:
-        return ""
-
-    left_str = postorder(letters, values, left, index - 1, level + 1)
-    right_str = postorder(letters, values, index + 1, right, level + 1)
-
-    return left_str + right_str + letters[index]
-
-
-test_input = [
-    "PYTHONN", "BINARYSEARCHTREE", "CORONAVIRUS", "FINALSFORACSL", "HACKERRANKPLATFORM",
-    "MOTHER", "ACSLCONTEST", "SUPERCALIFRAGILISTIC", "JAVAPROGRAMMING", "ABDFHKMOQTVWYZ"
-]
-
-test_output = [
-    "PHONNYT NNOHTYP", "BAAIECEEHNRRRYST AAEECHERRTSYRNIB",
-    "CAOONIRRVUS AINORSUVROC", "FAAFCINLLSORS ACFALLSROSNIF",
-    "HAAACEFKKRRNLMPORT AAFECAKMLORPNRTRKH", "MHEOTR EHRTOM",
-    "ACCSLEONSTT CENSOLTTSCA", "SPECAACLIFGIIILRRSUT ACACIIIGFLILERSRPTUS",
-    "JAAAGGIVPOMMNRR AAGIGAMNMORRPVJ", "ABDFHKMOQTVWYZ ZYWVTQOMKHFDBA"
-]
-
-for i in range(10):
-    test_result = get_traversals(test_input[i])
-
-    if test_result == test_output[i]:
-        print("Test Case " + str(i) + ": Passed!")
-    else:
-        print("Test Case " + str(i) + ": Failed!")
-        print("Expected output: " + test_output[i])
-        print("Your output: " + test_result)
+    for i, (text, expected) in enumerate(test_cases, start=1):
+        actual = preorder_and_postorder(text)
+        if actual == expected:
+            print(f"Test Case {i}: Passed!")
+        else:
+            print(f"Test Case {i}: Failed! Expected {expected}, got {actual}")

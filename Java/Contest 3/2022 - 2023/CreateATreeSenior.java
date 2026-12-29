@@ -1,142 +1,151 @@
-/**
- *      ACSL 2022-2023 - Contest 3 - Create A Tree - Senior Division
- *
- */
+import java.util.ArrayList;
+import java.util.List;
 
-import java.io.*;
-import java.lang.*;
-import java.util.*;
+/**
+ * ACSL 2022-2023 - Contest 3 - Create a Tree - Senior Division
+ */
 
 public class CreateATreeSenior {
 
+    private static int lowerBound(List<Character> letters, char target) {
+        int left = 0;
+        int right = letters.size();
+        while (left < right) {
+            int mid = left + (right - left) / 2;
+            if (letters.get(mid) < target) {
+                left = mid + 1;
+            } else {
+                right = mid;
+            }
+        }
+        return left;
+    }
+
+    private static int findLeftChild(List<Integer> values, int idx, int leftBound) {
+        int currentDepth = values.get(idx);
+        int target = currentDepth + 1;
+        for (int j = idx - 1; j >= leftBound; j--) {
+            if (values.get(j) < currentDepth) {
+                break;
+            }
+            if (values.get(j) == target) {
+                return j;
+            }
+        }
+        return -1;
+    }
+
+    private static int findRightChild(List<Integer> values, int idx, int rightBound) {
+        int currentDepth = values.get(idx);
+        int target = currentDepth + 1;
+        for (int j = idx + 1; j <= rightBound; j++) {
+            if (values.get(j) < currentDepth) {
+                break;
+            }
+            if (values.get(j) == target) {
+                return j;
+            }
+        }
+        return -1;
+    }
+
+    private static void traverse(
+            List<Character> letters,
+            List<Integer> values,
+            int idx,
+            int leftBound,
+            int rightBound,
+            StringBuilder preorder,
+            StringBuilder postorder
+    ) {
+        preorder.append(letters.get(idx));
+
+        int leftChild = findLeftChild(values, idx, leftBound);
+        if (leftChild != -1) {
+            traverse(letters, values, leftChild, leftBound, idx - 1, preorder, postorder);
+        }
+
+        int rightChild = findRightChild(values, idx, rightBound);
+        if (rightChild != -1) {
+            traverse(letters, values, rightChild, idx + 1, rightBound, preorder, postorder);
+        }
+
+        postorder.append(letters.get(idx));
+    }
+
     /*
-     * Complete the 'getTraversals' function below.
+     * Complete the 'preorderAndPostorder' function below.
      *
      * The function is expected to return a STRING.
-     * The function accepts STRING input as parameter.
+     * The function accepts STRING text as parameter.
      */
-    static String getTraversals (String input) {
-
-        int n = input.length();
-        char[] letters = new char[n];
-        int[] values = new int[n];
-
-        letters[0] = input.charAt(0);
-        values[0] = 0;
-        for (int i = 1; i < n; i++)
-        {
-            int j = 0;
-            char c = input.charAt(i);
-            while (j < i && c > letters[j]) {
-                j++;
-            }
-            for (int k = i; k > j; k--)
-            {
-                letters[k] = letters[k-1];
-                values[k] = values[k-1];
-            }
-
-            letters[j] = c;
-            if (j == 0) {
-                values[j] = values[j+1] + 1;
-            }
-            else if (j == i) {
-                values[j] = values[j-1] + 1;
-            }
-            else {
-                values[j] = Math.max(values[j-1], values[j+1]) + 1;
-            }
-        }
-
-        String first = preorder(letters, values, 0, n-1, 0);
-        String second = postorder(letters, values, 0, n-1, 0);
-
-        return first + " " + second;
-    }
-
-    static String preorder (char[] letters, int[] values, int left, int right, int level) {
-
-        boolean found = false;
-        int index;
-        for (index = left; index <= right; index++)
-        {
-            if (values[index] == level) {
-                found = true;
-                break;
-            }
-        }
-
-        if (!found) {
+    static String preorderAndPostorder(String text) {
+        if (text == null || text.isEmpty()) {
             return "";
         }
 
-        String leftStr = preorder(letters, values, left, index-1, level+1);
-        String rightStr = preorder(letters, values, index+1, right, level+1);
+        List<Character> letters = new ArrayList<>();
+        List<Integer> values = new ArrayList<>();
+        letters.add(text.charAt(0));
+        values.add(0);
 
-        return letters[index] + leftStr + rightStr;
-    }
-
-    static String postorder (char[] letters, int[] values, int left, int right, int level) {
-
-        boolean found = false;
-        int index;
-        for (index = left; index <= right; index++)
-        {
-            if (values[index] == level) {
-                found = true;
-                break;
+        for (int i = 1; i < text.length(); i++) {
+            char ch = text.charAt(i);
+            int idx = lowerBound(letters, ch);
+            int depth;
+            if (idx == 0) {
+                depth = values.get(0) + 1;
+            } else if (idx == letters.size()) {
+                depth = values.get(values.size() - 1) + 1;
+            } else {
+                depth = Math.max(values.get(idx - 1), values.get(idx)) + 1;
             }
+
+            letters.add(idx, ch);
+            values.add(idx, depth);
         }
 
-        if (!found) {
-            return "";
-        }
+        int rootIdx = values.indexOf(0);
+        StringBuilder preorder = new StringBuilder(text.length());
+        StringBuilder postorder = new StringBuilder(text.length());
+        traverse(letters, values, rootIdx, 0, letters.size() - 1, preorder, postorder);
 
-        String leftStr = postorder(letters, values, left, index-1, level+1);
-        String rightStr = postorder(letters, values, index+1, right, level+1);
-
-        return leftStr + rightStr + letters[index];
+        return preorder.toString() + " " + postorder.toString();
     }
 
-    public static void main (String [] args) {
-
+    public static void main(String[] args) {
         String[] input = {
-                "PYTHONN",
-                "BINARYSEARCHTREE",
-                "CORONAVIRUS",
-                "FINALSFORACSL",
-                "HACKERRANKPLATFORM",
-                "MOTHER",
-                "ACSLCONTEST",
-                "SUPERCALIFRAGILISTIC",
-                "JAVAPROGRAMMING",
-                "ABDFHKMOQTVWYZ"
+            "PYTHONN",
+            "BINARYSEARCHTREE",
+            "CORONAVIRUS",
+            "FINALSFORACSL",
+            "HACKERRANKPLATFORM",
+            "MOTHER",
+            "ACSLCONTEST",
+            "SUPERCALIFRAGILISTIC",
+            "JAVAPROGRAMMING",
+            "ABDFHKMOQTVWYZ"
         };
 
         String[] output = {
-                "PHONNYT NNOHTYP",
-                "BAAIECEEHNRRRYST AAEECHERRTSYRNIB",
-                "CAOONIRRVUS AINORSUVROC",
-                "FAAFCINLLSORS ACFALLSROSNIF",
-                "HAAACEFKKRRNLMPORT AAFECAKMLORPNRTRKH",
-                "MHEOTR EHRTOM",
-                "ACCSLEONSTT CENSOLTTSCA",
-                "SPECAACLIFGIIILRRSUT ACACIIIGFLILERSRPTUS",
-                "JAAAGGIVPOMMNRR AAGIGAMNMORRPVJ",
-                "ABDFHKMOQTVWYZ ZYWVTQOMKHFDBA"
+            "PHONNYT NNOHTYP",
+            "BAAIECEEHNRRRYST AAEECHERRTSYRNIB",
+            "CAOONIRRVUS AINORSUVROC",
+            "FAAFCINLLSORS ACFALLSROSNIF",
+            "HAAACEFKKRRNLMPORT AAFECAKMLORPNRTRKH",
+            "MHEOTR EHRTOM",
+            "ACCSLEONSTT CENSOLTTSCA",
+            "SPECAACLIFGIIILRRSUT ACACIIIGFLILERSRPTUS",
+            "JAAAGGIVPOMMNRR AAGIGAMNMORRPVJ",
+            "ABDFHKMOQTVWYZ ZYWVTQOMKHFDBA"
         };
 
-        for (int i = 0; i < 10; i++)
-        {
-            String result = getTraversals(input[i]);
-
+        for (int i = 0; i < input.length; i++) {
+            String result = preorderAndPostorder(input[i]);
             if (output[i].equals(result)) {
-                System.out.println("Test Case " + i + ": Passed!");
-            }
-            else {
-                System.out.println("Test Case " + i + ": Failed!");
-                System.out.println("Expected output: " + output[i]);
-                System.out.println("Your output: " + result);
+                System.out.printf("Test Case %d: Passed!%n", i + 1);
+            } else {
+                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, output[i], result);
             }
         }
     }
