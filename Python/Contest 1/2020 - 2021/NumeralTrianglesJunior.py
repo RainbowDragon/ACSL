@@ -13,42 +13,37 @@
 #  3. INTEGER r
 #
 def sum_of_last_row(s, d, r):
-    result = 0
     numbers_to_skip = r * (r - 1) // 2
-    current_number = transform_to_single_digit(s)
-    for k in range(numbers_to_skip):
-        current_number += d
-        current_number = transform_to_single_digit(current_number)
-    for k in range(r):
-        result += transform_to_single_digit(current_number)
-        current_number += d
-    return result
+    current = transform_to_single_digit(s + numbers_to_skip * d)
+    step = transform_to_single_digit(d)
+
+    total = 0
+    for _ in range(r):
+        total += current
+        current = transform_to_single_digit(current + step)
+    return total
 
 def transform_to_single_digit(number):
-    while number > 9:
-        digit_sum = 0
-        while number > 0:
-            digit_sum += number % 10
-            number //= 10
-        number = digit_sum
-    return number
+    return (number - 1) % 9 + 1
 
 
-test_input = [
-    [2, 3, 5], [221, 2, 4], [184, 231, 35], [71, 5, 27], [1, 24, 100],
-    [599, 23, 43], [4326, 1234, 80], [704, 1776, 200], [6283, 185, 31], [3141, 59, 26]
-]
+if __name__ == "__main__":
+    test_cases = [
+        (2, 3, 5, 28),
+        (221, 2, 4, 17),
+        (184, 231, 35, 140),
+        (71, 5, 27, 135),
+        (1, 24, 100, 397),
+        (599, 23, 43, 218),
+        (4326, 1234, 80, 399),
+        (704, 1776, 200, 1003),
+        (6283, 185, 31, 154),
+        (3141, 59, 26, 126),
+    ]
 
-test_output = [
-    28, 17, 140, 135, 397, 218, 399, 1003, 154, 126
-]
-
-for i in range(10):
-    test_result = sum_of_last_row(test_input[i][0], test_input[i][1], test_input[i][2])
-
-    if test_result == test_output[i]:
-        print("Test Case " + str(i) + ": Passed!")
-    else:
-        print("Test Case " + str(i) + ": Failed!")
-        print("Expected output: " + str(test_output[i]))
-        print("Your output: " + str(test_result))
+    for i, (s, d, r, expected) in enumerate(test_cases, start=1):
+        actual = sum_of_last_row(s, d, r)
+        if actual == expected:
+            print(f"Test Case {i}: Passed!")
+        else:
+            print(f"Test Case {i}: Failed! Expected {expected}, got {actual}")
