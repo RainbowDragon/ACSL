@@ -1,53 +1,13 @@
 /**
- *      ACSL 2020-2021 - Contest 1 - Numeral Triangles - Senior Division
- *
+ * ACSL 2020-2021 - Contest 1 - Numeral Triangles - Senior Division
  */
-
-#include <bits/stdc++.h>
-
-using namespace std;
-
-int hex2decimal(string hexStr)
-{
-    int number = 0;
-
-    for (int i = 0; i < hexStr.length(); i++)
-    {
-        char c = hexStr[i];
-        int digit;
-        if (c >= '0' && c <= '9') 
-        {
-            digit = c - '0';
-        }    
-        else 
-        {
-            digit = c - 'A' + 10;
-        }
-        number *= 16;
-        number += digit;
-    }
-
-    return number;
-}
-
-int transformToSingleHexDigit(int number)
-{
-    while (number > 15)
-    {
-        int sum = 0;
-        while (number > 0)
-        {
-            sum += number % 16;
-            number /= 16;
-        }
-        number = sum;
-    }
-
-    return number;
-}
+#include <array>
+#include <cstddef>
+#include <iostream>
+#include <string>
 
 /*
- * Complete the 'sumOfLastRow' function below.
+ * Complete the 'sum_of_last_row' function below.
  *
  * The function is expected to return a CHARACTER.
  * The function accepts following parameters:
@@ -55,53 +15,49 @@ int transformToSingleHexDigit(int number)
  *  2. STRING d
  *  3. INTEGER r
  */
-string sumOfLastRow(string s, string d, int r)
-{
-    int sum = 0;
-    int numbersToSkip = r * (r - 1) / 2;
+std::string sum_of_last_row(const std::string& s, const std::string& d, int r) {
+    long long start = std::stoll(s, nullptr, 16) % 15;
+    long long delta = std::stoll(d, nullptr, 16) % 15;
+    long long skipped = (1LL * r * (r - 1) / 2) % 15;
 
-    int startingNumber = hex2decimal(s);
-    int delta = hex2decimal(d);
-    int firstNumberRthRow = startingNumber + delta * numbersToSkip;
+    long long first_in_row = (start + delta * skipped) % 15;
+    int total = static_cast<int>((r % 15 * first_in_row + delta * skipped) % 15);
+    int single_hex_digit = (total == 0) ? 15 : total;
 
-    for (int i = 0; i < r; i++)
-    {
-        sum += transformToSingleHexDigit(firstNumberRthRow);
-        firstNumberRthRow += delta;
-    }
-    sum = transformToSingleHexDigit(sum);
-
-    string hexDigit[16] = {"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "A", "B", "C", "D", "E", "F"};
-        
-    return hexDigit[sum];
+    constexpr const char* kHexDigits = "0123456789ABCDEF";
+    return std::string(1, kHexDigits[single_hex_digit]);
 }
 
-int main()
-{
-    string input[10][3] = 
-    {
-        {"A", "9", "5"}, {"ABC", "F", "4"}, {"BAD", "50", "10"}, {"FED", "ABC", "25"}, {"184", "231", "35"},
-        {"ABE", "CAB", "40"}, {"31415", "92653", "60"}, {"DEAF", "BED", "72"}, {"BAD", "DAD", "100"}, {"704", "1776", "244"}
+int main() {
+    struct TestCase {
+        std::string s;
+        std::string d;
+        int r;
+        std::string expected;
     };
 
-    string output[10] = 
-    {
-        "5", "C", "A", "F", "5", "5", "F", "3", "A", "E"
-    };
+    const std::array<TestCase, 10> test_cases = {{
+        {"A", "9", 5, "5"},
+        {"ABC", "F", 4, "C"},
+        {"BAD", "50", 10, "A"},
+        {"FED", "ABC", 25, "F"},
+        {"184", "231", 35, "5"},
+        {"ABE", "CAB", 40, "5"},
+        {"31415", "92653", 60, "F"},
+        {"DEAF", "BED", 72, "3"},
+        {"BAD", "DAD", 100, "A"},
+        {"704", "1776", 244, "E"},
+    }};
 
-    for (int i = 0; i < 10; i++)
-    {
-        string result = sumOfLastRow(input[i][0], input[i][1], stoi(input[i][2]));
+    for (std::size_t i = 0; i < test_cases.size(); ++i) {
+        const auto& tc = test_cases[i];
+        std::string result = sum_of_last_row(tc.s, tc.d, tc.r);
 
-        if (output[i] == result) 
-        {
-            cout << "Test Case " << i << ": Passed!" << endl;
-        }
-        else 
-        {
-            cout << "Test Case " << i << ": Failed!" << endl;
-            cout << "Expected output: " << output[i] << endl;
-            cout << "Your output: " << result << endl;
+        if (result == tc.expected) {
+            std::cout << "Test Case " << (i + 1) << ": Passed!\n";
+        } else {
+            std::cout << "Test Case " << (i + 1) << ": Failed! "
+                      << "Expected " << tc.expected << ", got " << result << '\n';
         }
     }
 
