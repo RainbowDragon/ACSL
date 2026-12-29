@@ -1,11 +1,8 @@
-/**
- *      ACSL 2020-2021 - Contest 4 - Graphs - Junior Division
- *
- */
+import java.util.StringTokenizer;
 
-import java.io.*;
-import java.lang.*;
-import java.util.*;
+/**
+ * ACSL 2020-2021 - Contest 4 - Graphs - Junior Division
+ */
 
 public class GraphsJunior {
 
@@ -17,114 +14,93 @@ public class GraphsJunior {
      *  1. INTEGER choice
      *  2. STRING edges
      */
-    static int findCharacteristic (int choice, String edges) {
-
+    static int findCharacteristic(int choice, String edges) {
         boolean[][] graph = new boolean[10][10];
 
         StringTokenizer st = new StringTokenizer(edges);
-        while (st.hasMoreTokens())
-        {
+        while (st.hasMoreTokens()) {
             int number = Integer.parseInt(st.nextToken());
-            int from = number / 10;
-            int to = number % 10;
-            graph[from][to] = true;
+            graph[number / 10][number % 10] = true;
         }
 
-        int result = 0;
         if (choice == 1) {
-
-            int count1 = 0;
-            for (int i = 1; i < 10; i++)
-            {
+            int cycles1 = 0;
+            int cycles2 = 0;
+            for (int i = 1; i < 10; i++) {
                 if (graph[i][i]) {
-                    count1++;
+                    cycles1++;
                 }
-            }
-
-            int count2 = 0;
-            for (int i = 1; i < 10; i++)
-                for (int j = 1; j < 10; j++)
-                {
-                    if (i != j && graph[i][j] && graph[j][i]) {
-                        count2++;
+                for (int j = i + 1; j < 10; j++) {
+                    if (graph[i][j] && graph[j][i]) {
+                        cycles2++;
                     }
                 }
-            count2 /= 2;
-
-            result = count1 + count2;
+            }
+            return cycles1 + cycles2;
         }
-        else if (choice == 2) {
 
-            int count = 0;
-            int maxIndex = 0;
-            for (int i = 1; i < 10; i++)
-            {
-                int current = 0;
-                for (int j = 1; j < 10; j++)
-                {
+        if (choice == 2) {
+            int maxDegree = -1;
+            int bestSum = 0;
+            for (int i = 1; i < 10; i++) {
+                int degree = 0;
+                int edgeSum = 0;
+                for (int j = 1; j < 10; j++) {
                     if (graph[i][j]) {
-                        current++;
+                        degree++;
+                        edgeSum += i * 10 + j;
                     }
                 }
-
-                if (current > count) {
-                    count = current;
-                    maxIndex = i;
+                if (degree > maxDegree) {
+                    maxDegree = degree;
+                    bestSum = edgeSum;
                 }
             }
-
-            for (int i = 1; i < 10; i++)
-            {
-                if (graph[maxIndex][i]) {
-                    result += maxIndex*10 + i;
-                }
-            }
+            return bestSum;
         }
-        else if (choice == 3) {
 
-            for (int i = 1; i < 10; i++)
-                for (int j = 1; j < 10; j++)
-                    for (int k = 1; k < 10; k++)
-                    {
-                        if (graph[i][j] && graph[j][k]) {
-                            result++;
+        if (choice == 3) {
+            int paths = 0;
+            for (int i = 1; i < 10; i++) {
+                for (int j = 1; j < 10; j++) {
+                    if (!graph[i][j]) {
+                        continue;
+                    }
+                    for (int k = 1; k < 10; k++) {
+                        if (graph[j][k]) {
+                            paths++;
                         }
                     }
+                }
+            }
+            return paths;
         }
 
-        return result;
+        return 0;
     }
 
-    public static void main (String [] args) {
-
+    public static void main(String[] args) {
         String[][] input = {
-                {"2", "12 13 23 31 34 41"},
-                {"1", "12 23 34 11 21 32 45 53 95 43 99 29 91"},
-                {"3", "12 23 34 41 31 52 45 61 14 21 33 55 13 54 32 56 36"},
-                {"1", "12 11 33 34 43 55 52 41 31 25 88 79 98 45 13 42 87 35 51 21 14 78"},
-                {"2", "12 11 33 34 43 55 52 41 31 25 88 79 98 45 13 42 87 35 51 21 14 78"},
-                {"1", "12 31 41 42 43 45 51 63 64 56 16"},
-                {"2", "12 13 22 23 24 34 42 98 71 87 17 96 67"},
-                {"3", "12 14 21 24 25 32 41 43 59 65 91 87 76 95"},
-                {"2", "11 12 14 15 23 25 31 43 45 51 52 68 79 87 89"},
-                {"3", "55 77 45 54"}
+            {"2", "12 13 23 31 34 41"},
+            {"1", "12 23 34 11 21 32 45 53 95 43 99 29 91"},
+            {"3", "12 23 34 41 31 52 45 61 14 21 33 55 13 54 32 56 36"},
+            {"1", "12 11 33 34 43 55 52 41 31 25 88 79 98 45 13 42 87 35 51 21 14 78"},
+            {"2", "12 11 33 34 43 55 52 41 31 25 88 79 98 45 13 42 87 35 51 21 14 78"},
+            {"1", "12 31 41 42 43 45 51 63 64 56 16"},
+            {"2", "12 13 22 23 24 34 42 98 71 87 17 96 67"},
+            {"3", "12 14 21 24 25 32 41 43 59 65 91 87 76 95"},
+            {"2", "11 12 14 15 23 25 31 43 45 51 52 68 79 87 89"},
+            {"3", "55 77 45 54"}
         };
 
-        int[] output = {
-                25, 5, 49, 10, 50, 0, 42, 24, 52, 6
-        };
+        int[] output = {25, 5, 49, 10, 50, 0, 42, 24, 52, 6};
 
-        for (int i = 0; i < 10; i++)
-        {
+        for (int i = 0; i < input.length; i++) {
             int result = findCharacteristic(Integer.parseInt(input[i][0]), input[i][1]);
-
             if (output[i] == result) {
-                System.out.println("Test Case " + i + ": Passed!");
-            }
-            else {
-                System.out.println("Test Case " + i + ": Failed!");
-                System.out.println("Expected output: " + output[i]);
-                System.out.println("Your output: " + result);
+                System.out.printf("Test Case %d: Passed!%n", i + 1);
+            } else {
+                System.out.printf("Test Case %d: Failed! Expected %d, got %d%n", i + 1, output[i], result);
             }
         }
     }
