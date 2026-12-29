@@ -1,186 +1,121 @@
 /**
- *      ACSL 2022-2023 - Contest 2 - Binary Counting - Senior Division
- *
+ * ACSL 2022-2023 - Contest 2 - Binary Counting - Senior Division
  */
 
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <array>
+#include <bitset>
+#include <cstddef>
+#include <iostream>
+#include <string>
 
-using namespace std;
-
-string getBinaryStringForChar(char c)
-{
-    string result = "00000000";
-
-    int number = c;
-    int index = 7;
-    while (number > 0)
-    {
-        result[index] = (number % 2 == 0) ? '0' : '1';
-        number /= 2;
-        index--;
-    }
-
-    return result;
-}
-
-string getBaseStringForInt(int number, int base)
-{
-    if (number == 0)
-    {
+std::string to_base_string(int number, int base) {
+    if (number == 0) {
         return "0";
     }
 
-    string result = "";
-    while (number > 0)
-    {
-        int remainder = number % base;
+    std::string result;
+    while (number > 0) {
+        result.push_back(static_cast<char>('0' + (number % base)));
         number /= base;
-        result = to_string(remainder) + result;
     }
-
+    std::reverse(result.begin(), result.end());
     return result;
 }
 
-string getOctalStringFromBinaryString(string binaryString)
-{
-    int length = binaryString.length();
-    if (length % 3 == 1) 
-    {
-        binaryString = "00" + binaryString;
-    }
-    else if (length % 3 == 2) 
-    {
-        binaryString = "0" + binaryString;
-    }
-
-    string octalString = "";
-    for (int i = 0; i < binaryString.length(); i += 3)
-    {
-        string numberString = binaryString.substr(i, 3);
-        int number = 0;
-        for (int j = 0; j < 3; j++)
-        {
-            number = number * 2 + (numberString[j] - '0');
+int remove_sequence(std::string& text, int base) {
+    int number = 0;
+    while (true) {
+        std::string target = to_base_string(number, base);
+        std::size_t first = text.find(target);
+        if (first == std::string::npos) {
+            return number - 1;
         }
-        octalString += to_string(number);
+        text.erase(first, target.size());
+
+        std::size_t last = text.rfind(target);
+        if (last != std::string::npos) {
+            text.erase(last, target.size());
+        }
+
+        ++number;
+    }
+}
+
+std::string binary_to_octal(const std::string& binary) {
+    if (binary.empty()) {
+        return "";
     }
 
-    return octalString;
+    std::size_t pad = (3 - (binary.size() % 3)) % 3;
+    std::string padded(pad, '0');
+    padded += binary;
+
+    std::string octal;
+    octal.reserve(padded.size() / 3);
+    for (std::size_t i = 0; i < padded.size(); i += 3) {
+        int digit = (padded[i] - '0') * 4
+                  + (padded[i + 1] - '0') * 2
+                  + (padded[i + 2] - '0');
+        if (digit != 0 || !octal.empty()) {
+            octal.push_back(static_cast<char>('0' + digit));
+        }
+    }
+
+    return octal.empty() ? "0" : octal;
 }
 
 /*
- * Complete the 'findLastOctal' function below.
+ * Complete the 'find_last_octal' function below.
  *
  * The function is expected to return an INTEGER.
  * The function accepts STRING s as parameter.
  */
-int findLastOctal(string s)
-{
-    string binaryString = "";
-    for (int i = 0; i < s.length(); i++)
-    {
-        string charBinaryString = getBinaryStringForChar(s[i]);
-        binaryString += charBinaryString;
-    }
-   
-    int number = 0;
-    bool found = false;
-    while (!found)
-    {
-        string numberString = getBaseStringForInt(number, 2);
-        int length = numberString.length();
+int find_last_octal(const std::string& s) {
+    std::string binary;
+    binary.reserve(s.size() * 8);
 
-        int first = binaryString.find(numberString);
-        if (first != string::npos)
-        {
-            binaryString = binaryString.substr(0, first) + binaryString.substr(first+length);
-        }
-
-        int last = binaryString.rfind(numberString);
-        if (last != string::npos)
-        {
-            binaryString = binaryString.substr(0, last) + binaryString.substr(last+length);
-        }
-
-        if (first == string::npos && last == string::npos)
-        {
-            found = true;
-        }
-        else
-        {
-            number++;
-        }
+    for (unsigned char ch : s) {
+        binary += std::bitset<8>(ch).to_string();
     }
 
-    string octalString = getOctalStringFromBinaryString(binaryString);
-
-    number = 0;
-    found = false;
-    while (!found)
-    {
-        string numberString = getBaseStringForInt(number, 8);
-        int length = numberString.length();
-
-        int first = octalString.find(numberString);
-        if (first != string::npos)
-        {
-            octalString = octalString.substr(0, first) + octalString.substr(first+length);
-        }
-
-        int last = octalString.rfind(numberString);
-        if (last != string::npos)
-        {
-            octalString = octalString.substr(0, last) + octalString.substr(last+length);
-        }
-
-        if (first == string::npos && last == string::npos)
-        {
-            found = true;
-            number--;
-        }
-        else
-        {
-            number++;
-        }
+    remove_sequence(binary, 2);
+    std::string octal = binary_to_octal(binary);
+    if (octal.empty()) {
+        return -1;
     }
 
-    return number;
+    return remove_sequence(octal, 8);
 }
 
-int main()
-{
-    string input[10] = 
-    {
-        "Roses are red.",
-        "A is for Alpha; B is for Bravo; C is for Charlie.",
-        "A stitch in time saves nine.",
-        "1, 2: Buckle my shoe! 3, 4: Shut the door!",
-        "The quick brown fox jumped over the lazy dogs.",
-        "ACSL is 45 years old and going strong.",
-        "What was the first computer programming language you learned?",
-        "Lions and Tigers and Bears, Oh My! This is from The Wizard of Oz.",
-        "zyxwvutsrqponmlkjihgfedcba",
-        "~{w|x|y|z}"
+int main() {
+    struct TestCase {
+        std::string input;
+        int expected;
     };
 
-    int output[10] = 
-    {
-        4, 9, 8, 6, 5, 6, 9, 9, 2, -1
-    };
+    const std::array<TestCase, 10> test_cases = {{
+        {"Roses are red.", 4},
+        {"A is for Alpha; B is for Bravo; C is for Charlie.", 9},
+        {"A stitch in time saves nine.", 8},
+        {"1, 2: Buckle my shoe! 3, 4: Shut the door!", 6},
+        {"The quick brown fox jumped over the lazy dogs.", 5},
+        {"ACSL is 45 years old and going strong.", 6},
+        {"What was the first computer programming language you learned?", 9},
+        {"Lions and Tigers and Bears, Oh My! This is from The Wizard of Oz.", 9},
+        {"zyxwvutsrqponmlkjihgfedcba", 2},
+        {"~{w|x|y|z}", -1},
+    }};
 
-    for (int i = 0; i < 10; i++)
-    {
-        int result = findLastOctal(input[i]);
+    for (std::size_t i = 0; i < test_cases.size(); ++i) {
+        const auto& tc = test_cases[i];
+        int result = find_last_octal(tc.input);
 
-        if (output[i] == result)
-        {
-            cout << "Test Case " << i << ": Passed!" << endl;
-        }
-        else 
-        {
-            cout << "Test Case " << i << ": Failed!" << endl;
-            cout << "Expected output: " << output[i] << endl;
-            cout << "Your output: " << result << endl;
+        if (result == tc.expected) {
+            std::cout << "Test Case " << (i + 1) << ": Passed!\n";
+        } else {
+            std::cout << "Test Case " << (i + 1) << ": Failed! "
+                      << "Expected " << tc.expected << ", got " << result << '\n';
         }
     }
 

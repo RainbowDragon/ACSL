@@ -1,13 +1,48 @@
 /**
- *      ACSL 2022-2023 - Contest 2 - Binary Counting - Senior Division
- *
+ * ACSL 2022-2023 - Contest 2 - Binary Counting - Senior Division
  */
 
-import java.io.*;
-import java.lang.*;
-import java.util.*;
-
 public class BinaryCountingSenior {
+
+    static int removeSequence(StringBuilder sb, int base) {
+        int number = 0;
+        while (true) {
+            String target = Integer.toString(number, base);
+            int first = sb.indexOf(target);
+            if (first == -1) {
+                return number - 1;
+            }
+            sb.delete(first, first + target.length());
+
+            int last = sb.lastIndexOf(target);
+            if (last != -1) {
+                sb.delete(last, last + target.length());
+            }
+
+            number++;
+        }
+    }
+
+    static String binaryToOctal(String binary) {
+        if (binary.isEmpty()) {
+            return "";
+        }
+
+        int pad = (3 - (binary.length() % 3)) % 3;
+        String padded = "0".repeat(pad) + binary;
+
+        StringBuilder octal = new StringBuilder(padded.length() / 3);
+        for (int i = 0; i < padded.length(); i += 3) {
+            int digit = (padded.charAt(i) - '0') * 4
+                      + (padded.charAt(i + 1) - '0') * 2
+                      + (padded.charAt(i + 2) - '0');
+            if (digit != 0 || !octal.isEmpty()) {
+                octal.append((char) ('0' + digit));
+            }
+        }
+
+        return octal.isEmpty() ? "0" : octal.toString();
+    }
 
     /*
      * Complete the 'findLastOctal' function below.
@@ -15,160 +50,43 @@ public class BinaryCountingSenior {
      * The function is expected to return an INTEGER.
      * The function accepts STRING s as parameter.
      */
-    static int findLastOctal (String s) {
-
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < s.length(); i++)
-        {
-            String charBinaryString = getBinaryStringForChar(s.charAt(i));
-            sb.append(charBinaryString);
-        }
-        String binaryString = sb.toString();
-
-        int number = 0;
-        boolean found = false;
-        while (!found)
-        {
-            String numberString = getBaseStringForInt(number, 2);
-            int length = numberString.length();
-
-            int first = binaryString.indexOf(numberString);
-            if (first != -1) {
-                binaryString = binaryString.substring(0, first) + binaryString.substring(first+length);
-            }
-
-            int last = binaryString.lastIndexOf(numberString);
-            if (last != -1) {
-                binaryString = binaryString.substring(0, last) + binaryString.substring(last+length);
-            }
-
-            if (first == -1 && last == -1) {
-                found = true;
-            }
-            else {
-                number++;
-            }
-        }
-        String octalString = getOctalStringFromBinaryString(binaryString);
-
-        number = 0;
-        found = false;
-        while (!found)
-        {
-            String numberString = getBaseStringForInt(number, 8);
-            int len = numberString.length();
-
-            int first = octalString.indexOf(numberString);
-            if (first != -1) {
-                octalString = octalString.substring(0, first) + octalString.substring(first+len);
-            }
-
-            int last = octalString.lastIndexOf(numberString);
-            if (last != -1) {
-                octalString = octalString.substring(0, last) + octalString.substring(last+len);
-            }
-
-            if (first == -1 && last == -1) {
-                found = true;
-                number--;
-            }
-            else {
-                number++;
-            }
+    static int findLastOctal(String s) {
+        StringBuilder binary = new StringBuilder(s.length() * 8);
+        for (int i = 0; i < s.length(); i++) {
+            binary.append(Integer.toBinaryString(0x100 | s.charAt(i)).substring(1));
         }
 
-        return number;
+        removeSequence(binary, 2);
+        String octalStr = binaryToOctal(binary.toString());
+        if (octalStr.isEmpty()) {
+            return -1;
+        }
+
+        return removeSequence(new StringBuilder(octalStr), 8);
     }
 
-    static String getBinaryStringForChar (char c) {
-
-        char[] result = new char[8];
-        Arrays.fill(result, '0');
-
-        int number = c;
-        int index = 7;
-        while (number > 0)
-        {
-            result[index] = (number % 2 == 0) ? '0' : '1';
-            number /= 2;
-            index--;
-        }
-
-        return new String(result);
-    }
-
-    static String getBaseStringForInt (int number, int base) {
-
-        if (number == 0) {
-            return "0";
-        }
-
-        StringBuilder sb = new StringBuilder();
-        while (number > 0)
-        {
-            int remainder = number % base;
-            number /= base;
-            sb.append(remainder);
-        }
-
-        return sb.reverse().toString();
-    }
-
-    static String getOctalStringFromBinaryString (String binaryString) {
-
-        int length = binaryString.length();
-        if (length % 3 == 1) {
-            binaryString = "00" + binaryString;
-        }
-        else if (length % 3 == 2) {
-            binaryString = "0" + binaryString;
-        }
-
-        char[] result = new char[binaryString.length()/3];
-        for (int i = 0; i < result.length; i++)
-        {
-            String numberString = binaryString.substring(i*3, (i+1)*3);
-            int number = 0;
-            for (int j = 0; j < 3; j++)
-            {
-                number = number*2 + (numberString.charAt(j) - '0');
-            }
-            result[i] = (char)(number + '0');
-        }
-
-        return new String(result);
-    }
-
-    public static void main (String [] args) {
-
+    public static void main(String[] args) {
         String[] input = {
-                "Roses are red.",
-                "A is for Alpha; B is for Bravo; C is for Charlie.",
-                "A stitch in time saves nine.",
-                "1, 2: Buckle my shoe! 3, 4: Shut the door!",
-                "The quick brown fox jumped over the lazy dogs.",
-                "ACSL is 45 years old and going strong.",
-                "What was the first computer programming language you learned?",
-                "Lions and Tigers and Bears, Oh My! This is from The Wizard of Oz.",
-                "zyxwvutsrqponmlkjihgfedcba",
-                "~{w|x|y|z}"
+            "Roses are red.",
+            "A is for Alpha; B is for Bravo; C is for Charlie.",
+            "A stitch in time saves nine.",
+            "1, 2: Buckle my shoe! 3, 4: Shut the door!",
+            "The quick brown fox jumped over the lazy dogs.",
+            "ACSL is 45 years old and going strong.",
+            "What was the first computer programming language you learned?",
+            "Lions and Tigers and Bears, Oh My! This is from The Wizard of Oz.",
+            "zyxwvutsrqponmlkjihgfedcba",
+            "~{w|x|y|z}"
         };
 
-        int[] output = {
-                4, 9, 8, 6, 5, 6, 9, 9, 2, -1
-        };
+        int[] output = {4, 9, 8, 6, 5, 6, 9, 9, 2, -1};
 
-        for (int i = 0; i < 10; i++)
-        {
+        for (int i = 0; i < input.length; i++) {
             int result = findLastOctal(input[i]);
-
             if (output[i] == result) {
-                System.out.println("Test Case " + i + ": Passed!");
-            }
-            else {
-                System.out.println("Test Case " + i + ": Failed!");
-                System.out.println("Expected output: " + output[i]);
-                System.out.println("Your output: " + result);
+                System.out.printf("Test Case %d: Passed!%n", i + 1);
+            } else {
+                System.out.printf("Test Case %d: Failed! Expected %d, got %d%n", i + 1, output[i], result);
             }
         }
     }
