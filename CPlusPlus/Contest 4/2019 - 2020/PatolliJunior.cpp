@@ -1,173 +1,137 @@
 /**
- *      ACSL 2019-2020 - Contest 4 - Patolli - Junior Division
- *
+ * ACSL 2019-2020 - Contest 4 - Patolli - Junior Division
  */
 
-#include <bits/stdc++.h>
+#include <array>
+#include <cmath>
+#include <cstddef>
+#include <iostream>
+#include <sstream>
+#include <string>
+#include <unordered_set>
 
-using namespace std;
+static constexpr std::array<int, 9> kStartOfTurn = {
+    6, 11, 16, 21, 26, 34, 39, 44, 49
+};
 
-int startOfTurn[9] = {6, 11, 16, 21, 26, 34, 39, 44, 49};
-
-bool willMoveHorizontalAndVertical(int current, int next)
-{
-    for (int i = 0; i < 9; i++)
-    {
-        if (current <= startOfTurn[i] && next >= startOfTurn[i] + 2)
-        {
+bool will_move_horizontal_and_vertical(int current, int next) {
+    for (int start : kStartOfTurn) {
+        if (current <= start && next >= start + 2) {
             return true;
         }
     }
-
     return false;
 }
 
-bool isPerfectSquare(int number)
-{
-    for (int i = 1; i < number; i++)
-    {
-        if (i * i == number)
-        {
-            return true;
-        }
+bool is_perfect_square(int number) {
+    if (number <= 4) {
+        return false;
     }
-
-    return false;
+    int root = static_cast<int>(std::sqrt(number));
+    return root * root == number;
 }
 
-bool isPrime(int number)
-{
-    for (int i = 2; i < number; i++)
-    {
-        if (number % i == 0)
-        {
+bool is_prime(int number) {
+    if (number < 2) {
+        return false;
+    }
+    for (int i = 2; i * i <= number; ++i) {
+        if (number % i == 0) {
             return false;
         }
     }
-
     return true;
 }
 
-int move(int current, int roll, unordered_set<int> & markers)
-{
+int move(int current, int roll, const std::unordered_set<int>& markers) {
     int next = current + roll;
 
-    if (current == 52 || next > 52 || markers.find(next) != markers.end())
-    {
-        next = current;
+    if (current == 52 || next > 52 || markers.count(next) > 0) {
+        return current;
     }
-    else if (isPrime(next))
-    {
-        for (int i = 0; i < 6; i++)
-        {
-            if (markers.find(next+1) != markers.end())
-            {
+
+    if (is_prime(next)) {
+        for (int i = 0; i < 6; ++i) {
+            if (next + 1 > 52 || markers.count(next + 1) > 0) {
                 break;
             }
-            else
-            {
-                next++;
+            ++next;
+        }
+        return next;
+    }
+
+    if (is_perfect_square(next)) {
+        for (int i = 0; i < 6; ++i) {
+            if (next - 1 < 1 || markers.count(next - 1) > 0) {
+                break;
+            }
+            --next;
+        }
+        return next;
+    }
+
+    if (will_move_horizontal_and_vertical(current, next)) {
+        for (int loc = next; loc > current; --loc) {
+            if (loc % roll == 0 && markers.count(loc) == 0) {
+                return loc;
             }
         }
-    }
-    else if (isPerfectSquare(next))
-    {
-        for (int i = 0; i < 6; i++)
-        {
-            if (markers.find(next-1) != markers.end())
-            {
-                break;
-            }
-            else
-            {
-                next--;
-            }
-        }        
-    }
-    else if (willMoveHorizontalAndVertical(current, next))
-    {
-        for (int i = next; i >= current; i--)
-        {
-            next = i;
-            if (i % roll == 0 && markers.find(i) == markers.end())
-            {
-                break;
-            }
-        }
+        return current;
     }
 
     return next;
 }
 
-string getFinalLocation(string str)
-{
-    istringstream iss(str);
-    unordered_set<int> markers;
-    for (int i = 0; i < 3; i++)
-    {
-        int marker;
+std::string get_final_location(const std::string& str) {
+    std::istringstream iss(str);
+    std::unordered_set<int> markers;
+    for (int i = 0; i < 3; ++i) {
+        int marker = 0;
         iss >> marker;
         markers.insert(marker);
     }
 
-    int current;
-    int numberOfRolls;
-    iss >> current >> numberOfRolls;
-    int rolls[numberOfRolls];
-    for (int i = 0; i < numberOfRolls; i++)
-    {
-        iss >> rolls[i];
+    int current = 0;
+    int number_of_rolls = 0;
+    iss >> current >> number_of_rolls;
+
+    for (int i = 0; i < number_of_rolls; ++i) {
+        int roll = 0;
+        iss >> roll;
+        current = move(current, roll, markers);
     }
 
-    for (int i = 0; i < numberOfRolls; i++)
-    {
-        current = move(current, rolls[i], markers);
-    }
-
-    if (current == 52)
-    {
-        return "GAME OVER";
-    }
-    else
-    {
-        return to_string(current);
-    }
+    return current == 52 ? "GAME OVER" : std::to_string(current);
 }
 
-int main()
-{
-    string input[10] = 
-    {
-        "4 6 8 1 5 6 3 5 1 1",
-        "10 24 32 8 4 4 4 3 5",
-        "10 22 32 8 7 4 4 3 5 5 5 6",
-        "17 20 27 16 7 3 5 4 6 5 1 4",
-        "43 46 50 40 5 3 1 2 4 4",
-        "25 27 49 22 7 2 2 6 6 5 3 6",
-        "50 41 38 45 9 4 2 5 3 1 6 4 3 1",
-        "21 26 30 19 6 6 4 6 1 2 3",
-        "5 14 18 2 7 2 5 4 5 2 1 6",
-        "10 17 20 9 12 4 5 3 1 6 2 3 3 5 4 1 6"
+int main() {
+    struct TestCase {
+        std::string input;
+        std::string expected;
     };
 
-    string output[10] = 
-    {
-        "17", "23", "33", "34", "GAME OVER", "42", "GAME OVER", "27", "15", "48"
-    };
+    const std::array<TestCase, 10> test_cases = {{
+        {"4 6 8 1 5 6 3 5 1 1", "17"},
+        {"10 24 32 8 4 4 4 3 5", "23"},
+        {"10 22 32 8 7 4 4 3 5 5 5 6", "33"},
+        {"17 20 27 16 7 3 5 4 6 5 1 4", "34"},
+        {"43 46 50 40 5 3 1 2 4 4", "GAME OVER"},
+        {"25 27 49 22 7 2 2 6 6 5 3 6", "42"},
+        {"50 41 38 45 9 4 2 5 3 1 6 4 3 1", "GAME OVER"},
+        {"21 26 30 19 6 6 4 6 1 2 3", "27"},
+        {"5 14 18 2 7 2 5 4 5 2 1 6", "15"},
+        {"10 17 20 9 12 4 5 3 1 6 2 3 3 5 4 1 6", "48"},
+    }};
 
-    for (int i = 0; i < 10; i++)
-    {
-        string result = getFinalLocation(input[i]);
+    for (std::size_t i = 0; i < test_cases.size(); ++i) {
+        const auto& tc = test_cases[i];
+        std::string result = get_final_location(tc.input);
 
-        if (output[i].compare(result) == 0) 
-        {
-            cout << "Test Case " << i << ": Passed!" << endl;
-        }
-        else 
-        {
-            cout << "Test Case " << i << ": Failed!" << endl;
-            cout << "Expected output: " << output[i] << endl;
-            cout << "Your output: " << result << endl;
+        if (result == tc.expected) {
+            std::cout << "Test Case " << (i + 1) << ": Passed!\n";
+        } else {
+            std::cout << "Test Case " << (i + 1) << ": Failed! "
+                      << "Expected " << tc.expected << ", got " << result << '\n';
         }
     }
 
