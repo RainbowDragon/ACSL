@@ -1,6 +1,7 @@
 /**
  * ACSL 2020-2021 - Contest 1 - Numeral Triangles - Intermediate Division
  */
+
 public class NumeralTrianglesIntermediate {
 
     /*
