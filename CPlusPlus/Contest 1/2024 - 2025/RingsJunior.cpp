@@ -1,108 +1,82 @@
 /**
- *      ACSL 2024-2025 - Contest 1 - Rings - Junior Division
- *
+ * ACSL 2024-2025 - Contest 1 - Rings - Junior Division
  */
 
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <array>
+#include <cstddef>
+#include <iostream>
+#include <string>
 
-using namespace std;
-
-int getScore(char toss) 
-{
-    int score = 0;
-
-    if (toss == 'A' || toss == 'R') 
-    {
-        score = 1;
+int get_score(char toss) {
+    switch (toss) {
+        case 'A':
+        case 'R':
+            return 1;
+        case 'O':
+        case 'G':
+            return 3;
+        case 'B':
+            return 6;
+        default:
+            return 0;
     }
-    else if (toss == 'O' || toss == 'G') 
-    {
-        score = 3;
-    }
-    else if (toss == 'B') 
-    {
-        score = 6;
-    }
-
-    return score;
 }
 
-int getScore(string tosses) 
-{
+int get_score(const std::string& tosses) {
     int score = 0;
-
-    for (int i = 0; i < tosses.length(); i++)
-    {
-        score += getScore(tosses[i]);
+    for (char toss : tosses) {
+        score += get_score(toss);
     }
-
     return score;
 }
 
 /*
- * Complete the 'scoreTosses' function below.
+ * Complete the 'score_tosses' function below.
  *
  * The function is expected to return a STRING.
  * The function accepts following parameters:
  *  1. STRING tosses1
  *  2. STRING tosses2
  */
-string scoreTosses(string tosses1, string tosses2)
-{
-    int score1 = getScore(tosses1);
-    int score2 = getScore(tosses2);
-
-    string result = "";
-
-    if (score1 >= score2) 
-    {
-        result = to_string(score1) + " " + to_string(score2);
-    }
-    else 
-    {
-        result = to_string(score2) + " " + to_string(score1);
-    }
-    
-    return result;
+std::string score_tosses(const std::string& tosses1, const std::string& tosses2) {
+    int score1 = get_score(tosses1);
+    int score2 = get_score(tosses2);
+    return std::to_string(std::max(score1, score2)) + " " +
+           std::to_string(std::min(score1, score2));
 }
 
-int main()
-{
-    string input[12][2] = 
-    {
-        {"BRAG", "BOB"},
-        {"AABBOOGG", "BAROBA"},
-        {"GBORABORBA", "BAAAAOORGGGB"},
-        {"OORRRGRBBRRAAABB", "AAAAGRRRRGRRRBBOO"},
-        {"BARROGGBBGO", "BBAAAARRRGGGOOOO"},
-        {"AAAABBBOOGGGRRR", "RRBBOOOGGGAAAA"},
-        {"AROBG", "BRAGGROG"},
-        {"BOBBRAGROB", "BARBAGGRAB"},
-        {"BBBAAAOOOGGGRRR", "BBBBBAAAAGGGOOR"},
-        {"RRRRRRBBBBGGGGGGAAAO", "AAAAAAOOOOOORRRBBBBB"},
-        {"BABAGORBABAGORBABAGORBABAGOR", "GORBAGORBAGORBAGORBAGORBAGORBA"},
-        {"RRRGGGGBBBBAAOOOBBBAAARRBB", "BBBBAAAAOOOOBBBGGGRRRGOAGOAGO"}
+int main() {
+    struct TestCase {
+        std::string tosses1;
+        std::string tosses2;
+        std::string expected;
     };
 
-    string output[12] = 
-    {
-        "15 11", "26 18", "32 31", "42 35", "40 36", "40 36",
-        "21 14", "36 29", "50 42", "57 54", "84 84", "90 85"
-    };
+    const std::array<TestCase, 12> test_cases = {{
+        {"BRAG", "BOB", "15 11"},
+        {"AABBOOGG", "BAROBA", "26 18"},
+        {"GBORABORBA", "BAAAAOORGGGB", "32 31"},
+        {"OORRRGRBBRRAAABB", "AAAAGRRRRGRRRBBOO", "42 35"},
+        {"BARROGGBBGO", "BBAAAARRRGGGOOOO", "40 36"},
+        {"AAAABBBOOGGGRRR", "RRBBOOOGGGAAAA", "40 36"},
+        {"AROBG", "BRAGGROG", "21 14"},
+        {"BOBBRAGROB", "BARBAGGRAB", "36 29"},
+        {"BBBAAAOOOGGGRRR", "BBBBBAAAAGGGOOR", "50 42"},
+        {"RRRRRRBBBBGGGGGGAAAO", "AAAAAAOOOOOORRRBBBBB", "57 54"},
+        {"BABAGORBABAGORBABAGORBABAGOR", "GORBAGORBAGORBAGORBAGORBAGORBA", "84 84"},
+        {"RRRGGGGBBBBAAOOOBBBAAARRBB", "BBBBAAAAOOOOBBBGGGRRRGOAGOAGO", "90 85"},
+    }};
 
-    for (int i = 0; i < 12; i++)
-    {
-        string result = scoreTosses(input[i][0], input[i][1]);
+    for (std::size_t i = 0; i < test_cases.size(); ++i) {
+        const auto& tc = test_cases[i];
+        std::string result = score_tosses(tc.tosses1, tc.tosses2);
 
-        if (output[i].compare(result) == 0) 
-        {
-            cout << "Test Case " << i << ": Passed!" << endl;
-        }
-        else 
-        {
-            cout << "Test Case " << i << ": Failed!" << endl;
-            cout << "Expected output: " << output[i] << endl;
-            cout << "Your output: " << result << endl;
+        if (result == tc.expected) {
+            std::cout << "Test Case " << (i + 1) << ": Passed!\n";
+        } else {
+            std::cout << "Test Case " << (i + 1) << ": Failed! "
+                      << "Expected " << tc.expected << ", got " << result << '\n';
         }
     }
 
