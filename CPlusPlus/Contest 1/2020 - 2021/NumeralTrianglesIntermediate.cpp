@@ -1,43 +1,35 @@
 /**
- *      ACSL 2020-2021 - Contest 1 - Numeral Triangles - Intermediate Division
- *
+ * ACSL 2020-2021 - Contest 1 - Numeral Triangles - Intermediate Division
  */
+#include <array>
+#include <cstddef>
+#include <iostream>
 
-#include <bits/stdc++.h>
-
-using namespace std;
-
-int oct2decimal(int octNumber)
-{
+int oct_to_decimal(int oct_number) {
     int number = 0;
     int base = 1;
 
-    while (octNumber > 0)
-    {
-        int digit = octNumber % 10;
+    while (oct_number > 0) {
+        int digit = oct_number % 10;
         number += digit * base;
         base *= 8;
-        octNumber /= 10;
+        oct_number /= 10;
     }
-
-    return number; 
+    return number;
 }
 
-int sumOfOctDigit(int number)
-{
+int sum_of_oct_digit(long long number) {
     int sum = 0;
 
-    while (number > 0) 
-    {
-        sum += number % 8;
+    while (number > 0) {
+        sum += static_cast<int>(number % 8);
         number /= 8;
     }
-
     return sum;
 }
 
 /*
- * Complete the 'sumOfLastRow' function below.
+ * Complete the 'sum_of_last_row' function below.
  *
  * The function is expected to return an INTEGER.
  * The function accepts following parameters:
@@ -45,50 +37,47 @@ int sumOfOctDigit(int number)
  *  2. INTEGER d
  *  3. INTEGER r
  */
-int sumOfLastRow(int s, int d, int r)
-{
+int sum_of_last_row(int s, int d, int r) {
+    long long numbers_to_skip = 1LL * r * (r - 1) / 2;
+    long long start = oct_to_decimal(s);
+    long long delta = oct_to_decimal(d);
+    long long current = start + delta * numbers_to_skip;
+
     int sum = 0;
-    int numbersToSkip = r * (r - 1) / 2;
-
-    int startingNumber = oct2decimal(s);
-    int delta = oct2decimal(d);
-    int firstNumberRthRow = startingNumber + delta * numbersToSkip;
-
-    for (int i = 0; i < r; i++)
-    {
-        sum += sumOfOctDigit(firstNumberRthRow);
-        firstNumberRthRow += delta;
+    for (int i = 0; i < r; ++i) {
+        sum += sum_of_oct_digit(current);
+        current += delta;
     }
-
     return sum;
 }
 
-int main()
-{
-    int input[10][3] = 
-    {
-        {2, 3, 5}, {221, 2, 4}, {1, 4, 20}, {10, 10, 10}, {3245, 5, 11},
-        {4567, 7, 65}, {3141, 5, 26}, {765, 43, 21}, {704, 1776, 20}, {77, 7, 100}
+int main() {
+    struct TestCase {
+        int s, d, r, expected;
     };
 
-    int output[10] = 
-    {
-        36, 38, 230, 99, 178, 1038, 429, 329, 374, 1547
-    };
+    constexpr std::array<TestCase, 10> test_cases = {{
+        {2, 3, 5, 36},
+        {221, 2, 4, 38},
+        {1, 4, 20, 230},
+        {10, 10, 10, 99},
+        {3245, 5, 11, 178},
+        {4567, 7, 65, 1038},
+        {3141, 5, 26, 429},
+        {765, 43, 21, 329},
+        {704, 1776, 20, 374},
+        {77, 7, 100, 1547},
+    }};
 
-    for (int i = 0; i < 10; i++)
-    {
-        int result = sumOfLastRow(input[i][0], (int)input[i][1], (int)input[i][2]);
+    for (std::size_t i = 0; i < test_cases.size(); ++i) {
+        const auto& tc = test_cases[i];
+        int result = sum_of_last_row(tc.s, tc.d, tc.r);
 
-        if (output[i] == result) 
-        {
-            cout << "Test Case " << i << ": Passed!" << endl;
-        }
-        else 
-        {
-            cout << "Test Case " << i << ": Failed!" << endl;
-            cout << "Expected output: " << output[i] << endl;
-            cout << "Your output: " << result << endl;
+        if (result == tc.expected) {
+            std::cout << "Test Case " << (i + 1) << ": Passed!\n";
+        } else {
+            std::cout << "Test Case " << (i + 1) << ": Failed! "
+                      << "Expected " << tc.expected << ", got " << result << '\n';
         }
     }
 
