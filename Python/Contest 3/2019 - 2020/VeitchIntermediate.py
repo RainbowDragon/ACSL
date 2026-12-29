@@ -1,78 +1,75 @@
 #
 # ACSL 2019-2020 - Contest 3 - Veitch - Intermediate Division
 #
-#
 
-def get_veitch_diagram(boolean_expression):
-
-    veitch_diagram = [0] * 16
-    grid = [
-        "1100", "1110", "0110", "0100", "1101", "1111", "0111", "0101",
-        "1001", "1011", "0011", "0001", "1000", "1010", "0010", "0000"
-    ]
-    expressions = boolean_expression.replace("+", " ").split(" ")
-
-    for expression in expressions:
-        binary_expression = convert_expression(expression)
-        for k in range(16):
-            if check_match(binary_expression, grid[k]):
-                veitch_diagram[k] = 1
-
-    result = ""
-    for k in [0, 4, 8, 12]:
-        value = 8 * veitch_diagram[k] + 4 * veitch_diagram[k+1] + 2 * veitch_diagram[k+2] + veitch_diagram[k+3]
-        if value < 10:
-            result += str(value)
-        else:
-            result += chr(ord('A') + value - 10)
-
-    return result
+GRID = (
+    "1100", "1110", "0110", "0100",
+    "1101", "1111", "0111", "0101",
+    "1001", "1011", "0011", "0001",
+    "1000", "1010", "0010", "0000",
+)
 
 
 def convert_expression(expression):
-
-    binary_expression = ""
-
-    for c in "ABCD":
-        if ("~" + c) in expression:
-            binary_expression += "0"
-        elif c in expression:
-            binary_expression += "1"
+    bits = []
+    for ch in "ABCD":
+        if f"~{ch}" in expression:
+            bits.append("0")
+        elif ch in expression:
+            bits.append("1")
         else:
-            binary_expression += "*"
-
-    return binary_expression
+            bits.append("*")
+    return "".join(bits)
 
 
 def check_match(binary_expression, cell):
-
-    match = True
-    for j in range(4):
-        if binary_expression[j] != '*' and binary_expression[j] != cell[j]:
-            match = False
-            break
-
-    return match
+    return all(b == "*" or b == c for b, c in zip(binary_expression, cell))
 
 
-test_input = [
-    "AB+~AB+~A~B", "AB~C~D+AB~CD+~A~B~CD",
-    "AB~C~D+~AB~C~D+A~B~C~D", "B~D+~B~D",
-    "~A~BD+~A~B~D", "B~D+~A~BD+A~B~C",
-    "~B~C+BCD+B~C~D", "A~C+ACD+~A~CD",
-    "AB~D+~ABD+A~BD+~A~B~D", "B~D+~A~CD+~A~B~C~D"
-]
+def get_veitch_diagram(boolean_expression):
+    veitch_diagram = [0] * 16
 
-test_output = [
-    "FF33", "8810", "9008", "F00F", "0033", "F0B8", "9699", "8DD8", "C3C3", "F111"
-]
+    for expression in boolean_expression.split("+"):
+        binary_expression = convert_expression(expression)
+        for k, cell in enumerate(GRID):
+            if check_match(binary_expression, cell):
+                veitch_diagram[k] = 1
 
-for i in range(10):
-    test_result = get_veitch_diagram(test_input[i])
+    hex_digits = []
+    for k in range(0, 16, 4):
+        value = (
+            8 * veitch_diagram[k]
+            + 4 * veitch_diagram[k + 1]
+            + 2 * veitch_diagram[k + 2]
+            + veitch_diagram[k + 3]
+        )
+        hex_digits.append(f"{value:X}")
 
-    if test_result == test_output[i]:
-        print("Test Case " + str(i) + ": Passed!")
-    else:
-        print("Test Case " + str(i) + ": Failed!")
-        print("Expected output: " + test_output[i])
-        print("Your output: " + test_result)
+    return "".join(hex_digits)
+
+
+if __name__ == "__main__":
+    test_cases = [
+        ("AB+~AB+~A~B", "FF33"),
+        ("AB~C~D+AB~CD+~A~B~CD", "8810"),
+        ("AB~C~D+~AB~C~D+A~B~C~D", "9008"),
+        ("B~D+~B~D", "F00F"),
+        ("~A~BD+~A~B~D", "0033"),
+        ("B~D+~A~BD+A~B~C", "F0B8"),
+        ("~B~C+BCD+B~C~D", "9699"),
+        ("A~C+ACD+~A~CD", "8DD8"),
+        ("AB~D+~ABD+A~BD+~A~B~D", "C3C3"),
+        ("B~D+~A~CD+~A~B~C~D", "F111"),
+        ("~A~B+AB+~CD+C~D", "EDB7"),
+        ("B~D+AC+~A~B+CD", "F677"),
+        ("~ABD+~BCD+D", "0FF0"),
+        ("~A~BD+~A~BD+AC+BD", "4F74"),
+        ("~ABC~D+A~B~C~D+~A~B~C", "2019"),
+    ]
+
+    for i, (expr, expected) in enumerate(test_cases, start=1):
+        actual = get_veitch_diagram(expr)
+        if actual == expected:
+            print(f"Test Case {i}: Passed!")
+        else:
+            print(f"Test Case {i}: Failed! Expected {expected}, got {actual}")
