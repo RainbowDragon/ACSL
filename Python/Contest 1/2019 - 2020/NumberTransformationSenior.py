@@ -1,40 +1,13 @@
 #
 # ACSL 2019-2020 - Contest 1 - Number Transformation - Senior Division
 #
-#
-
-def transform_number(num, pos):
-    result = 0
-    number_prime_factors = count_prime_factors(num)
-    digits = [0] * 20
-    index = 0
-    while num > 0:
-        digits[index] = num % 10
-        num = num // 10
-        index += 1
-    pos = pos - 1
-    for k in range(index):
-        if k > pos:
-            digits[k] += digits[pos]
-        elif k < pos:
-            digits[k] -= digits[pos]
-            if digits[k] < 0:
-                digits[k] *= -1
-    digits[pos] = number_prime_factors
-    base = 1
-    for k in range(index):
-        result += digits[k] * base
-        base *= 10
-        if digits[k] > 9:
-            base *= 10
-    return result
-
 def count_prime_factors(num):
     count = 0
     if num % 2 == 0:
         count += 1
         while num % 2 == 0:
             num //= 2
+
     factor = 3
     while factor * factor <= num:
         if num % factor == 0:
@@ -42,26 +15,48 @@ def count_prime_factors(num):
             while num % factor == 0:
                 num //= factor
         factor += 2
-    if num > 2:
+
+    if num > 1:
         count += 1
     return count
 
 
-test_input = [
-    [102438, 3], [4329, 1], [6710, 2], [16807, 1], [60098065452, 7],
-    [43287, 3], [72431685, 1], [246897531573, 12], [96783, 5], [16058314729, 3]
-]
+def transform_number(num, pos):
+    s = str(num)
+    pivot_idx = len(s) - pos
+    pivot = int(s[pivot_idx])
+    prime_factor_count = count_prime_factors(num)
 
-test_output = [
-    546414, 1312113, 7841, 8131571, 1488173823436, 65365, 12798611133, 424675311351, 23216, 8137121510811152
-]
+    parts = []
+    for i, ch in enumerate(s):
+        digit = int(ch)
+        if i < pivot_idx:
+            parts.append(str(digit + pivot))
+        elif i == pivot_idx:
+            parts.append(str(prime_factor_count))
+        else:
+            parts.append(str(abs(digit - pivot)))
 
-for i in range(10):
-    test_result = transform_number(test_input[i][0], test_input[i][1])
+    return "".join(parts)
 
-    if test_result == test_output[i]:
-        print("Test Case " + str(i) + ": Passed!")
-    else:
-        print("Test Case " + str(i) + ": Failed!")
-        print("Expected output: " + str(test_output[i]))
-        print("Your output: " + str(test_result))
+
+if __name__ == "__main__":
+    test_cases = [
+        (102438, 3, "546414"),
+        (4329, 1, "1312113"),
+        (6710, 2, "7841"),
+        (16807, 1, "8131571"),
+        (60098065452, 7, "1488173823436"),
+        (43287, 3, "65365"),
+        (72431685, 1, "12798611133"),
+        (246897531573, 12, "424675311351"),
+        (96783, 5, "23216"),
+        (16058314729, 3, "8137121510811152"),
+    ]
+
+    for i, (num, pos, expected) in enumerate(test_cases, start=1):
+        actual = transform_number(num, pos)
+        if actual == expected:
+            print(f"Test Case {i}: Passed!")
+        else:
+            print(f"Test Case {i}: Failed! Expected {expected}, got {actual}")
