@@ -1,53 +1,51 @@
 /**
- *      ACSL 2019-2020 - Contest 2 - String Differences - Intermediate Division
- *
+ * ACSL 2019-2020 - Contest 2 - String Differences - Intermediate Division
  */
 
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <array>
+#include <cstddef>
+#include <cstdlib>
+#include <iostream>
+#include <string>
 
-using namespace std;
-
-int samenessFactor(string s1, string s2)
-{
+int sameness_factor(std::string s1, std::string s2) {
     bool done = false;
 
-    while (!done)
-    {
+    while (!done) {
         done = true;
 
-        string ss1 = "";
-        string ss2 = "";
+        std::string next_s1;
+        std::string next_s2;
+        std::size_t len = std::min(s1.size(), s2.size());
+        next_s1.reserve(s1.size());
+        next_s2.reserve(s2.size());
 
-        int len = min(s1.length(), s2.length());
-
-        for (int i = 0; i < len; i++)
-        {
-            if (s1[i] != s2[i]) 
-            {
-                ss1 += s1[i];
-                ss2 += s2[i];
-            }
-            else
-            {
+        for (std::size_t i = 0; i < len; ++i) {
+            if (s1[i] != s2[i]) {
+                next_s1.push_back(s1[i]);
+                next_s2.push_back(s2[i]);
+            } else {
                 done = false;
             }
         }
 
-        s1 = ss1 + s1.substr(len);
-        s2 = ss2 + s2.substr(len);
+        s1 = next_s1 + s1.substr(len);
+        s2 = next_s2 + s2.substr(len);
 
-        len = min(s1.length(), s2.length());
-        for (int i = 0; i < len; i++)
-        {
-            if (i + 1 < s2.length() && s1[i] == s2[i+1])
-            {
-                s2 = s2.substr(0, i) + s2.substr(i+1);
+        if (!done) {
+            continue;
+        }
+
+        len = std::min(s1.size(), s2.size());
+        for (std::size_t i = 0; i < len; ++i) {
+            if (i + 1 < s2.size() && s1[i] == s2[i + 1]) {
+                s2.erase(i, 1);
                 done = false;
                 break;
             }
-            else if (i + 1 < s1.length() && s1[i+1] == s2[i])
-            {
-                s1 = s1.substr(0, i) + s1.substr(i+1);
+            if (i + 1 < s1.size() && s1[i + 1] == s2[i]) {
+                s1.erase(i, 1);
                 done = false;
                 break;
             }
@@ -55,50 +53,46 @@ int samenessFactor(string s1, string s2)
     }
 
     int result = 0;
-    int len = min(s1.length(), s2.length());
-    for (int i = 0; i < len; i++)
-    {
-        result += s1[i] - s2[i];
+    std::size_t len = std::min(s1.size(), s2.size());
+    for (std::size_t i = 0; i < len; ++i) {
+        result += static_cast<int>(s1[i]) - static_cast<int>(s2[i]);
     }
-    result += s1.length() + s2.length() - 2 * len;
+    result += static_cast<int>(std::abs(
+        static_cast<long long>(s1.size()) - static_cast<long long>(s2.size())
+    ));
 
     return result;
 }
 
-int main()
-{
-    string input[10][2] = 
-    {
-        {"BLAMEABLENESSES", "BLAMELESSNESSES"},
-        {"MEZZAMINES", "RAZZMATAZZ"},
-        {"ABBREVIATIONS", "ABBREVIATORS"},
-        {"ABCDEFGHIJKLMNO", "ABKCLDZZHQJWWLX"},
-        {"ABCDEFGHIJKL", "ABXEWFRRH"},
-        {"MYARTLOLLIPOPS", "MYLARBALLOONS"},
-        {"MASSACHUSETTSBAYCOLONY", "MINUTEMANNATIONALHISTORICALPARK"},
-        {"LOWERMACTOWNSHIPPA", "CRANBERRYTOWNSHIPPA"},
-        {"AMERICANCOMPUTERSCIENCELEAGUE", "NATIONALACADEMICGAMESLEAGUE"},
-        {"ABCDEFGHIJK", "ABDCEFGKILKJMN"}
+int main() {
+    struct TestCase {
+        std::string s1;
+        std::string s2;
+        int expected;
     };
 
-    int output[10] = 
-    {
-        -35, -5, -4, -86, -52, 23, 27, 11, 68, -9
-    };
+    const std::array<TestCase, 10> test_cases = {{
+        {"BLAMEABLENESSES", "BLAMELESSNESSES", -35},
+        {"MEZZAMINES", "RAZZMATAZZ", -5},
+        {"ABBREVIATIONS", "ABBREVIATORS", -4},
+        {"ABCDEFGHIJKLMNO", "ABKCLDZZHQJWWLX", -86},
+        {"ABCDEFGHIJKL", "ABXEWFRRH", -52},
+        {"MYARTLOLLIPOPS", "MYLARBALLOONS", 23},
+        {"MASSACHUSETTSBAYCOLONY", "MINUTEMANNATIONALHISTORICALPARK", 27},
+        {"LOWERMACTOWNSHIPPA", "CRANBERRYTOWNSHIPPA", 11},
+        {"AMERICANCOMPUTERSCIENCELEAGUE", "NATIONALACADEMICGAMESLEAGUE", 68},
+        {"ABCDEFGHIJK", "ABDCEFGKILKJMN", -9},
+    }};
 
-    for (int i = 0; i < 10; i++)
-    {
-        int result = samenessFactor(input[i][0], input[i][1]);
+    for (std::size_t i = 0; i < test_cases.size(); ++i) {
+        const auto& tc = test_cases[i];
+        int result = sameness_factor(tc.s1, tc.s2);
 
-        if (output[i] == result) 
-        {
-            cout << "Test Case " << i << ": Passed!" << endl;
-        }
-        else 
-        {
-            cout << "Test Case " << i << ": Failed!" << endl;
-            cout << "Expected output: " << output[i] << endl;
-            cout << "Your output: " << result << endl;
+        if (result == tc.expected) {
+            std::cout << "Test Case " << (i + 1) << ": Passed!\n";
+        } else {
+            std::cout << "Test Case " << (i + 1) << ": Failed! "
+                      << "Expected " << tc.expected << ", got " << result << '\n';
         }
     }
 
