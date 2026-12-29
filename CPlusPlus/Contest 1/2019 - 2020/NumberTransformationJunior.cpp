@@ -1,6 +1,7 @@
 /**
  * ACSL 2019-2020 - Contest 1 - Number Transformation - Junior Division
  */
+
 #include <array>
 #include <cstddef>
 #include <cstdlib>

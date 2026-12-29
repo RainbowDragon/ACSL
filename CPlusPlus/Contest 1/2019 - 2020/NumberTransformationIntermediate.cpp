@@ -1,6 +1,7 @@
 /**
  * ACSL 2019-2020 - Contest 1 - Number Transformation - Intermediate Division
  */
+
 #include <array>
 #include <cstddef>
 #include <cstdlib>
