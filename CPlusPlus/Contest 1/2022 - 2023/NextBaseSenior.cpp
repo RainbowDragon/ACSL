@@ -1,73 +1,68 @@
 /**
- *      ACSL 2022-2023 - Contest 1 - Next Base - Senior Division
- *
+ * ACSL 2022-2023 - Contest 1 - Next Base - Senior Division
  */
 
-#include <bits/stdc++.h>
-
-using namespace std;
+#include <algorithm>
+#include <array>
+#include <cstddef>
+#include <iostream>
+#include <string>
+#include <vector>
 
 /*
- * Complete the 'findModeCount' function below.
+ * Complete the 'find_mode_count' function below.
  *
  * The function is expected to return an INTEGER.
  * The function accepts following parameters:
- * 1. INTEGER num
- * 2. INTEGER base
- * 3. STRING start
+ *  1. INTEGER num
+ *  2. INTEGER base
+ *  3. STRING start
  */
-int findModeCount(int num, int base, string start)
-{
-    int result = 0;
-    int counts[base];
-    memset(counts, 0, sizeof counts);
-    int startValue = stoi(start, nullptr, base);
+int find_mode_count(int num, int base, const std::string& start) {
+    std::vector<int> counts(base, 0);
+    long long start_value = std::stoll(start, nullptr, base);
 
-    for (int i = 0; i < num; i++)
-    {
-        int number = startValue + i;
-
-        while (number > 0) 
-        {
-            counts[number % base]++;
+    for (int i = 0; i < num; ++i) {
+        long long number = start_value + i;
+        while (number > 0) {
+            ++counts[static_cast<std::size_t>(number % base)];
             number /= base;
         }
     }
 
-    for (int i = 0; i < base; i++)
-    {
-        result = max(result, counts[i]);
-    }
-
-    return result;
+    return *std::max_element(counts.begin(), counts.end());
 }
 
-int main()
-{
-    string input[10][3] = 
-    {
-        {"15", "8", "2"}, {"25", "2", "1111011"}, {"20", "12", "9AB"}, {"10", "16", "ABCDEF"}, {"1000", "2", "1"},
-        {"50", "4", "12"}, {"75", "9", "384"}, {"500", "14", "9CBA"}, {"700", "11", "AAA0"}, {"25", "2", "110000111010"}
+int main() {
+    struct TestCase {
+        int num;
+        int base;
+        std::string start;
+        int expected;
     };
 
-    int output[10] = 
-    {
-        9, 105, 14, 10, 4938, 42, 88, 336, 940, 165
-    };
+    const std::array<TestCase, 10> test_cases = {{
+        {15, 8, "2", 9},
+        {25, 2, "1111011", 105},
+        {20, 12, "9AB", 14},
+        {10, 16, "ABCDEF", 10},
+        {1000, 2, "1", 4938},
+        {50, 4, "12", 42},
+        {75, 9, "384", 88},
+        {500, 14, "9CBA", 336},
+        {700, 11, "AAA0", 940},
+        {25, 2, "110000111010", 165},
+    }};
 
-    for (int i = 0; i < 10; i++)
-    {
-        int result = findModeCount(stoi(input[i][0]), stoi(input[i][1]), input[i][2]);
+    for (std::size_t i = 0; i < test_cases.size(); ++i) {
+        const auto& tc = test_cases[i];
+        int result = find_mode_count(tc.num, tc.base, tc.start);
 
-        if (output[i] == result) 
-        {
-            cout << "Test Case " << i << ": Passed!" << endl;
-        }
-        else 
-        {
-            cout << "Test Case " << i << ": Failed!" << endl;
-            cout << "Expected output: " << output[i] << endl;
-            cout << "Your output: " << result << endl;
+        if (result == tc.expected) {
+            std::cout << "Test Case " << (i + 1) << ": Passed!\n";
+        } else {
+            std::cout << "Test Case " << (i + 1) << ": Failed! "
+                      << "Expected " << tc.expected << ", got " << result << '\n';
         }
     }
 
