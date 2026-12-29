@@ -1,6 +1,7 @@
 #
 # ACSL 2019-2020 - Contest 1 - Number Transformation - Intermediate Division
 #
+
 def transform_number(num, pos):
     place = 10 ** (pos - 1)
     pivot = (num // place) % 10

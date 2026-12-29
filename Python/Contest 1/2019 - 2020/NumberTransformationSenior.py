@@ -1,6 +1,7 @@
 #
 # ACSL 2019-2020 - Contest 1 - Number Transformation - Senior Division
 #
+
 def count_prime_factors(num):
     count = 0
     if num % 2 == 0:

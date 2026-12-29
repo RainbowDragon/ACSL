@@ -1,6 +1,7 @@
 #
 # ACSL 2019-2020 - Contest 1 - Number Transformation - Junior Division
 #
+
 def transform_number(num, pos, delta):
     place = 10 ** (pos - 1)
     prefix = num // (place * 10)
