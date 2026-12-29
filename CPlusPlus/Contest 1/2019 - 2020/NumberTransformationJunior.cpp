@@ -1,89 +1,64 @@
 /**
- *      ACSL 2019-2020 - Contest 1 - Number Transformation - Junior Division
- *
+ * ACSL 2019-2020 - Contest 1 - Number Transformation - Junior Division
  */
+#include <array>
+#include <cstddef>
+#include <cstdlib>
+#include <iostream>
 
-#include <bits/stdc++.h>
-
-using namespace std;
-
-long long transformNumber(long long num, int pos, int del)
-{
-    long long result = 0;
-
-    long long digits[20];
-    int index = 0;
-    while (num > 0)
-    {
-        digits[index] = num % 10;
-        num /= 10;
-        index++;        
+long long transform_number(long long num, int pos, int delta) {
+    long long place = 1;
+    for (int i = 1; i < pos; ++i) {
+        place *= 10;
     }
 
-    pos -= 1;
-    long long digit = digits[pos];
-    if (digit < 5) 
-    {
-        digit += del;
-        digit %= 10; 
-    }
-    else
-    {
-        digit -= del;
-        if (digit < 0) 
-        {
-            digit *= -1;
+    long long prefix = num / (place * 10);
+    int digit = static_cast<int>((num / place) % 10);
+    int new_digit = 0;
+
+    if (digit < 5) {
+        new_digit = (digit + delta) % 10;
+    } else {
+        int diff = std::abs(digit - delta);
+        while (diff > 9) {
+            diff /= 10;
         }
-            
-        while (digit > 9) 
-        {
-            digit /= 10;
-        }
-    }
-    digits[pos] = digit;
-
-    for (int i = 0; i < pos; i++)
-    {
-        digits[i] = 0;
+        new_digit = diff;
     }
 
-    long long base = 1;
-    for (int i = 0; i < index; i++)
-    {
-        result += digits[i] * base;
-        base *= 10;
-    }
-
-    return result;
+    return (prefix * 10 + new_digit) * place;
 }
 
-int main()
-{
-    long long input[10][3] = 
-    {
-        {124987LL, 2, 3}, {540670LL, 3, 9}, {7145042LL, 2, 8}, {124987LL, 2, 523}, {4386709LL, 1, 2},
-        {4318762LL, 4, 3}, {72431685LL, 1, 7}, {123456789LL, 7, 8}, {9876543210LL, 10, 25}, {314159265358LL, 8, 428}
+int main() {
+    struct TestCase {
+        long long num;
+        int pos;
+        int delta;
+        long long expected;
     };
 
-    long long output[10] = 
-    {
-        124950LL, 540300LL, 7145020LL, 124950LL, 4386707LL,
-        4315000LL, 72431682LL, 121000000LL, 1000000000LL, 314140000000LL
-    };
+    constexpr std::array<TestCase, 10> test_cases = {{
+        {124987LL, 2, 3, 124950LL},
+        {540670LL, 3, 9, 540300LL},
+        {7145042LL, 2, 8, 7145020LL},
+        {124987LL, 2, 523, 124950LL},
+        {4386709LL, 1, 2, 4386707LL},
+        {4318762LL, 4, 3, 4315000LL},
+        {72431685LL, 1, 7, 72431682LL},
+        {123456789LL, 7, 8, 121000000LL},
+        {9876543210LL, 10, 25, 1000000000LL},
+        {314159265358LL, 8, 428, 314140000000LL},
+    }};
 
-    for (int i = 0; i < 10; i++)
-    {
-        long long result = transformNumber(input[i][0], (int)input[i][1], (int)input[i][2]);
+    for (std::size_t i = 0; i < test_cases.size(); ++i) {
+        const auto& tc = test_cases[i];
+        long long result = transform_number(tc.num, tc.pos, tc.delta);
 
-        if (output[i] == result) 
-        {
-            cout << "Test Case " << i << ": Passed!" << endl;
-        }
-        else 
-        {
-            cout << "Test Case " << i << ": Failed!" << endl;
-            cout << "Expected output: " << output[i] << endl;
-            cout << "Your output: " << result << endl;
+        if (result == tc.expected) {
+            std::cout << "Test Case " << (i + 1) << ": Passed!\n";
+        } else {
+            std::cout << "Test Case " << (i + 1) << ": Failed! "
+                      << "Expected " << tc.expected << ", got " << result << '\n';
         }
     }
 
