@@ -1,10 +1,9 @@
 #
 # ACSL 2021-2022 - Contest 1 - Fibonacci Clock - Senior Division
 #
-#
 
 #
-# Complete the 'findTime' function below.
+# Complete the 'find_time' function below.
 #
 # The function is expected to return a STRING.
 # The function accepts STRING cstr as parameter.
@@ -13,42 +12,41 @@ def find_time(cstr):
     hour = 0
     minute = 0
     second = 0
-    deltas = [1, 1, 2, 3, 5]
-    for k in range(5):
-        if cstr[k] == 'R' or cstr[k] == 'Y' or cstr[k] == 'M':
-            hour += deltas[k]
-        if cstr[k] == 'G' or cstr[k] == 'Y' or cstr[k] == 'C':
-            minute += deltas[k]
-        if cstr[k] == 'B' or cstr[k] == 'M' or cstr[k] == 'C':
-            second += deltas[k]
-    minute *= 5
-    second *= 5
-    if second >= 60:
-        minute += second // 60
-        second %= 60
-    if minute >= 60:
-        hour += minute // 60
-        minute %= 60
-    hour %= 12
+    deltas = (1, 1, 2, 3, 5)
+
+    for color, delta in zip(cstr, deltas):
+        if color in ("R", "Y", "M"):
+            hour += delta
+        if color in ("G", "Y", "C"):
+            minute += delta
+        if color in ("B", "M", "C"):
+            second += delta
+
+    minute = minute * 5 + (second * 5) // 60
+    second = (second * 5) % 60
+    hour = (hour + minute // 60) % 12
+    minute %= 60
+
     return f"{hour:02d}:{minute:02d}:{second:02d}"
 
 
-test_input = [
-    "RWGBG", "RCMGB", "BYYGR", "MRGBW", "YYYYY",
-    "WGBGR", "CGRMY", "MMMMC", "CCCYY", "WWWWW"
-]
+if __name__ == "__main__":
+    test_cases = [
+        ("RWGBG", "01:35:15"),
+        ("RCMGB", "03:20:40"),
+        ("BYYGR", "08:30:05"),
+        ("MRGBW", "02:10:20"),
+        ("YYYYY", "01:00:00"),
+        ("WGBGR", "05:20:10"),
+        ("CGRMY", "10:35:20"),
+        ("MMMMC", "07:26:00"),
+        ("CCCYY", "09:00:20"),
+        ("WWWWW", "00:00:00"),
+    ]
 
-test_output = [
-    "01:35:15", "03:20:40", "08:30:05", "02:10:20", "01:00:00",
-    "05:20:10", "10:35:20", "07:26:00", "09:00:20", "00:00:00"
-]
-
-for i in range(10):
-    test_result = find_time(test_input[i])
-
-    if test_result == test_output[i]:
-        print("Test Case " + str(i) + ": Passed!")
-    else:
-        print("Test Case " + str(i) + ": Failed!")
-        print("Expected output: " + str(test_output[i]))
-        print("Your output: " + str(test_result))
+    for i, (cstr, expected) in enumerate(test_cases, start=1):
+        actual = find_time(cstr)
+        if actual == expected:
+            print(f"Test Case {i}: Passed!")
+        else:
+            print(f"Test Case {i}: Failed! Expected {expected}, got {actual}")
