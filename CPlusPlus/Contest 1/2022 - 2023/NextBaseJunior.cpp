@@ -1,6 +1,7 @@
 /**
  * ACSL 2022-2023 - Contest 1 - Next Base - Junior Division
  */
+
 #include <array>
 #include <cstddef>
 #include <iostream>
