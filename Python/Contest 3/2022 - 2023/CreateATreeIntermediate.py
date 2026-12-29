@@ -1,89 +1,81 @@
 #
-# ACSL 2022-2023 - Contest 3 - Create A Tree - Intermediate Division
+# ACSL 2022-2023 - Contest 3 - Create a Tree - Intermediate Division
 #
-#
+from bisect import bisect_left
+
 
 #
-# Complete the 'onlyLeftOrRight' function below.
+# Complete the 'only_left_or_right' function below.
 #
 # The function is expected to return a STRING.
-# The function accepts STRING input as parameter.
+# The function accepts STRING text as parameter.
 #
-def only_left_or_right(s):
+def only_left_or_right(text):
+    if not text:
+        return "NONE NONE"
 
-    letters = []
-    values = []
+    letters = [text[0]]
+    values = [0]
 
-    for k in range(len(s)):
-        if k == 0:
-            letters.append(s[k])
-            values.append(0)
+    for ch in text[1:]:
+        idx = bisect_left(letters, ch)
+        if idx == 0:
+            depth = values[0] + 1
+        elif idx == len(letters):
+            depth = values[-1] + 1
         else:
-            pos = 0
-            for letter in letters:
-                if ord(s[k]) > ord(letter):
-                    pos += 1
-            letters.insert(pos, s[k])
+            depth = max(values[idx - 1], values[idx]) + 1
 
-            index = letters.index(s[k])
-            if index == 0:
-                values.insert(index, values[0]+1)
-            elif index == len(values):
-                values.insert(index, values[index-1]+1)
-            else:
-                values.insert(index, max(values[index-1], values[index])+1)
+        letters.insert(idx, ch)
+        values.insert(idx, depth)
 
     left = []
     right = []
-    for k in range(len(s)):
-        c = letters[k]
-        v = values[k]
 
-        find_left = False
-        index = k - 1
-        while index >= 0 and values[index] >= v:
-            if values[index] == v + 1:
-                find_left = True
+    for i, (ch, target) in enumerate(zip(letters, values)):
+        has_left = False
+        j = i - 1
+        while j >= 0 and values[j] >= target:
+            if values[j] == target + 1:
+                has_left = True
                 break
-            index -= 1
+            j -= 1
 
-        find_right = False
-        index = k + 1
-        while index < len(letters) and values[index] >= v:
-            if values[index] == v + 1:
-                find_right = True
+        has_right = False
+        j = i + 1
+        while j < len(values) and values[j] >= target:
+            if values[j] == target + 1:
+                has_right = True
                 break
-            index += 1
+            j += 1
 
-        if find_left and not find_right:
-            left.append(c)
-        if find_right and not find_left:
-            right.append(c)
+        if has_left and not has_right:
+            left.append(ch)
+        if has_right and not has_left:
+            right.append(ch)
 
-    if len(left) == 0:
-        left.append("NONE")
-    if len(right) == 0:
-        right.append("NONE")
-
-    return "".join(left) + " " + "".join(right)
+    left_str = "".join(left) if left else "NONE"
+    right_str = "".join(right) if right else "NONE"
+    return f"{left_str} {right_str}"
 
 
-test_input = [
-    "PYTHONN", "BINARYSEARCHTREE", "CORONAVIRUS", "FINALSFORACSL", "HACKERRANKPLATFORM",
-    "MOTHER", "ACSLCONTEST", "SUPERCALIFRAGILISTIC", "JAVAPROGRAMMING", "ABDFHKMOQTVWYZ"
-]
+if __name__ == "__main__":
+    test_cases = [
+        ("PYTHONN", "NOY H"),
+        ("BINARYSEARCHTREE", "AERY CNS"),
+        ("CORONAVIRUS", "NOUV NONE"),
+        ("FINALSFORACSL", "FLS IOR"),
+        ("HACKERRANKPLATFORM", "AR CEL"),
+        ("MOTHER", "HT O"),
+        ("ACSLCONTEST", "T A"),
+        ("SUPERCALIFRAGILISTIC", "CIILU FG"),
+        ("JAVAPROGRAMMING", "AORV NONE"),
+        ("ABDFHKMOQTVWYZ", "NONE ABDFHKMOQTVWY"),
+    ]
 
-test_output = [
-    "NOY H", "AERY CNS", "NOUV NONE", "FLS IOR", "AR CEL",
-    "HT O", "T A", "CIILU FG", "AORV NONE", "NONE ABDFHKMOQTVWY"
-]
-
-for i in range(10):
-    test_result = only_left_or_right(test_input[i])
-
-    if test_result == test_output[i]:
-        print("Test Case " + str(i) + ": Passed!")
-    else:
-        print("Test Case " + str(i) + ": Failed!")
-        print("Expected output: " + test_output[i])
-        print("Your output: " + test_result)
+    for i, (text, expected) in enumerate(test_cases, start=1):
+        actual = only_left_or_right(text)
+        if actual == expected:
+            print(f"Test Case {i}: Passed!")
+        else:
+            print(f"Test Case {i}: Failed! Expected {expected}, got {actual}")
