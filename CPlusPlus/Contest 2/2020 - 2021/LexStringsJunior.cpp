@@ -55,63 +55,40 @@ std::string rearrange_string(const std::string& s) {
 }
 
 int main() {
-    struct TestCase {
-        std::string input;
-        std::string expected;
+    const std::array<std::string, 10> inputs = {
+        "A good sorting algorithm.",
+        "Tennessee is the volunteer state.",
+        "Einstein was a genius.",
+        "Tom Sawyer & the Mississippi River",
+        "She sells seashells by the seashore.",
+        "Peter Piper picked a peck of pickled peppers.",
+        "Computer Science Teachers Association had a virtual Conference in 2020.",
+        "HackerRank.com was used for the ACSL Finals this past year.",
+        "Programming languages include Java, Python, C++, BASIC, and Scratch.",
+        "COVID-19 is a global pandemic and a virus that changed everything.",
     };
 
-    const std::array<TestCase, 10> test_cases = {{
-        {
-            "A good sorting algorithm.",
-            "adghilmnorstagiortgo",
-        },
-        {
-            "Tennessee is the volunteer state.",
-            "aehilnorstuvenstenstestete",
-        },
-        {
-            "Einstein was a genius.",
-            "aeginstuwaeinseins",
-        },
-        {
-            "Tom Sawyer & the Mississippi River",
-            "aehimoprstvwyeimprsteirsisis",
-        },
-        {
-            "She sells seashells by the seashore.",
-            "abehlorstyaehlsehlsehlseseses",
-        },
-        {
-            "Peter Piper picked a peck of pickled peppers.",
-            "acdefikloprstcdeikprceikprepepepepep",
-        },
-        {
-            "Computer Science Teachers Association had a virtual Conference in 2020.",
-            "acdefhilmnoprstuvacehinorstuaceinorstaceinorstaceinacece",
-        },
-        {
-            "HackerRank.com was used for the ACSL Finals this past year.",
-            "acdefhiklmnoprstuwyacefhiklnorstacehrstaersasasa",
-        },
-        {
-            "Programming languages include Java, Python, C++, BASIC, and Scratch.",
-            "abcdeghijlmnoprstuvyacdeghilmnoprstuacginrsacgnacna",
-        },
-        {
-            "COVID-19 is a global pandemic and a virus that changed everything.",
-            "abcdeghilmnoprstuvyacdeghilnorstvacdeghintvadeinaia",
-        },
-    }};
+    const std::array<std::string, 10> expected_outputs = {
+        "adghilmnorstagiortgo",
+        "aehilnorstuvenstenstestete",
+        "aeginstuwaeinseins",
+        "aehimoprstvwyeimprsteirsisis",
+        "abehlorstyaehlsehlsehlseseses",
+        "acdefikloprstcdeikprceikprepepepepep",
+        "acdefhilmnoprstuvacehinorstuaceinorstaceinorstaceinacece",
+        "acdefhiklmnoprstuwyacefhiklnorstacehrstaersasasa",
+        "abcdeghijlmnoprstuvyacdeghilmnoprstuacginrsacgnacna",
+        "abcdeghilmnoprstuvyacdeghilnorstvacdeghintvadeinaia",
+    };
 
-    for (std::size_t i = 0; i < test_cases.size(); ++i) {
-        const auto& tc = test_cases[i];
-        std::string result = rearrange_string(tc.input);
+    for (std::size_t i = 0; i < inputs.size(); ++i) {
+        std::string actual = rearrange_string(inputs[i]);
 
-        if (result == tc.expected) {
+        if (actual == expected_outputs[i]) {
             std::cout << "Test Case " << (i + 1) << ": Passed!\n";
         } else {
             std::cout << "Test Case " << (i + 1) << ": Failed! "
-                      << "Expected " << tc.expected << ", got " << result << '\n';
+                      << "Expected " << expected_outputs[i] << ", got " << actual << '\n';
         }
     }
 
