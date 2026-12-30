@@ -32,19 +32,19 @@ public class NumeralTrianglesJunior {
     }
 
     public static void main(String[] args) {
-        int[][] input = {
+        int[][] inputs = {
             {2, 3, 5}, {221, 2, 4}, {184, 231, 35}, {71, 5, 27}, {1, 24, 100},
             {599, 23, 43}, {4326, 1234, 80}, {704, 1776, 200}, {6283, 185, 31}, {3141, 59, 26}
         };
 
-        int[] output = {28, 17, 140, 135, 397, 218, 399, 1003, 154, 126};
+        int[] expectedOutputs = {28, 17, 140, 135, 397, 218, 399, 1003, 154, 126};
 
-        for (int i = 0; i < input.length; i++) {
-            int result = sumOfLastRow(input[i][0], input[i][1], input[i][2]);
-            if (output[i] == result) {
+        for (int i = 0; i < inputs.length; i++) {
+            int actual = sumOfLastRow(inputs[i][0], inputs[i][1], inputs[i][2]);
+            if (actual == expectedOutputs[i]) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %d, got %d%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %d, got %d%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }

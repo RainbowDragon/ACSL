@@ -51,19 +51,19 @@ public class NumeralTrianglesIntermediate {
     }
 
     public static void main(String[] args) {
-        int[][] input = {
+        int[][] inputs = {
             {2, 3, 5}, {221, 2, 4}, {1, 4, 20}, {10, 10, 10}, {3245, 5, 11},
             {4567, 7, 65}, {3141, 5, 26}, {765, 43, 21}, {704, 1776, 20}, {77, 7, 100}
         };
 
-        int[] output = {36, 38, 230, 99, 178, 1038, 429, 329, 374, 1547};
+        int[] expectedOutputs = {36, 38, 230, 99, 178, 1038, 429, 329, 374, 1547};
 
-        for (int i = 0; i < input.length; i++) {
-            int result = sumOfLastRow(input[i][0], input[i][1], input[i][2]);
-            if (output[i] == result) {
+        for (int i = 0; i < inputs.length; i++) {
+            int actual = sumOfLastRow(inputs[i][0], inputs[i][1], inputs[i][2]);
+            if (actual == expectedOutputs[i]) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %d, got %d%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %d, got %d%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }

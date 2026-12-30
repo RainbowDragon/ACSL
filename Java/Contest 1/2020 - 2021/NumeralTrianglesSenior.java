@@ -26,21 +26,21 @@ public class NumeralTrianglesSenior {
     }
 
     public static void main(String[] args) {
-        String[][] input = {
+        String[][] inputs = {
             {"A", "9", "5"}, {"ABC", "F", "4"}, {"BAD", "50", "10"},
             {"FED", "ABC", "25"}, {"184", "231", "35"}, {"ABE", "CAB", "40"},
             {"31415", "92653", "60"}, {"DEAF", "BED", "72"}, {"BAD", "DAD", "100"},
             {"704", "1776", "244"}
         };
 
-        String[] output = {"5", "C", "A", "F", "5", "5", "F", "3", "A", "E"};
+        String[] expectedOutputs = {"5", "C", "A", "F", "5", "5", "F", "3", "A", "E"};
 
-        for (int i = 0; i < input.length; i++) {
-            String result = sumOfLastRow(input[i][0], input[i][1], Integer.parseInt(input[i][2]));
-            if (output[i].equals(result)) {
+        for (int i = 0; i < inputs.length; i++) {
+            String actual = sumOfLastRow(inputs[i][0], inputs[i][1], Integer.parseInt(inputs[i][2]));
+            if (expectedOutputs[i].equals(actual)) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }
