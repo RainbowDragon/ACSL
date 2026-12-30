@@ -81,9 +81,21 @@ std::string get_boolean_expression(const std::string& veitch_diagram) {
 
 int main() {
     const std::array<std::string, 15> inputs = {
-        "FF33", "00CC", "6090", "8810", "9008",
-        "F0B8", "9699", "8DD8", "C3C3", "F111",
-        "F620", "F677", "910A", "4F74", "2019",
+        "FF33",
+        "00CC",
+        "6090",
+        "8810",
+        "9008",
+        "F0B8",
+        "9699",
+        "8DD8",
+        "C3C3",
+        "F111",
+        "F620",
+        "F677",
+        "910A",
+        "4F74",
+        "2019",
     };
 
     const std::array<std::string, 15> expected_outputs = {
@@ -104,16 +116,20 @@ int main() {
         "~A~B~C+~ABC~D+A~B~C~D",
     };
 
+    std::size_t passed = 0;
     for (std::size_t i = 0; i < inputs.size(); ++i) {
         std::string actual = get_boolean_expression(inputs[i]);
 
         if (expected_outputs[i] == actual) {
+            ++passed;
             std::cout << "Test Case " << (i + 1) << ": Passed!\n";
         } else {
             std::cout << "Test Case " << (i + 1) << ": Failed! "
                       << "Expected " << expected_outputs[i] << ", got " << actual << '\n';
         }
     }
+
+    std::cout << "Summary: " << passed << "/" << inputs.size() << " passed.\n";
 
     return 0;
 }

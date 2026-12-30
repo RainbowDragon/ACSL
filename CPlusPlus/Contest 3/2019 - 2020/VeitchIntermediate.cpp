@@ -92,21 +92,37 @@ int main() {
     };
 
     const std::array<std::string, 15> expected_outputs = {
-        "FF33", "8810", "9008", "F00F", "0033",
-        "F0B8", "9699", "8DD8", "C3C3", "F111",
-        "EDB7", "F677", "0FF0", "4F74", "2019",
+        "FF33",
+        "8810",
+        "9008",
+        "F00F",
+        "0033",
+        "F0B8",
+        "9699",
+        "8DD8",
+        "C3C3",
+        "F111",
+        "EDB7",
+        "F677",
+        "0FF0",
+        "4F74",
+        "2019",
     };
 
+    std::size_t passed = 0;
     for (std::size_t i = 0; i < inputs.size(); ++i) {
         std::string actual = get_veitch_diagram(inputs[i]);
 
         if (expected_outputs[i] == actual) {
+            ++passed;
             std::cout << "Test Case " << (i + 1) << ": Passed!\n";
         } else {
             std::cout << "Test Case " << (i + 1) << ": Failed! "
                       << "Expected " << expected_outputs[i] << ", got " << actual << '\n';
         }
     }
+
+    std::cout << "Summary: " << passed << "/" << inputs.size() << " passed.\n";
 
     return 0;
 }
