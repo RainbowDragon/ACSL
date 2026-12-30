@@ -65,7 +65,7 @@ public class VeitchIntermediate {
     }
 
     public static void main(String[] args) {
-        String[] input = {
+        String[] inputs = {
             "AB+~AB+~A~B",
             "AB~C~D+AB~CD+~A~B~CD",
             "AB~C~D+~AB~C~D+A~B~C~D",
@@ -83,18 +83,18 @@ public class VeitchIntermediate {
             "~ABC~D+A~B~C~D+~A~B~C"
         };
 
-        String[] output = {
+        String[] expectedOutputs = {
             "FF33", "8810", "9008", "F00F", "0033",
             "F0B8", "9699", "8DD8", "C3C3", "F111",
             "EDB7", "F677", "0FF0", "4F74", "2019"
         };
 
-        for (int i = 0; i < input.length; i++) {
-            String result = getVeitchDiagram(input[i]);
-            if (output[i].equals(result)) {
+        for (int i = 0; i < inputs.length; i++) {
+            String actual = getVeitchDiagram(inputs[i]);
+            if (expectedOutputs[i].equals(actual)) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }

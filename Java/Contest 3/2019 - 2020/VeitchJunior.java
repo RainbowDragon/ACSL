@@ -37,21 +37,21 @@ public class VeitchJunior {
     }
 
     public static void main(String[] args) {
-        String[] input = {
+        String[] inputs = {
             "33", "3C", "94", "77", "95", "F0", "1D", "9D", "E9", "E7"
         };
 
-        String[] output = {
+        String[] expectedOutputs = {
             "~A", "~AB+A~B", "B~C+A~BC", "C+~A~C", "~A~C+AB~C+A~BC",
             "B", "A~B+~A~C", "~C+A~BC", "AB+~B~C+~ABC", "C+AB~C+~A~B~C"
         };
 
-        for (int i = 0; i < input.length; i++) {
-            String result = getBooleanExpression(input[i]);
-            if (output[i].equals(result)) {
+        for (int i = 0; i < inputs.length; i++) {
+            String actual = getBooleanExpression(inputs[i]);
+            if (expectedOutputs[i].equals(actual)) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }

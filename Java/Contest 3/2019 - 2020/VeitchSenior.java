@@ -75,13 +75,13 @@ public class VeitchSenior {
     }
 
     public static void main(String[] args) {
-        String[] input = {
+        String[] inputs = {
             "FF33", "00CC", "6090", "8810", "9008",
             "F0B8", "9699", "8DD8", "C3C3", "F111",
             "F620", "F677", "910A", "4F74", "2019"
         };
 
-        String[] output = {
+        String[] expectedOutputs = {
             "B+~A~B",
             "A~B",
             "BC~D+~B~CD",
@@ -99,12 +99,12 @@ public class VeitchSenior {
             "~A~B~C+~ABC~D+A~B~C~D"
         };
 
-        for (int i = 0; i < input.length; i++) {
-            String result = getBooleanExpression(input[i]);
-            if (output[i].equals(result)) {
+        for (int i = 0; i < inputs.length; i++) {
+            String actual = getBooleanExpression(inputs[i]);
+            if (expectedOutputs[i].equals(actual)) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }
