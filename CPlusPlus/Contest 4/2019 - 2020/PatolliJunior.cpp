@@ -105,33 +105,40 @@ std::string get_final_location(const std::string& str) {
 }
 
 int main() {
-    struct TestCase {
-        std::string input;
-        std::string expected;
+    const std::array<std::string, 10> inputs = {
+        "4 6 8 1 5 6 3 5 1 1",
+        "10 24 32 8 4 4 4 3 5",
+        "10 22 32 8 7 4 4 3 5 5 5 6",
+        "17 20 27 16 7 3 5 4 6 5 1 4",
+        "43 46 50 40 5 3 1 2 4 4",
+        "25 27 49 22 7 2 2 6 6 5 3 6",
+        "50 41 38 45 9 4 2 5 3 1 6 4 3 1",
+        "21 26 30 19 6 6 4 6 1 2 3",
+        "5 14 18 2 7 2 5 4 5 2 1 6",
+        "10 17 20 9 12 4 5 3 1 6 2 3 3 5 4 1 6",
     };
 
-    const std::array<TestCase, 10> test_cases = {{
-        {"4 6 8 1 5 6 3 5 1 1", "17"},
-        {"10 24 32 8 4 4 4 3 5", "23"},
-        {"10 22 32 8 7 4 4 3 5 5 5 6", "33"},
-        {"17 20 27 16 7 3 5 4 6 5 1 4", "34"},
-        {"43 46 50 40 5 3 1 2 4 4", "GAME OVER"},
-        {"25 27 49 22 7 2 2 6 6 5 3 6", "42"},
-        {"50 41 38 45 9 4 2 5 3 1 6 4 3 1", "GAME OVER"},
-        {"21 26 30 19 6 6 4 6 1 2 3", "27"},
-        {"5 14 18 2 7 2 5 4 5 2 1 6", "15"},
-        {"10 17 20 9 12 4 5 3 1 6 2 3 3 5 4 1 6", "48"},
-    }};
+    const std::array<std::string, 10> expected_outputs = {
+        "17",
+        "23",
+        "33",
+        "34",
+        "GAME OVER",
+        "42",
+        "GAME OVER",
+        "27",
+        "15",
+        "48",
+    };
 
-    for (std::size_t i = 0; i < test_cases.size(); ++i) {
-        const auto& tc = test_cases[i];
-        std::string result = get_final_location(tc.input);
+    for (std::size_t i = 0; i < inputs.size(); ++i) {
+        const std::string actual = get_final_location(inputs[i]);
 
-        if (result == tc.expected) {
+        if (expected_outputs[i] == actual) {
             std::cout << "Test Case " << (i + 1) << ": Passed!\n";
         } else {
             std::cout << "Test Case " << (i + 1) << ": Failed! "
-                      << "Expected " << tc.expected << ", got " << result << '\n';
+                      << "Expected " << expected_outputs[i] << ", got " << actual << '\n';
         }
     }
 

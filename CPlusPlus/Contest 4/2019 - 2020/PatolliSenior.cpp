@@ -140,33 +140,40 @@ std::string get_final_location(const std::string& str) {
 }
 
 int main() {
-    struct TestCase {
-        std::string input;
-        std::string expected;
+    const std::array<std::string, 10> inputs = {
+        "3 15 18 5 13 21 4 4 5 4 4",
+        "1 11 20 3 7 16 8 3 5 6 4 6 6 6 1",
+        "18 22 15 6 10 5 6 3 2 6 5 1 4",
+        "12 20 15 40 35 30 5 1 2 3 4 5",
+        "25 20 15 12 9 6 7 6 5 4 5 3 1 6",
+        "1 9 18 3 10 17 8 3 1 6 4 6 6 5 5",
+        "40 44 48 50 30 45 12 5 3 1 2 4 6 5 4 3 2 1 6",
+        "38 41 48 34 42 46 10 6 6 5 1 6 3 5 1 5 2",
+        "4 20 38 12 23 44 10 5 6 4 6 3 6 3 4 4 3",
+        "17 34 41 15 29 39 16 6 1 5 1 4 6 2 3 5 1 5 5 5 3 3 6",
     };
 
-    const std::array<TestCase, 10> test_cases = {{
-        {"3 15 18 5 13 21 4 4 5 4 4", "49 46"},
-        {"1 11 20 3 7 16 8 3 5 6 4 6 6 6 1", "51 34"},
-        {"18 22 15 6 10 5 6 3 2 6 5 1 4", "55 37"},
-        {"12 20 15 40 35 30 5 1 2 3 4 5", "54 111"},
-        {"25 20 15 12 9 6 7 6 5 4 5 3 1 6", "71 33"},
-        {"1 9 18 3 10 17 8 3 1 6 4 6 6 5 5", "31 44"},
-        {"40 44 48 50 30 45 12 5 3 1 2 4 6 5 4 3 2 1 6", "144 138"},
-        {"38 41 48 34 42 46 10 6 6 5 1 6 3 5 1 5 2", "145 135"},
-        {"4 20 38 12 23 44 10 5 6 4 6 3 6 3 4 4 3", "85 113"},
-        {"17 34 41 15 29 39 16 6 1 5 1 4 6 2 3 5 1 5 5 5 3 3 6", "138 124"},
-    }};
+    const std::array<std::string, 10> expected_outputs = {
+        "49 46",
+        "51 34",
+        "55 37",
+        "54 111",
+        "71 33",
+        "31 44",
+        "144 138",
+        "145 135",
+        "85 113",
+        "138 124",
+    };
 
-    for (std::size_t i = 0; i < test_cases.size(); ++i) {
-        const auto& tc = test_cases[i];
-        std::string result = get_final_location(tc.input);
+    for (std::size_t i = 0; i < inputs.size(); ++i) {
+        const std::string actual = get_final_location(inputs[i]);
 
-        if (result == tc.expected) {
+        if (expected_outputs[i] == actual) {
             std::cout << "Test Case " << (i + 1) << ": Passed!\n";
         } else {
             std::cout << "Test Case " << (i + 1) << ": Failed! "
-                      << "Expected " << tc.expected << ", got " << result << '\n';
+                      << "Expected " << expected_outputs[i] << ", got " << actual << '\n';
         }
     }
 
