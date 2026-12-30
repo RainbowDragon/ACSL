@@ -122,7 +122,7 @@ public class TargetsSenior {
     }
 
     public static void main(String[] args) {
-        String[][] testInput = {
+        String[][] inputs = {
             {"4", "02 11 20 21", "0103 1012", "13E 30B 33E"},
             {"6", "15 23 24 32 33 34 42 43 51", "401211 401211", "00G 20G 40G 53B 02G 03D 04G 35A"},
             {"6", "00 10 13 20 21 24 30 31 43 50 53", "420113 022124", "01H 02H 03H 04H 15H 14H 45A 51B 55E 52E"},
@@ -135,24 +135,30 @@ public class TargetsSenior {
             {"6", "05 11 20 21 22 23 33 42 43 52 53 54", "321312 401043", "00D 02H 04H 14H 15B 24H 34H 35H 40C 50C 55A"}
         };
 
-        String[] testOutput = {
-            "32E", "30C", "35H", "55E", "02D",
-            "34D", "50B", "55A", "41H", "30F"
+        String[] expectedOutputs = {
+            "32E",
+            "30C",
+            "35H",
+            "55E",
+            "02D",
+            "34D",
+            "50B",
+            "55A",
+            "41H",
+            "30F"
         };
 
-        for (int i = 0; i < testInput.length; i++) {
+        for (int i = 0; i < inputs.length; i++) {
             String actual = missingArrow(
-                Integer.parseInt(testInput[i][0]),
-                testInput[i][1],
-                testInput[i][2],
-                testInput[i][3]
+                Integer.parseInt(inputs[i][0]),
+                inputs[i][1],
+                inputs[i][2],
+                inputs[i][3]
             );
-            if (testOutput[i].equals(actual)) {
-                System.out.printf("Test Case %d: Passed!%n", i);
+            if (expectedOutputs[i].equals(actual)) {
+                System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed!%n", i);
-                System.out.printf("Expected output: %s%n", testOutput[i]);
-                System.out.printf("Your output: %s%n", actual);
+                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }

@@ -87,32 +87,38 @@ public class TargetsJunior {
     }
 
     public static void main(String[] args) {
-        int[] sizes = {6, 5, 10, 8, 4, 9, 7, 6, 10, 8};
-        String[] inputs = {
-            "13 21 41 42 44",
-            "31 21 13 32 11 12",
-            "81 84 86 87 88 71 73 75 77 32 33 45 47 48 11 13 15 16",
-            "65 45 55 32 42 54 13 14 41 61 24",
-            "12 22 21",
-            "11 14 17 33 44 24 31 35 37 45 41 53 57 62 64 66 71 77",
-            "15 23 24 32 35 31 45 55 44",
-            "43 33 44 14 23 41",
-            "25 71 82 63 54 45 56 75 77 88 21 24 26 27 28 12 13 15 34 35 33 37",
-            "12 13 16 21 22 31 34 35 36 45 43 41 52 54 56 66 65 64 63 61"
+        String[][] inputs = {
+            {"6", "13 21 41 42 44"},
+            {"5", "31 21 13 32 11 12"},
+            {"10", "81 84 86 87 88 71 73 75 77 32 33 45 47 48 11 13 15 16"},
+            {"8", "65 45 55 32 42 54 13 14 41 61 24"},
+            {"4", "12 22 21"},
+            {"9", "11 14 17 33 44 24 31 35 37 45 41 53 57 62 64 66 71 77"},
+            {"7", "15 23 24 32 35 31 45 55 44"},
+            {"6", "43 33 44 14 23 41"},
+            {"10", "25 71 82 63 54 45 56 75 77 88 21 24 26 27 28 12 13 15 34 35 33 37"},
+            {"8", "12 13 16 21 22 31 34 35 36 45 43 41 52 54 56 66 65 64 63 61"}
         };
-        String[] outputs = {
-            "40C", "01D", "89A", "05D", "02D",
-            "80F", "65B", "03D", "29A", "27H"
+
+        String[] expectedOutputs = {
+            "40C",
+            "01D",
+            "89A",
+            "05D",
+            "02D",
+            "80F",
+            "65B",
+            "03D",
+            "29A",
+            "27H"
         };
 
         for (int i = 0; i < inputs.length; i++) {
-            String result = arrowForMostTargets(sizes[i], inputs[i]);
-            if (outputs[i].equals(result)) {
-                System.out.printf("Test Case %d: Passed!%n", i);
+            String actual = arrowForMostTargets(Integer.parseInt(inputs[i][0]), inputs[i][1]);
+            if (expectedOutputs[i].equals(actual)) {
+                System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed!%n", i);
-                System.out.printf("Expected output: %s%n", outputs[i]);
-                System.out.printf("Your output: %s%n", result);
+                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }
