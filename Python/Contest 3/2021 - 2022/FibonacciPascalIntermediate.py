@@ -2,6 +2,7 @@
 # ACSL 2021-2022 - Contest 3 - Fibonacci & Pascal - Intermediate Division
 #
 
+
 def get_fibonacci_index(fib):
     index = 1
     first, second = 1, 1
@@ -39,20 +40,33 @@ def find_odd_even_max(fib):
 
 
 if __name__ == "__main__":
-    test_cases = [
-        (8, "2 1 4"),
-        (89, "5 1 35"),
-        (610, "4 4 210"),
-        (10946, "8 3 3003"),
-        (317811, "3 11 77520"),
-        (55, "3 2 21"),
-        (1597, "5 4 495"),
-        (832040, "4 11 203490"),
-        (9227465, "9 9 2042975"),
-        (1836311903, "7 16 354817320"),
+    inputs = [
+        8,
+        89,
+        610,
+        10946,
+        317811,
+        55,
+        1597,
+        832040,
+        9227465,
+        1836311903,
     ]
 
-    for i, (fib, expected) in enumerate(test_cases, start=1):
+    expected_outputs = [
+        "2 1 4",
+        "5 1 35",
+        "4 4 210",
+        "8 3 3003",
+        "3 11 77520",
+        "3 2 21",
+        "5 4 495",
+        "4 11 203490",
+        "9 9 2042975",
+        "7 16 354817320",
+    ]
+
+    for i, (fib, expected) in enumerate(zip(inputs, expected_outputs), start=1):
         actual = find_odd_even_max(fib)
         if actual == expected:
             print(f"Test Case {i}: Passed!")

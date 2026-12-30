@@ -1,6 +1,7 @@
 #
 # ACSL 2021-2022 - Contest 3 - Fibonacci & Pascal - Senior Division
 #
+
 from collections import Counter
 
 
@@ -39,20 +40,33 @@ def count_unique_values(fib):
 
 
 if __name__ == "__main__":
-    test_cases = [
-        (8, 2),
-        (89, 8),
-        (610, 16),
-        (10946, 31),
-        (317811, 58),
-        (55, 6),
-        (1597, 21),
-        (832040, 67),
-        (9227465, 96),
-        (1836311903, 171),
+    inputs = [
+        8,
+        89,
+        610,
+        10946,
+        317811,
+        55,
+        1597,
+        832040,
+        9227465,
+        1836311903,
     ]
 
-    for i, (fib, expected) in enumerate(test_cases, start=1):
+    expected_outputs = [
+        2,
+        8,
+        16,
+        31,
+        58,
+        6,
+        21,
+        67,
+        96,
+        171,
+    ]
+
+    for i, (fib, expected) in enumerate(zip(inputs, expected_outputs), start=1):
         actual = count_unique_values(fib)
         if actual == expected:
             print(f"Test Case {i}: Passed!")
