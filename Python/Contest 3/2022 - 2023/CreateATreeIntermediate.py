@@ -1,6 +1,7 @@
 #
 # ACSL 2022-2023 - Contest 3 - Create a Tree - Intermediate Division
 #
+
 from bisect import bisect_left
 
 
@@ -60,20 +61,33 @@ def only_left_or_right(text):
 
 
 if __name__ == "__main__":
-    test_cases = [
-        ("PYTHONN", "NOY H"),
-        ("BINARYSEARCHTREE", "AERY CNS"),
-        ("CORONAVIRUS", "NOUV NONE"),
-        ("FINALSFORACSL", "FLS IOR"),
-        ("HACKERRANKPLATFORM", "AR CEL"),
-        ("MOTHER", "HT O"),
-        ("ACSLCONTEST", "T A"),
-        ("SUPERCALIFRAGILISTIC", "CIILU FG"),
-        ("JAVAPROGRAMMING", "AORV NONE"),
-        ("ABDFHKMOQTVWYZ", "NONE ABDFHKMOQTVWY"),
+    inputs = [
+        "PYTHONN",
+        "BINARYSEARCHTREE",
+        "CORONAVIRUS",
+        "FINALSFORACSL",
+        "HACKERRANKPLATFORM",
+        "MOTHER",
+        "ACSLCONTEST",
+        "SUPERCALIFRAGILISTIC",
+        "JAVAPROGRAMMING",
+        "ABDFHKMOQTVWYZ",
     ]
 
-    for i, (text, expected) in enumerate(test_cases, start=1):
+    expected_outputs = [
+        "NOY H",
+        "AERY CNS",
+        "NOUV NONE",
+        "FLS IOR",
+        "AR CEL",
+        "HT O",
+        "T A",
+        "CIILU FG",
+        "AORV NONE",
+        "NONE ABDFHKMOQTVWY",
+    ]
+
+    for i, (text, expected) in enumerate(zip(inputs, expected_outputs), start=1):
         actual = only_left_or_right(text)
         if actual == expected:
             print(f"Test Case {i}: Passed!")

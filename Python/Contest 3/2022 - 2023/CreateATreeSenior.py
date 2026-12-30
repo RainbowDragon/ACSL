@@ -1,6 +1,7 @@
 #
 # ACSL 2022-2023 - Contest 3 - Create a Tree - Senior Division
 #
+
 from bisect import bisect_left
 
 
@@ -72,20 +73,33 @@ def preorder_and_postorder(text):
 
 
 if __name__ == "__main__":
-    test_cases = [
-        ("PYTHONN", "PHONNYT NNOHTYP"),
-        ("BINARYSEARCHTREE", "BAAIECEEHNRRRYST AAEECHERRTSYRNIB"),
-        ("CORONAVIRUS", "CAOONIRRVUS AINORSUVROC"),
-        ("FINALSFORACSL", "FAAFCINLLSORS ACFALLSROSNIF"),
-        ("HACKERRANKPLATFORM", "HAAACEFKKRRNLMPORT AAFECAKMLORPNRTRKH"),
-        ("MOTHER", "MHEOTR EHRTOM"),
-        ("ACSLCONTEST", "ACCSLEONSTT CENSOLTTSCA"),
-        ("SUPERCALIFRAGILISTIC", "SPECAACLIFGIIILRRSUT ACACIIIGFLILERSRPTUS"),
-        ("JAVAPROGRAMMING", "JAAAGGIVPOMMNRR AAGIGAMNMORRPVJ"),
-        ("ABDFHKMOQTVWYZ", "ABDFHKMOQTVWYZ ZYWVTQOMKHFDBA"),
+    inputs = [
+        "PYTHONN",
+        "BINARYSEARCHTREE",
+        "CORONAVIRUS",
+        "FINALSFORACSL",
+        "HACKERRANKPLATFORM",
+        "MOTHER",
+        "ACSLCONTEST",
+        "SUPERCALIFRAGILISTIC",
+        "JAVAPROGRAMMING",
+        "ABDFHKMOQTVWYZ",
     ]
 
-    for i, (text, expected) in enumerate(test_cases, start=1):
+    expected_outputs = [
+        "PHONNYT NNOHTYP",
+        "BAAIECEEHNRRRYST AAEECHERRTSYRNIB",
+        "CAOONIRRVUS AINORSUVROC",
+        "FAAFCINLLSORS ACFALLSROSNIF",
+        "HAAACEFKKRRNLMPORT AAFECAKMLORPNRTRKH",
+        "MHEOTR EHRTOM",
+        "ACCSLEONSTT CENSOLTTSCA",
+        "SPECAACLIFGIIILRRSUT ACACIIIGFLILERSRPTUS",
+        "JAAAGGIVPOMMNRR AAGIGAMNMORRPVJ",
+        "ABDFHKMOQTVWYZ ZYWVTQOMKHFDBA",
+    ]
+
+    for i, (text, expected) in enumerate(zip(inputs, expected_outputs), start=1):
         actual = preorder_and_postorder(text)
         if actual == expected:
             print(f"Test Case {i}: Passed!")

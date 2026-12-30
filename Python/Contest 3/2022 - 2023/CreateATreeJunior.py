@@ -1,6 +1,7 @@
 #
 # ACSL 2022-2023 - Contest 3 - Create a Tree - Junior Division
 #
+
 from bisect import bisect_left
 
 
@@ -40,20 +41,33 @@ def create_tree(text):
 
 
 if __name__ == "__main__":
-    test_cases = [
-        ("PYTHONN", "PHYOTNN"),
-        ("BINARYSEARCHTREE", "BAIAENCHRERYERST"),
-        ("CORONAVIRUS", "CAOORNRVIUS"),
-        ("FINALSFORACSL", "FAIAFNCLSLORS"),
-        ("HACKERRANKPLATFORM", "HAKACKRAERTFNLPMOR"),
-        ("MOTHER", "MHOETR"),
-        ("ACSLCONTEST", "ACCSLTEOTNS"),
-        ("SUPERCALIFRAGILISTIC", "SPUERTCLRSAIACFLGIII"),
-        ("JAVAPROGRAMMING", "JAVAGPAGIORMRMN"),
-        ("ABDFHKMOQTVWYZ", "ABDFHKMOQTVWYZ"),
+    inputs = [
+        "PYTHONN",
+        "BINARYSEARCHTREE",
+        "CORONAVIRUS",
+        "FINALSFORACSL",
+        "HACKERRANKPLATFORM",
+        "MOTHER",
+        "ACSLCONTEST",
+        "SUPERCALIFRAGILISTIC",
+        "JAVAPROGRAMMING",
+        "ABDFHKMOQTVWYZ",
     ]
 
-    for i, (text, expected) in enumerate(test_cases, start=1):
+    expected_outputs = [
+        "PHYOTNN",
+        "BAIAENCHRERYERST",
+        "CAOORNRVIUS",
+        "FAIAFNCLSLORS",
+        "HAKACKRAERTFNLPMOR",
+        "MHOETR",
+        "ACCSLTEOTNS",
+        "SPUERTCLRSAIACFLGIII",
+        "JAVAGPAGIORMRMN",
+        "ABDFHKMOQTVWYZ",
+    ]
+
+    for i, (text, expected) in enumerate(zip(inputs, expected_outputs), start=1):
         actual = create_tree(text)
         if actual == expected:
             print(f"Test Case {i}: Passed!")
