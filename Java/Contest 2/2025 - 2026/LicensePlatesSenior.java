@@ -126,13 +126,33 @@ public class LicensePlatesSenior {
 
     public static void main(String[] args) {
         String[] inputs = {
-            "FIB1123", "NPR9876", "DEF5470", "CAR2552", "BOB1236", "HAP0037",
-            "FAB3278", "ALC4335", "FGH1263", "POP0615", "ABE4321", "VUT3456"
+            "FIB1123",
+            "NPR9876",
+            "DEF5470",
+            "CAR2552",
+            "BOB1236",
+            "HAP0037",
+            "FAB3278",
+            "ALC4335",
+            "FGH1263",
+            "POP0615",
+            "ABE4321",
+            "VUT3456"
         };
 
         String[] expectedOutputs = {
-            "BOR", "DE", "BHIO", "OPR", "OPRS", "R",
-            "BH", "BOR", "BIOS", "EPRS", "BDHO", "EO"
+            "BOR",
+            "DE",
+            "BHIO",
+            "OPR",
+            "OPRS",
+            "R",
+            "BH",
+            "BOR",
+            "BIOS",
+            "EPRS",
+            "BDHO",
+            "EO"
         };
 
         for (int i = 0; i < inputs.length; i++) {

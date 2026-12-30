@@ -98,13 +98,33 @@ public class LicensePlatesIntermediate {
 
     public static void main(String[] args) {
         String[] inputs = {
-            "FIB-2358", "ABC-3D4", "401-PRO", "7211948", "JFK1963", "CLB-EHS",
-            "4256139", "FB-61529", "PAL-5W5", "1C9L2B9", "JMJC-ACSL", "IN-VALID"
+            "FIB-2358",
+            "ABC-3D4",
+            "401-PRO",
+            "7211948",
+            "JFK1963",
+            "CLB-EHS",
+            "4256139",
+            "FB-61529",
+            "PAL-5W5",
+            "1C9L2B9",
+            "JMJC-ACSL",
+            "IN-VALID"
         };
 
         String[] expectedOutputs = {
-            "V", "G6B", "G6D", "G7A", "G7D", "V",
-            "G7A", "G7E", "G6B", "G7F", "IV", "V"
+            "V",
+            "G6B",
+            "G6D",
+            "G7A",
+            "G7D",
+            "V",
+            "G7A",
+            "G7E",
+            "G6B",
+            "G7F",
+            "IV",
+            "V"
         };
 
         for (int i = 0; i < inputs.length; i++) {

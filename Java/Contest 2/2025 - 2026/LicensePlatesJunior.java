@@ -109,8 +109,18 @@ public class LicensePlatesJunior {
         };
 
         String[] expectedOutputs = {
-            "fortunate", "invalid", "restricted", "lucky", "green", "blue",
-            "lucky", "restricted", "blue", "invalid", "fortunate", "fortunate"
+            "fortunate",
+            "invalid",
+            "restricted",
+            "lucky",
+            "green",
+            "blue",
+            "lucky",
+            "restricted",
+            "blue",
+            "invalid",
+            "fortunate",
+            "fortunate"
         };
 
         for (int i = 0; i < inputs.length; i++) {
