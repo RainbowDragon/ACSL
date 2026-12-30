@@ -1,9 +1,9 @@
-import java.util.HashSet;
-import java.util.Set;
-
 /**
  * ACSL 2025-2026 - Contest 1 - Creature Capture - Senior Division
  */
+
+import java.util.HashSet;
+import java.util.Set;
 
 public class CreatureCaptureSenior {
 
@@ -52,7 +52,7 @@ public class CreatureCaptureSenior {
     }
 
     public static void main(String[] args) {
-        String[][] input = {
+        String[][] inputs = {
             {"4D93 414D", "A566 997A", "F633 EAAD"},
             {"093C A396", "D675 2A5D", "397E 7354"},
             {"4C0D 3334", "33BB 4C7A", "EC8E 6D4D"},
@@ -67,17 +67,17 @@ public class CreatureCaptureSenior {
             {"DB8B 0D26", "BDDE 112D", "22FF AC4E"}
         };
 
-        String[] output = {
+        String[] expectedOutputs = {
             "(0C,E0)", "(AC,D2)", "(7F,41)", "(C2,D6)", "(3E,91)", "(CF,E0)",
             "(F6,85)", "(76,6E)", "(18,8A)", "(38,A6)", "(F6,86)", "(CE,B1)"
         };
 
-        for (int i = 0; i < input.length; i++) {
-            String result = findCreature(input[i][0], input[i][1], input[i][2]);
-            if (output[i].equals(result)) {
+        for (int i = 0; i < inputs.length; i++) {
+            String actual = findCreature(inputs[i][0], inputs[i][1], inputs[i][2]);
+            if (expectedOutputs[i].equals(actual)) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }
