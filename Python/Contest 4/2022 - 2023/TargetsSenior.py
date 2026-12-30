@@ -86,7 +86,7 @@ def missing_arrow(size, targets, numbers, arrows):
 
 
 if __name__ == "__main__":
-    test_input = [
+    inputs = [
         ("4", "02 11 20 21", "0103 1012", "13E 30B 33E"),
         ("6", "15 23 24 32 33 34 42 43 51", "401211 401211", "00G 20G 40G 53B 02G 03D 04G 35A"),
         ("6", "00 10 13 20 21 24 30 31 43 50 53", "420113 022124", "01H 02H 03H 04H 15H 14H 45A 51B 55E 52E"),
@@ -99,16 +99,22 @@ if __name__ == "__main__":
         ("6", "05 11 20 21 22 23 33 42 43 52 53 54", "321312 401043", "00D 02H 04H 14H 15B 24H 34H 35H 40C 50C 55A"),
     ]
 
-    test_output = [
-        "32E", "30C", "35H", "55E", "02D",
-        "34D", "50B", "55A", "41H", "30F",
+    expected_outputs = [
+        "32E",
+        "30C",
+        "35H",
+        "55E",
+        "02D",
+        "34D",
+        "50B",
+        "55A",
+        "41H",
+        "30F",
     ]
 
-    for i, (size_s, targets, numbers, arrows) in enumerate(test_input):
+    for i, ((size_s, targets, numbers, arrows), expected) in enumerate(zip(inputs, expected_outputs), start=1):
         actual = missing_arrow(int(size_s), targets, numbers, arrows)
-        if actual == test_output[i]:
+        if expected == actual:
             print(f"Test Case {i}: Passed!")
         else:
-            print(f"Test Case {i}: Failed!")
-            print(f"Expected output: {test_output[i]}")
-            print(f"Your output: {actual}")
+            print(f"Test Case {i}: Failed! Expected {expected}, got {actual}")

@@ -65,7 +65,7 @@ def arrow_for_most_targets(size, targets):
 
 
 if __name__ == "__main__":
-    test_input = [
+    inputs = [
         (6, "13 21 41 42 44"),
         (5, "31 21 13 32 11 12"),
         (10, "81 84 86 87 88 71 73 75 77 32 33 45 47 48 11 13 15 16"),
@@ -78,16 +78,22 @@ if __name__ == "__main__":
         (8, "12 13 16 21 22 31 34 35 36 45 43 41 52 54 56 66 65 64 63 61"),
     ]
 
-    test_output = [
-        "40C", "01D", "89A", "05D", "02D",
-        "80F", "65B", "03D", "29A", "27H",
+    expected_outputs = [
+        "40C",
+        "01D",
+        "89A",
+        "05D",
+        "02D",
+        "80F",
+        "65B",
+        "03D",
+        "29A",
+        "27H",
     ]
 
-    for i, ((size, targets), expected) in enumerate(zip(test_input, test_output)):
+    for i, ((size, targets), expected) in enumerate(zip(inputs, expected_outputs), start=1):
         actual = arrow_for_most_targets(size, targets)
-        if actual == expected:
+        if expected == actual:
             print(f"Test Case {i}: Passed!")
         else:
-            print(f"Test Case {i}: Failed!")
-            print(f"Expected output: {expected}")
-            print(f"Your output: {actual}")
+            print(f"Test Case {i}: Failed! Expected {expected}, got {actual}")

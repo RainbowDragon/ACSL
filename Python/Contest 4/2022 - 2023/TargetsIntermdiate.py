@@ -58,7 +58,7 @@ def targets_with_most_arrows(size, targets):
 
 
 if __name__ == "__main__":
-    test_input = [
+    inputs = [
         (6, "13 21 41 42 44"),
         (5, "31 21 13 32 11 12"),
         (10, "81 84 86 87 88 71 73 75 77 32 33 45 47 48 11 13 15 16"),
@@ -71,7 +71,7 @@ if __name__ == "__main__":
         (5, "11 12 13 21 22 23 31 32 33"),
     ]
 
-    test_output = [
+    expected_outputs = [
         "13",
         "11 13",
         "16 32",
@@ -84,11 +84,9 @@ if __name__ == "__main__":
         "11 13 31 33",
     ]
 
-    for i, ((size, targets), expected) in enumerate(zip(test_input, test_output)):
+    for i, ((size, targets), expected) in enumerate(zip(inputs, expected_outputs), start=1):
         actual = targets_with_most_arrows(size, targets)
-        if actual == expected:
+        if expected == actual:
             print(f"Test Case {i}: Passed!")
         else:
-            print(f"Test Case {i}: Failed!")
-            print(f"Expected output: {expected}")
-            print(f"Your output: {actual}")
+            print(f"Test Case {i}: Failed! Expected {expected}, got {actual}")
