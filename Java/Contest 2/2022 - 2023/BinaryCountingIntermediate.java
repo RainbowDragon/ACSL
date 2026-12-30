@@ -35,7 +35,7 @@ public class BinaryCountingIntermediate {
     }
 
     public static void main(String[] args) {
-        String[] input = {
+        String[] inputs = {
             "Roses are red.",
             "A is Alpha; B is Bravo; C is Charlie.",
             "A stitch in time saves nine.",
@@ -48,14 +48,14 @@ public class BinaryCountingIntermediate {
             "Lions and Tigers and Bears, Oh My! This is from The Wizard of Oz."
         };
 
-        int[] output = {12, 20, 14, 22, 27, 29, 27, 30, 20, 26};
+        int[] expectedOutputs = {12, 20, 14, 22, 27, 29, 27, 30, 20, 26};
 
-        for (int i = 0; i < input.length; i++) {
-            int result = findLastBinary(input[i]);
-            if (output[i] == result) {
+        for (int i = 0; i < inputs.length; i++) {
+            int actual = findLastBinary(inputs[i]);
+            if (actual == expectedOutputs[i]) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %d, got %d%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %d, got %d%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }

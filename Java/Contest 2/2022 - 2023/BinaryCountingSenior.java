@@ -66,7 +66,7 @@ public class BinaryCountingSenior {
     }
 
     public static void main(String[] args) {
-        String[] input = {
+        String[] inputs = {
             "Roses are red.",
             "A is for Alpha; B is for Bravo; C is for Charlie.",
             "A stitch in time saves nine.",
@@ -79,14 +79,14 @@ public class BinaryCountingSenior {
             "~{w|x|y|z}"
         };
 
-        int[] output = {4, 9, 8, 6, 5, 6, 9, 9, 2, -1};
+        int[] expectedOutputs = {4, 9, 8, 6, 5, 6, 9, 9, 2, -1};
 
-        for (int i = 0; i < input.length; i++) {
-            int result = findLastOctal(input[i]);
-            if (output[i] == result) {
+        for (int i = 0; i < inputs.length; i++) {
+            int actual = findLastOctal(inputs[i]);
+            if (actual == expectedOutputs[i]) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %d, got %d%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %d, got %d%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }
