@@ -97,22 +97,22 @@ public class LicensePlatesIntermediate {
     }
 
     public static void main(String[] args) {
-        String[] input = {
+        String[] inputs = {
             "FIB-2358", "ABC-3D4", "401-PRO", "7211948", "JFK1963", "CLB-EHS",
             "4256139", "FB-61529", "PAL-5W5", "1C9L2B9", "JMJC-ACSL", "IN-VALID"
         };
 
-        String[] output = {
+        String[] expectedOutputs = {
             "V", "G6B", "G6D", "G7A", "G7D", "V",
             "G7A", "G7E", "G6B", "G7F", "IV", "V"
         };
 
-        for (int i = 0; i < input.length; i++) {
-            String result = verifyPlate(input[i]);
-            if (output[i].equals(result)) {
+        for (int i = 0; i < inputs.length; i++) {
+            String actual = verifyPlate(inputs[i]);
+            if (expectedOutputs[i].equals(actual)) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }

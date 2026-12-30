@@ -1,8 +1,8 @@
-import java.util.Set;
-
 /**
  * ACSL 2025-2026 - Contest 2 - License Plates - Junior Division
  */
+
+import java.util.Set;
 
 public class LicensePlatesJunior {
 
@@ -93,7 +93,7 @@ public class LicensePlatesJunior {
     }
 
     public static void main(String[] args) {
-        String[][] input = {
+        String[][] inputs = {
             {"F.112358", "Thursday"},
             {"C.ARLEN", "Friday"},
             {"A.M1437", "Saturday"},
@@ -108,17 +108,17 @@ public class LicensePlatesJunior {
             {"J.CABNYC", "Monday"}
         };
 
-        String[] output = {
+        String[] expectedOutputs = {
             "fortunate", "invalid", "restricted", "lucky", "green", "blue",
             "lucky", "restricted", "blue", "invalid", "fortunate", "fortunate"
         };
 
-        for (int i = 0; i < input.length; i++) {
-            String result = verifyPlate(input[i][0], input[i][1]);
-            if (output[i].equals(result)) {
+        for (int i = 0; i < inputs.length; i++) {
+            String actual = verifyPlate(inputs[i][0], inputs[i][1]);
+            if (expectedOutputs[i].equals(actual)) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }

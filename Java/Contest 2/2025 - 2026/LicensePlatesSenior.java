@@ -1,10 +1,10 @@
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Set;
-
 /**
  * ACSL 2025-2026 - Contest 2 - License Plates - Senior Division
  */
+
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
 
 public class LicensePlatesSenior {
 
@@ -125,22 +125,22 @@ public class LicensePlatesSenior {
     }
 
     public static void main(String[] args) {
-        String[] input = {
+        String[] inputs = {
             "FIB1123", "NPR9876", "DEF5470", "CAR2552", "BOB1236", "HAP0037",
             "FAB3278", "ALC4335", "FGH1263", "POP0615", "ABE4321", "VUT3456"
         };
 
-        String[] output = {
+        String[] expectedOutputs = {
             "BOR", "DE", "BHIO", "OPR", "OPRS", "R",
             "BH", "BOR", "BIOS", "EPRS", "BDHO", "EO"
         };
 
-        for (int i = 0; i < input.length; i++) {
-            String result = classifyPlate(input[i]);
-            if (output[i].equals(result)) {
+        for (int i = 0; i < inputs.length; i++) {
+            String actual = classifyPlate(inputs[i]);
+            if (expectedOutputs[i].equals(actual)) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }
