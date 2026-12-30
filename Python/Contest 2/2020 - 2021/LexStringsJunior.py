@@ -30,50 +30,35 @@ def rearranged_string(s):
 
 
 if __name__ == "__main__":
-    test_cases = [
-        (
-            "A good sorting algorithm.",
-            "adghilmnorstagiortgo",
-        ),
-        (
-            "Tennessee is the volunteer state.",
-            "aehilnorstuvenstenstestete",
-        ),
-        (
-            "Einstein was a genius.",
-            "aeginstuwaeinseins",
-        ),
-        (
-            "Tom Sawyer & the Mississippi River",
-            "aehimoprstvwyeimprsteirsisis",
-        ),
-        (
-            "She sells seashells by the seashore.",
-            "abehlorstyaehlsehlsehlseseses",
-        ),
-        (
-            "Peter Piper picked a peck of pickled peppers.",
-            "acdefikloprstcdeikprceikprepepepepep",
-        ),
-        (
-            "Computer Science Teachers Association had a virtual Conference in 2020.",
-            "acdefhilmnoprstuvacehinorstuaceinorstaceinorstaceinacece",
-        ),
-        (
-            "HackerRank.com was used for the ACSL Finals this past year.",
-            "acdefhiklmnoprstuwyacefhiklnorstacehrstaersasasa",
-        ),
-        (
-            "Programming languages include Java, Python, C++, BASIC, and Scratch.",
-            "abcdeghijlmnoprstuvyacdeghilmnoprstuacginrsacgnacna",
-        ),
-        (
-            "COVID-19 is a global pandemic and a virus that changed everything.",
-            "abcdeghilmnoprstuvyacdeghilnorstvacdeghintvadeinaia",
-        ),
+    inputs = [
+        "A good sorting algorithm.",
+        "Tennessee is the volunteer state.",
+        "Einstein was a genius.",
+        "Tom Sawyer & the Mississippi River",
+        "She sells seashells by the seashore.",
+        "Peter Piper picked a peck of pickled peppers.",
+        "Computer Science Teachers Association had a virtual Conference in 2020.",
+        "HackerRank.com was used for the ACSL Finals this past year.",
+        "Programming languages include Java, Python, C++, BASIC, and Scratch.",
+        "COVID-19 is a global pandemic and a virus that changed everything.",
     ]
 
-    for i, (s, expected) in enumerate(test_cases, start=1):
+    expected_outputs = [
+        "adghilmnorstagiortgo",
+        "aehilnorstuvenstenstestete",
+        "aeginstuwaeinseins",
+        "aehimoprstvwyeimprsteirsisis",
+        "abehlorstyaehlsehlsehlseseses",
+        "acdefikloprstcdeikprceikprepepepepep",
+        "acdefhilmnoprstuvacehinorstuaceinorstaceinorstaceinacece",
+        "acdefhiklmnoprstuwyacefhiklnorstacehrstaersasasa",
+        "abcdeghijlmnoprstuvyacdeghilmnoprstuacginrsacgnacna",
+        "abcdeghilmnoprstuvyacdeghilnorstvacdeghintvadeinaia",
+    ]
+
+    for i, (s, expected) in enumerate(
+        zip(inputs, expected_outputs), start=1
+    ):
         actual = rearranged_string(s)
         if actual == expected:
             print(f"Test Case {i}: Passed!")

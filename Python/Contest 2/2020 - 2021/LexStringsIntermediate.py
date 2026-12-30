@@ -21,20 +21,35 @@ def rearranged_string(s, n):
 
 
 if __name__ == "__main__":
-    test_cases = [
-        ("MBAMMDXXMMMGGMMZ", 3, "MMMGGMMMXXABDMZ"),
-        ("MHHHHJLDDHHDDD", 3, "HHHDDDHHJLM"),
-        ("THETENNESSEEVOLUNTEERS", 2, "EENNSSEEHLNORSTTUV"),
-        ("MISSISSIPPI", 3, "PPSSSIIIM"),
-        ("BOOOKEEEPEEERR", 4, "EEEEOOORRBKP"),
-        ("BOOOKEEEPEERBBBBUZZZOOKEEEEPEER", 2, "BBEEOOZZEEOOBKKPPRRU"),
-        ("MASSACHUSETTSVSMISSISSIPPI", 2, "PPSSTTAACEHIIMMSSUV"),
-        ("OOOOZESSPPOOOOOYYYSSSUPY", 4, "OOOOSSSYYYPPSSEPUYZ"),
-        ("SHESELLSSEASHELLSANDBALLOONS", 3, "LLLOOSSAAABDEEEHHNNSSS"),
-        ("HHHGGRDDCFFFGGGTTTYUIKJHHH", 1, "FGHTDGCIJKRUY"),
+    inputs = [
+        ("MBAMMDXXMMMGGMMZ", 3),
+        ("MHHHHJLDDHHDDD", 3),
+        ("THETENNESSEEVOLUNTEERS", 2),
+        ("MISSISSIPPI", 3),
+        ("BOOOKEEEPEEERR", 4),
+        ("BOOOKEEEPEERBBBBUZZZOOKEEEEPEER", 2),
+        ("MASSACHUSETTSVSMISSISSIPPI", 2),
+        ("OOOOZESSPPOOOOOYYYSSSUPY", 4),
+        ("SHESELLSSEASHELLSANDBALLOONS", 3),
+        ("HHHGGRDDCFFFGGGTTTYUIKJHHH", 1),
     ]
 
-    for i, (s, n, expected) in enumerate(test_cases, start=1):
+    expected_outputs = [
+        "MMMGGMMMXXABDMZ",
+        "HHHDDDHHJLM",
+        "EENNSSEEHLNORSTTUV",
+        "PPSSSIIIM",
+        "EEEEOOORRBKP",
+        "BBEEOOZZEEOOBKKPPRRU",
+        "PPSSTTAACEHIIMMSSUV",
+        "OOOOSSSYYYPPSSEPUYZ",
+        "LLLOOSSAAABDEEEHHNNSSS",
+        "FGHTDGCIJKRUY",
+    ]
+
+    for i, ((s, n), expected) in enumerate(
+        zip(inputs, expected_outputs), start=1
+    ):
         actual = rearranged_string(s, n)
         if actual == expected:
             print(f"Test Case {i}: Passed!")
