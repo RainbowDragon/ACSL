@@ -7,16 +7,19 @@ public class VeitchJunior {
     private record Pattern(int mask, String expression) {}
 
     private static final Pattern[] PATTERNS = {
-        new Pattern(240, "B"), new Pattern(15, "~B"), new Pattern(204, "A"),
-        new Pattern(102, "C"), new Pattern(51, "~A"), new Pattern(153, "~C"),
-        new Pattern(192, "AB"), new Pattern(96, "BC"), new Pattern(48, "~AB"),
-        new Pattern(12, "A~B"), new Pattern(6, "~BC"), new Pattern(3, "~A~B"),
-        new Pattern(136, "A~C"), new Pattern(68, "AC"), new Pattern(34, "~AC"),
-        new Pattern(17, "~A~C"), new Pattern(144, "B~C"), new Pattern(9, "~B~C"),
-        new Pattern(128, "AB~C"), new Pattern(64, "ABC"), new Pattern(32, "~ABC"),
-        new Pattern(16, "~AB~C"),
-        new Pattern(8, "A~B~C"), new Pattern(4, "A~BC"), new Pattern(2, "~A~BC"),
-        new Pattern(1, "~A~B~C")
+        new Pattern(240, "B"), new Pattern(15, "~B"),
+        new Pattern(204, "A"), new Pattern(102, "C"),
+        new Pattern(51, "~A"), new Pattern(153, "~C"),
+        new Pattern(192, "AB"), new Pattern(96, "BC"),
+        new Pattern(48, "~AB"), new Pattern(12, "A~B"),
+        new Pattern(6, "~BC"), new Pattern(3, "~A~B"),
+        new Pattern(136, "A~C"), new Pattern(68, "AC"),
+        new Pattern(34, "~AC"), new Pattern(17, "~A~C"),
+        new Pattern(144, "B~C"), new Pattern(9, "~B~C"),
+        new Pattern(128, "AB~C"), new Pattern(64, "ABC"),
+        new Pattern(32, "~ABC"), new Pattern(16, "~AB~C"),
+        new Pattern(8, "A~B~C"), new Pattern(4, "A~BC"),
+        new Pattern(2, "~A~BC"), new Pattern(1, "~A~B~C")
     };
 
     static String getBooleanExpression(String veitchDiagram) {
