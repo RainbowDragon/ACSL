@@ -44,36 +44,49 @@ std::string find_creature(int guess, int deltas) {
 }
 
 int main() {
-    struct TestCase {
+    struct Input {
         int guess;
         int deltas;
-        std::string expected;
     };
 
-    const std::array<TestCase, 12> test_cases = {{
-        {45, 35, "10 98"},
-        {56, 42, "14 98"},
-        {46, 5, "41 96"},
-        {47, 42, "5 89"},
-        {85, 10, "75 95"},
-        {64, 32, "32 96"},
-        {34, 25, "19 86"},
-        {45, 2, "25 65"},
-        {5, 24, "21 47"},
-        {57, 12, "36 78"},
-        {46, 32, "14 78"},
-        {63, 31, "32 94"},
+    constexpr std::array<Input, 12> inputs = {{
+        {45, 35},
+        {56, 42},
+        {46, 5},
+        {47, 42},
+        {85, 10},
+        {64, 32},
+        {34, 25},
+        {45, 2},
+        {5, 24},
+        {57, 12},
+        {46, 32},
+        {63, 31},
     }};
 
-    for (std::size_t i = 0; i < test_cases.size(); ++i) {
-        const auto& tc = test_cases[i];
-        std::string result = find_creature(tc.guess, tc.deltas);
+    const std::array<std::string, 12> expected_outputs = {
+        "10 98",
+        "14 98",
+        "41 96",
+        "5 89",
+        "75 95",
+        "32 96",
+        "19 86",
+        "25 65",
+        "21 47",
+        "36 78",
+        "14 78",
+        "32 94",
+    };
 
-        if (result == tc.expected) {
+    for (std::size_t i = 0; i < inputs.size(); ++i) {
+        std::string actual = find_creature(inputs[i].guess, inputs[i].deltas);
+
+        if (actual == expected_outputs[i]) {
             std::cout << "Test Case " << (i + 1) << ": Passed!\n";
         } else {
             std::cout << "Test Case " << (i + 1) << ": Failed! "
-                      << "Expected " << tc.expected << ", got " << result << '\n';
+                      << "Expected " << expected_outputs[i] << ", got " << actual << '\n';
         }
     }
 

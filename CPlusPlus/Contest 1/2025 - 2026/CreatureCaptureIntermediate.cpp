@@ -2,7 +2,7 @@
  * ACSL 2025-2026 - Contest 1 - Creature Capture - Intermediate Division
  */
 
- #include <algorithm>
+#include <algorithm>
 #include <array>
 #include <cstddef>
 #include <cstdlib>
@@ -53,36 +53,49 @@ std::string find_creature(const std::string& guess, const std::string& distance)
 }
 
 int main() {
-    struct TestCase {
+    struct Input {
         std::string guess;
         std::string distance;
-        std::string expected;
     };
 
-    const std::array<TestCase, 12> test_cases = {{
-        {"C6", "4", "86 F7"},
-        {"3D", "5", "0B 8D"},
-        {"0F", "3", "0C 3F"},
-        {"88", "6", "28 E8"},
-        {"61", "7", "00 D1"},
-        {"45", "A", "0B E5"},
-        {"65", "3", "35 95"},
-        {"43", "5", "02 93"},
-        {"D7", "8", "57 FD"},
-        {"5B", "7", "09 CB"},
-        {"CA", "9", "3A F4"},
-        {"00", "6", "06 60"},
+    const std::array<Input, 12> inputs = {{
+        {"C6", "4"},
+        {"3D", "5"},
+        {"0F", "3"},
+        {"88", "6"},
+        {"61", "7"},
+        {"45", "A"},
+        {"65", "3"},
+        {"43", "5"},
+        {"D7", "8"},
+        {"5B", "7"},
+        {"CA", "9"},
+        {"00", "6"},
     }};
 
-    for (std::size_t i = 0; i < test_cases.size(); ++i) {
-        const auto& tc = test_cases[i];
-        std::string result = find_creature(tc.guess, tc.distance);
+    const std::array<std::string, 12> expected_outputs = {
+        "86 F7",
+        "0B 8D",
+        "0C 3F",
+        "28 E8",
+        "00 D1",
+        "0B E5",
+        "35 95",
+        "02 93",
+        "57 FD",
+        "09 CB",
+        "3A F4",
+        "06 60",
+    };
 
-        if (result == tc.expected) {
+    for (std::size_t i = 0; i < inputs.size(); ++i) {
+        std::string actual = find_creature(inputs[i].guess, inputs[i].distance);
+
+        if (actual == expected_outputs[i]) {
             std::cout << "Test Case " << (i + 1) << ": Passed!\n";
         } else {
             std::cout << "Test Case " << (i + 1) << ": Failed! "
-                      << "Expected " << tc.expected << ", got " << result << '\n';
+                      << "Expected " << expected_outputs[i] << ", got " << actual << '\n';
         }
     }
 
