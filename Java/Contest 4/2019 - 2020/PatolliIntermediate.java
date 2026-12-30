@@ -1,3 +1,7 @@
+/**
+ * ACSL 2019-2020 - Contest 4 - Patolli - Intermediate Division
+ */
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -5,10 +9,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.StringTokenizer;
-
-/**
- * ACSL 2019-2020 - Contest 4 - Patolli - Intermediate Division
- */
 
 public class PatolliIntermediate {
 
@@ -129,7 +129,7 @@ public class PatolliIntermediate {
     }
 
     public static void main(String[] args) {
-        String[] input = {
+        String[] inputs = {
             "4 14 24 1 8 12 6 6 3 5 1 5 6",
             "14 28 31 10 20 24 7 6 6 5 5 6 2 4",
             "5 30 33 3 20 24 8 6 6 6 5 6 3 4 6",
@@ -142,17 +142,25 @@ public class PatolliIntermediate {
             "20 25 15 30 18 24 16 6 6 4 5 2 1 6 4 2 3 6 5 4 5 3 1"
         };
 
-        String[] output = {
-            "13 15 18", "26 29 30", "20 23 24", "14 16 20", "44 46 47",
-            "49 50", "34 35 36", "37 38 39", "9 11 12", "32 33 35"
+        String[] expectedOutputs = {
+            "13 15 18",
+            "26 29 30",
+            "20 23 24",
+            "14 16 20",
+            "44 46 47",
+            "49 50",
+            "34 35 36",
+            "37 38 39",
+            "9 11 12",
+            "32 33 35"
         };
 
-        for (int i = 0; i < input.length; i++) {
-            String result = getFinalLocation(input[i]);
-            if (output[i].equals(result)) {
+        for (int i = 0; i < inputs.length; i++) {
+            String actual = getFinalLocation(inputs[i]);
+            if (expectedOutputs[i].equals(actual)) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }

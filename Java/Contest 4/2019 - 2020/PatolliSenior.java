@@ -1,11 +1,11 @@
+/**
+ * ACSL 2019-2020 - Contest 4 - Patolli - Senior Division
+ */
+
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.StringTokenizer;
-
-/**
- * ACSL 2019-2020 - Contest 4 - Patolli - Senior Division
- */
 
 public class PatolliSenior {
 
@@ -131,7 +131,7 @@ public class PatolliSenior {
     }
 
     public static void main(String[] args) {
-        String[] input = {
+        String[] inputs = {
             "3 15 18 5 13 21 4 4 5 4 4",
             "1 11 20 3 7 16 8 3 5 6 4 6 6 6 1",
             "18 22 15 6 10 5 6 3 2 6 5 1 4",
@@ -144,17 +144,25 @@ public class PatolliSenior {
             "17 34 41 15 29 39 16 6 1 5 1 4 6 2 3 5 1 5 5 5 3 3 6"
         };
 
-        String[] output = {
-            "49 46", "51 34", "55 37", "54 111", "71 33",
-            "31 44", "144 138", "145 135", "85 113", "138 124"
+        String[] expectedOutputs = {
+            "49 46",
+            "51 34",
+            "55 37",
+            "54 111",
+            "71 33",
+            "31 44",
+            "144 138",
+            "145 135",
+            "85 113",
+            "138 124"
         };
 
-        for (int i = 0; i < input.length; i++) {
-            String result = getFinalLocation(input[i]);
-            if (output[i].equals(result)) {
+        for (int i = 0; i < inputs.length; i++) {
+            String actual = getFinalLocation(inputs[i]);
+            if (expectedOutputs[i].equals(actual)) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }

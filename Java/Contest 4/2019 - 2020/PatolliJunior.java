@@ -1,10 +1,10 @@
-import java.util.HashSet;
-import java.util.Set;
-import java.util.StringTokenizer;
-
 /**
  * ACSL 2019-2020 - Contest 4 - Patolli - Junior Division
  */
+
+import java.util.HashSet;
+import java.util.Set;
+import java.util.StringTokenizer;
 
 public class PatolliJunior {
 
@@ -97,7 +97,7 @@ public class PatolliJunior {
     }
 
     public static void main(String[] args) {
-        String[] input = {
+        String[] inputs = {
             "4 6 8 1 5 6 3 5 1 1",
             "10 24 32 8 4 4 4 3 5",
             "10 22 32 8 7 4 4 3 5 5 5 6",
@@ -110,16 +110,25 @@ public class PatolliJunior {
             "10 17 20 9 12 4 5 3 1 6 2 3 3 5 4 1 6"
         };
 
-        String[] output = {
-            "17", "23", "33", "34", "GAME OVER", "42", "GAME OVER", "27", "15", "48"
+        String[] expectedOutputs = {
+            "17",
+            "23",
+            "33",
+            "34",
+            "GAME OVER",
+            "42",
+            "GAME OVER",
+            "27",
+            "15",
+            "48"
         };
 
-        for (int i = 0; i < input.length; i++) {
-            String result = getFinalLocation(input[i]);
-            if (output[i].equals(result)) {
+        for (int i = 0; i < inputs.length; i++) {
+            String actual = getFinalLocation(inputs[i]);
+            if (expectedOutputs[i].equals(actual)) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }
