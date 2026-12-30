@@ -53,32 +53,46 @@ int sum_of_last_row(int s, int d, int r) {
 }
 
 int main() {
-    struct TestCase {
-        int s, d, r, expected;
+    struct Input {
+        int s;
+        int d;
+        int r;
     };
 
-    constexpr std::array<TestCase, 10> test_cases = {{
-        {2, 3, 5, 36},
-        {221, 2, 4, 38},
-        {1, 4, 20, 230},
-        {10, 10, 10, 99},
-        {3245, 5, 11, 178},
-        {4567, 7, 65, 1038},
-        {3141, 5, 26, 429},
-        {765, 43, 21, 329},
-        {704, 1776, 20, 374},
-        {77, 7, 100, 1547},
+    constexpr std::array<Input, 10> inputs = {{
+        {2, 3, 5},
+        {221, 2, 4},
+        {1, 4, 20},
+        {10, 10, 10},
+        {3245, 5, 11},
+        {4567, 7, 65},
+        {3141, 5, 26},
+        {765, 43, 21},
+        {704, 1776, 20},
+        {77, 7, 100},
     }};
 
-    for (std::size_t i = 0; i < test_cases.size(); ++i) {
-        const auto& tc = test_cases[i];
-        int result = sum_of_last_row(tc.s, tc.d, tc.r);
+    constexpr std::array<int, 10> expected_outputs = {
+        36,
+        38,
+        230,
+        99,
+        178,
+        1038,
+        429,
+        329,
+        374,
+        1547,
+    };
 
-        if (result == tc.expected) {
+    for (std::size_t i = 0; i < inputs.size(); ++i) {
+        int actual = sum_of_last_row(inputs[i].s, inputs[i].d, inputs[i].r);
+
+        if (actual == expected_outputs[i]) {
             std::cout << "Test Case " << (i + 1) << ": Passed!\n";
         } else {
             std::cout << "Test Case " << (i + 1) << ": Failed! "
-                      << "Expected " << tc.expected << ", got " << result << '\n';
+                      << "Expected " << expected_outputs[i] << ", got " << actual << '\n';
         }
     }
 

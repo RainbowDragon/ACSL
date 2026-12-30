@@ -10,7 +10,7 @@
 /*
  * Complete the 'sum_of_last_row' function below.
  *
- * The function is expected to return a CHARACTER.
+ * The function is expected to return a STRING.
  * The function accepts following parameters:
  *  1. STRING s
  *  2. STRING d
@@ -25,40 +25,51 @@ std::string sum_of_last_row(const std::string& s, const std::string& d, int r) {
     int total = static_cast<int>((r % 15 * first_in_row + delta * skipped) % 15);
     int single_hex_digit = (total == 0) ? 15 : total;
 
-    constexpr const char* kHexDigits = "0123456789ABCDEF";
-    return std::string(1, kHexDigits[single_hex_digit]);
+    constexpr const char* hex_digits = "0123456789ABCDEF";
+    return std::string(1, hex_digits[single_hex_digit]);
 }
 
 int main() {
-    struct TestCase {
+    struct Input {
         std::string s;
         std::string d;
         int r;
-        std::string expected;
     };
 
-    const std::array<TestCase, 10> test_cases = {{
-        {"A", "9", 5, "5"},
-        {"ABC", "F", 4, "C"},
-        {"BAD", "50", 10, "A"},
-        {"FED", "ABC", 25, "F"},
-        {"184", "231", 35, "5"},
-        {"ABE", "CAB", 40, "5"},
-        {"31415", "92653", 60, "F"},
-        {"DEAF", "BED", 72, "3"},
-        {"BAD", "DAD", 100, "A"},
-        {"704", "1776", 244, "E"},
+    const std::array<Input, 10> inputs = {{
+        {"A", "9", 5},
+        {"ABC", "F", 4},
+        {"BAD", "50", 10},
+        {"FED", "ABC", 25},
+        {"184", "231", 35},
+        {"ABE", "CAB", 40},
+        {"31415", "92653", 60},
+        {"DEAF", "BED", 72},
+        {"BAD", "DAD", 100},
+        {"704", "1776", 244},
     }};
 
-    for (std::size_t i = 0; i < test_cases.size(); ++i) {
-        const auto& tc = test_cases[i];
-        std::string result = sum_of_last_row(tc.s, tc.d, tc.r);
+    const std::array<std::string, 10> expected_outputs = {
+        "5",
+        "C",
+        "A",
+        "F",
+        "5",
+        "5",
+        "F",
+        "3",
+        "A",
+        "E",
+    };
 
-        if (result == tc.expected) {
+    for (std::size_t i = 0; i < inputs.size(); ++i) {
+        std::string actual = sum_of_last_row(inputs[i].s, inputs[i].d, inputs[i].r);
+
+        if (actual == expected_outputs[i]) {
             std::cout << "Test Case " << (i + 1) << ": Passed!\n";
         } else {
             std::cout << "Test Case " << (i + 1) << ": Failed! "
-                      << "Expected " << tc.expected << ", got " << result << '\n';
+                      << "Expected " << expected_outputs[i] << ", got " << actual << '\n';
         }
     }
 
