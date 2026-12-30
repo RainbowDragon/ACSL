@@ -102,82 +102,71 @@ int sum_smallest_in_visited_cells(
 }
 
 int main() {
-    struct TestCase {
-        std::string rows_cols;
-        std::string array1;
-        std::string array2;
-        std::string array3;
-        int expected;
-    };
-
-    const std::array<TestCase, 8> test_cases = {{
+    const std::array<std::array<std::string, 4>, 8> inputs = {{
         {
             "3 4",
             "1 2 3 4 7 7 8 9 5 6 7 8",
             "6 8 6 4 4 5 3 2 8 3 1 9",
             "3 6 7 3 4 6 2 1 3 2 5 5",
-            6,
         },
         {
             "4 2",
             "31 17 24 19 15 29 22 26",
             "25 13 25 18 19 27 19 13",
             "12 15 17 18 29 16 25 20",
-            60,
         },
         {
             "4 5",
             "3 1 4 1 5 9 2 6 5 3 5 8 9 7 9 3 2 3 8 4",
             "6 2 6 4 3 3 8 3 2 7 7 2 3 8 3 3 4 6 2 6",
             "5 8 3 2 3 9 7 9 8 5 3 5 6 2 9 5 1 4 1 3",
-            16,
         },
         {
             "4 3",
             "3 1 4 1 5 2 2 6 5 3 5 8",
             "9 7 1 3 2 6 8 4 6 2 6 4",
             "3 2 1 3 2 1 1 2 3 1 2 3",
-            9,
         },
         {
             "4 6",
             "4 8 3 7 1 6 7 6 2 4 3 3 7 5 1 0 5 8 2 0 9 5 3 2",
             "4 4 5 9 2 3 0 2 1 9 6 4 0 6 2 8 4 2 0 8 9 3 5 2",
             "6 9 5 0 3 4 8 7 5 3 4 2 1 1 7 10 6 7 9 3 1 2 3 2",
-            11,
         },
         {
             "5 3",
             "31 41 59 26 53 58 97 93 23 84 62 64 33 83 27",
             "95 28 84 19 71 69 39 93 75 10 85 20 97 49 44",
             "59 23 78 61 40 62 97 20 49 98 62 80 34 83 53",
-            159,
         },
         {
             "4 5",
             "-3 -1 -4 -1 -5 -9 -2 -6 -5 -3 -5 -8 -9 -7 -4 -3 -5 -3 -8 -4",
             "-6 -2 -6 -4 -3 -3 -8 -3 -2 -7 -9 -5 -2 -8 -8 -4 -4 -9 -7 -1",
             "-6 -9 -3 -9 -9 -3 -7 -5 -1 -5 -8 -2 -9 -7 -4 -9 -4 -4 -5 -9",
-            -49,
         },
         {
             "5 5",
             "1 2 3 4 5 6 7 8 9 10 11 12 13 12 11 10 9 8 7 8 5 4 3 2 1",
             "2 4 6 8 10 12 14 16 18 20 22 20 18 16 14 12 10 8 26 4 2 4 6 8 10",
             "1 3 5 7 9 11 13 15 17 19 21 23 25 23 21 19 17 15 13 1 9 7 5 3 1",
-            63,
         },
     }};
 
-    for (std::size_t i = 0; i < test_cases.size(); ++i) {
-        const auto& tc = test_cases[i];
-        int result = sum_smallest_in_visited_cells(tc.rows_cols, tc.array1, tc.array2, tc.array3);
+    const std::array<int, 8> expected_outputs = {
+        6, 60, 16, 9, 11, 159, -49, 63
+    };
 
-        if (result == tc.expected) {
+    for (std::size_t i = 0; i < inputs.size(); ++i) {
+        int actual = sum_smallest_in_visited_cells(
+            inputs[i][0], inputs[i][1], inputs[i][2], inputs[i][3]
+        );
+
+        if (expected_outputs[i] == actual) {
             std::cout << "Test Case " << (i + 1) << ": Passed!\n";
         } else {
             std::cout << "Test Case " << (i + 1) << ": Failed! "
-                      << "Expected " << tc.expected << ", got " << result << '\n';
+                      << "Expected " << expected_outputs[i] << ", got " << actual << '\n';
         }
     }
 
