@@ -10,8 +10,6 @@
 #include <string>
 #include <vector>
 
-namespace {
-
 struct Candidate {
     int score;
     std::vector<int> rack;
@@ -78,8 +76,6 @@ bool strategy_b(const std::vector<int>& rack, int card, Candidate& out) {
     }
     return false;
 }
-
-}  // namespace
 
 /*
  * Complete the 'play_rack_o' function below.

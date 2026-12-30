@@ -9,8 +9,6 @@
 #include <string>
 #include <vector>
 
-namespace {
-
 bool is_rack_in_order(const std::vector<int>& rack) {
     for (std::size_t k = 1; k < rack.size(); ++k) {
         if (rack[k] < rack[k - 1]) {
@@ -76,8 +74,6 @@ bool update_with_rule5(std::vector<int>& rack, int card) {
     }
     return false;
 }
-
-}  // namespace
 
 /*
  * Complete the 'play_rack_o' function below.
