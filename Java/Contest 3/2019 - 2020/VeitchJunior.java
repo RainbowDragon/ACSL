@@ -38,12 +38,29 @@ public class VeitchJunior {
 
     public static void main(String[] args) {
         String[] inputs = {
-            "33", "3C", "94", "77", "95", "F0", "1D", "9D", "E9", "E7"
+            "33",
+            "3C",
+            "94",
+            "77",
+            "95",
+            "F0",
+            "1D",
+            "9D",
+            "E9",
+            "E7"
         };
 
         String[] expectedOutputs = {
-            "~A", "~AB+A~B", "B~C+A~BC", "C+~A~C", "~A~C+AB~C+A~BC",
-            "B", "A~B+~A~C", "~C+A~BC", "AB+~B~C+~ABC", "C+AB~C+~A~B~C"
+            "~A",
+            "~AB+A~B",
+            "B~C+A~BC",
+            "C+~A~C",
+            "~A~C+AB~C+A~BC",
+            "B",
+            "A~B+~A~C",
+            "~C+A~BC",
+            "AB+~B~C+~ABC",
+            "C+AB~C+~A~B~C"
         };
 
         for (int i = 0; i < inputs.length; i++) {

@@ -84,9 +84,21 @@ public class VeitchIntermediate {
         };
 
         String[] expectedOutputs = {
-            "FF33", "8810", "9008", "F00F", "0033",
-            "F0B8", "9699", "8DD8", "C3C3", "F111",
-            "EDB7", "F677", "0FF0", "4F74", "2019"
+            "FF33",
+            "8810",
+            "9008",
+            "F00F",
+            "0033",
+            "F0B8",
+            "9699",
+            "8DD8",
+            "C3C3",
+            "F111",
+            "EDB7",
+            "F677",
+            "0FF0",
+            "4F74",
+            "2019"
         };
 
         for (int i = 0; i < inputs.length; i++) {

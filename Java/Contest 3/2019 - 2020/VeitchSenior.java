@@ -76,9 +76,21 @@ public class VeitchSenior {
 
     public static void main(String[] args) {
         String[] inputs = {
-            "FF33", "00CC", "6090", "8810", "9008",
-            "F0B8", "9699", "8DD8", "C3C3", "F111",
-            "F620", "F677", "910A", "4F74", "2019"
+            "FF33",
+            "00CC",
+            "6090",
+            "8810",
+            "9008",
+            "F0B8",
+            "9699",
+            "8DD8",
+            "C3C3",
+            "F111",
+            "F620",
+            "F677",
+            "910A",
+            "4F74",
+            "2019"
         };
 
         String[] expectedOutputs = {
