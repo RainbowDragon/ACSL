@@ -68,6 +68,14 @@ std::pair<std::string, std::string> remove_matching_positions(
     return {r1, r2};
 }
 
+/*
+ * Complete the 'string_differences' function below.
+ *
+ * The function is expected to return a STRING.
+ * The function accepts following parameters:
+ *  1. STRING input1
+ *  2. STRING input2
+ */
 std::string string_differences(const std::string& input1, const std::string& input2) {
     std::string s1 = delete_vowels(delete_double_consonants(input1));
     std::string s2 = delete_vowels(delete_double_consonants(input2));
@@ -87,34 +95,45 @@ std::string string_differences(const std::string& input1, const std::string& inp
 }
 
 int main() {
-    struct TestCase {
+    struct Input {
         std::string s1;
         std::string s2;
-        std::string expected;
     };
 
-    const std::array<TestCase, 10> test_cases = {{
-        {"MISSISSIPPI", "MISSOURI", "R"},
-        {"CATHERINE", "KATHERYNE", "C"},
-        {"CONSTITUTIONAL", "CONVENTIONAL", "VN"},
-        {"COMPARTMENTALIZATION", "SEMIAUTOBIOGRAPHICAL", "SBGRPHCL"},
-        {"PHYSICIAN", "PHARMACY", "RMY"},
-        {"FEEFIFOFUM", "FIDDLEDEEDEE", "DLDD"},
-        {"MYLOLLIPOPS", "MYLARBALLOONS", "LPP"},
-        {"CONNECTICUTCT", "CONSTITUTIONSTATE", "CCC"},
-        {"MASSACHUSETTSBAYCOLONY", "MINUTEMANNATIONALHISTORICALPARK", "SCSBYCLNY"},
-        {"AMERICANCOMPUTERSCIENCELEAGUE", "NATIONALACADEMICGAMESLEAGUE", "NTNLCDGM"},
+    const std::array<Input, 10> inputs = {{
+        {"MISSISSIPPI", "MISSOURI"},
+        {"CATHERINE", "KATHERYNE"},
+        {"CONSTITUTIONAL", "CONVENTIONAL"},
+        {"COMPARTMENTALIZATION", "SEMIAUTOBIOGRAPHICAL"},
+        {"PHYSICIAN", "PHARMACY"},
+        {"FEEFIFOFUM", "FIDDLEDEEDEE"},
+        {"MYLOLLIPOPS", "MYLARBALLOONS"},
+        {"CONNECTICUTCT", "CONSTITUTIONSTATE"},
+        {"MASSACHUSETTSBAYCOLONY", "MINUTEMANNATIONALHISTORICALPARK"},
+        {"AMERICANCOMPUTERSCIENCELEAGUE", "NATIONALACADEMICGAMESLEAGUE"},
     }};
 
-    for (std::size_t i = 0; i < test_cases.size(); ++i) {
-        const auto& tc = test_cases[i];
-        std::string result = string_differences(tc.s1, tc.s2);
+    const std::array<std::string, 10> expected_outputs = {
+        "R",
+        "C",
+        "VN",
+        "SBGRPHCL",
+        "RMY",
+        "DLDD",
+        "LPP",
+        "CCC",
+        "SCSBYCLNY",
+        "NTNLCDGM",
+    };
 
-        if (result == tc.expected) {
+    for (std::size_t i = 0; i < inputs.size(); ++i) {
+        std::string actual = string_differences(inputs[i].s1, inputs[i].s2);
+
+        if (actual == expected_outputs[i]) {
             std::cout << "Test Case " << (i + 1) << ": Passed!\n";
         } else {
             std::cout << "Test Case " << (i + 1) << ": Failed! "
-                      << "Expected " << tc.expected << ", got " << result << '\n';
+                      << "Expected " << expected_outputs[i] << ", got " << actual << '\n';
         }
     }
 

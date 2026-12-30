@@ -73,79 +73,88 @@ int get_difference_factor(const std::string& s1, const std::string& s2) {
     return left_count + static_cast<int>(len) + right_count;
 }
 
+/*
+ * Complete the 'difference_factor' function below.
+ *
+ * The function is expected to return an INTEGER.
+ * The function accepts following parameters:
+ *  1. STRING s1
+ *  2. STRING s2
+ */
 int difference_factor(const std::string& s1, const std::string& s2) {
     return get_difference_factor(get_upper_case_string(s1), get_upper_case_string(s2));
 }
 
 int main() {
-    struct TestCase {
+    struct Input {
         std::string s1;
         std::string s2;
-        int expected;
     };
 
-    const std::array<TestCase, 10> test_cases = {{
+    const std::array<Input, 10> inputs = {{
         {
             "I am going home now",
             "I will go home now",
-            10,
         },
         {
             "The big black bear bit a big black bug",
             "The big black bug bled black blood",
-            19,
         },
         {
             "Complementary angle measures sum to 90 degrees.",
             "The measures of supplementary angles add to 180 degrees.",
-            26,
         },
         {
             "A Tale of Two Cities was published by Dickens in 1859.",
             "In 1839, Charles Dickens published Nicholas Nickleby.",
-            18,
         },
         {
             "Connecticut is The Constitution State.",
             "Hartford is the capital of Connecticut.",
-            11,
         },
         {
             "To be or not to be, that is the question.",
             "To err is human; to really foul things up requires a computer.",
-            14,
         },
         {
             "The Pythagorean Theorem says that the sum of the squares of the two legs equals the square of the hypotenuse.",
             "To find a leg using the Pythagorean Theorem, take the square root of the hypotenuse squared minus the other leg squared.",
-            50,
         },
         {
             "Uncle Tom's Cabin was published by Harriet Beecher Stowe in 1852.",
             "In 1876, Mark Twain published The Adventures of Tom Sawyer.",
-            20,
         },
         {
             "Once upon a midnight dreary while I pondered weak and weary,",
             "Over many a quaint and curious volume of forgotten lore.",
-            9,
         },
         {
             "A tutor who tooted the flute tried to tutor two tooters to toot!",
             "Is it harder to toot or to tutor two tooters to toot?",
-            31,
         },
     }};
 
-    for (std::size_t i = 0; i < test_cases.size(); ++i) {
-        const auto& tc = test_cases[i];
-        int result = difference_factor(tc.s1, tc.s2);
+    constexpr std::array<int, 10> expected_outputs = {
+        10,
+        19,
+        26,
+        18,
+        11,
+        14,
+        50,
+        20,
+        9,
+        31,
+    };
 
-        if (result == tc.expected) {
+    for (std::size_t i = 0; i < inputs.size(); ++i) {
+        int actual = difference_factor(inputs[i].s1, inputs[i].s2);
+
+        if (actual == expected_outputs[i]) {
             std::cout << "Test Case " << (i + 1) << ": Passed!\n";
         } else {
             std::cout << "Test Case " << (i + 1) << ": Failed! "
-                      << "Expected " << tc.expected << ", got " << result << '\n';
+                      << "Expected " << expected_outputs[i] << ", got " << actual << '\n';
         }
     }
 

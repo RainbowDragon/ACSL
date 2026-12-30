@@ -9,6 +9,14 @@
 #include <iostream>
 #include <string>
 
+/*
+ * Complete the 'sameness_factor' function below.
+ *
+ * The function is expected to return an INTEGER.
+ * The function accepts following parameters:
+ *  1. STRING s1
+ *  2. STRING s2
+ */
 int sameness_factor(std::string s1, std::string s2) {
     bool done = false;
 
@@ -65,34 +73,45 @@ int sameness_factor(std::string s1, std::string s2) {
 }
 
 int main() {
-    struct TestCase {
+    struct Input {
         std::string s1;
         std::string s2;
-        int expected;
     };
 
-    const std::array<TestCase, 10> test_cases = {{
-        {"BLAMEABLENESSES", "BLAMELESSNESSES", -35},
-        {"MEZZAMINES", "RAZZMATAZZ", -5},
-        {"ABBREVIATIONS", "ABBREVIATORS", -4},
-        {"ABCDEFGHIJKLMNO", "ABKCLDZZHQJWWLX", -86},
-        {"ABCDEFGHIJKL", "ABXEWFRRH", -52},
-        {"MYARTLOLLIPOPS", "MYLARBALLOONS", 23},
-        {"MASSACHUSETTSBAYCOLONY", "MINUTEMANNATIONALHISTORICALPARK", 27},
-        {"LOWERMACTOWNSHIPPA", "CRANBERRYTOWNSHIPPA", 11},
-        {"AMERICANCOMPUTERSCIENCELEAGUE", "NATIONALACADEMICGAMESLEAGUE", 68},
-        {"ABCDEFGHIJK", "ABDCEFGKILKJMN", -9},
+    const std::array<Input, 10> inputs = {{
+        {"BLAMEABLENESSES", "BLAMELESSNESSES"},
+        {"MEZZAMINES", "RAZZMATAZZ"},
+        {"ABBREVIATIONS", "ABBREVIATORS"},
+        {"ABCDEFGHIJKLMNO", "ABKCLDZZHQJWWLX"},
+        {"ABCDEFGHIJKL", "ABXEWFRRH"},
+        {"MYARTLOLLIPOPS", "MYLARBALLOONS"},
+        {"MASSACHUSETTSBAYCOLONY", "MINUTEMANNATIONALHISTORICALPARK"},
+        {"LOWERMACTOWNSHIPPA", "CRANBERRYTOWNSHIPPA"},
+        {"AMERICANCOMPUTERSCIENCELEAGUE", "NATIONALACADEMICGAMESLEAGUE"},
+        {"ABCDEFGHIJK", "ABDCEFGKILKJMN"},
     }};
 
-    for (std::size_t i = 0; i < test_cases.size(); ++i) {
-        const auto& tc = test_cases[i];
-        int result = sameness_factor(tc.s1, tc.s2);
+    constexpr std::array<int, 10> expected_outputs = {
+        -35,
+        -5,
+        -4,
+        -86,
+        -52,
+        23,
+        27,
+        11,
+        68,
+        -9,
+    };
 
-        if (result == tc.expected) {
+    for (std::size_t i = 0; i < inputs.size(); ++i) {
+        int actual = sameness_factor(inputs[i].s1, inputs[i].s2);
+
+        if (actual == expected_outputs[i]) {
             std::cout << "Test Case " << (i + 1) << ": Passed!\n";
         } else {
             std::cout << "Test Case " << (i + 1) << ": Failed! "
-                      << "Expected " << tc.expected << ", got " << result << '\n';
+                      << "Expected " << expected_outputs[i] << ", got " << actual << '\n';
         }
     }
 
