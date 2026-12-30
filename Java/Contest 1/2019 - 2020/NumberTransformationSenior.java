@@ -52,22 +52,22 @@ public class NumberTransformationSenior {
     }
 
     public static void main(String[] args) {
-        long[][] input = {
+        long[][] inputs = {
             {102438L, 3}, {4329L, 1}, {6710L, 2}, {16807L, 1}, {60098065452L, 7},
             {43287L, 3}, {72431685L, 1}, {246897531573L, 12}, {96783L, 5}, {16058314729L, 3}
         };
 
-        String[] output = {
+        String[] expectedOutputs = {
             "546414", "1312113", "7841", "8131571", "1488173823436",
             "65365", "12798611133", "424675311351", "23216", "8137121510811152"
         };
 
-        for (int i = 0; i < input.length; i++) {
-            String result = transformNumber(input[i][0], (int) input[i][1]);
-            if (output[i].equals(result)) {
+        for (int i = 0; i < inputs.length; i++) {
+            String actual = transformNumber(inputs[i][0], (int) inputs[i][1]);
+            if (expectedOutputs[i].equals(actual)) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }

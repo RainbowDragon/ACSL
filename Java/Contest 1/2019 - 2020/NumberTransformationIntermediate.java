@@ -33,22 +33,22 @@ public class NumberTransformationIntermediate {
     }
 
     public static void main(String[] args) {
-        long[][] input = {
+        long[][] inputs = {
             {296351L, 5}, {762184L, 3}, {45873216L, 7}, {19750418L, 6}, {386257914L, 5},
             {4318672L, 4}, {35197545L, 1}, {975318642L, 9}, {9876543210L, 5}, {314159265358L, 10}
         };
 
-        long[] output = {
+        long[] expectedOutputs = {
             193648L, 873173L, 95322341L, 86727361L, 831752441L,
             2198216L, 80642095L, 924681357L, 3210941234L, 754315221114L
         };
 
-        for (int i = 0; i < input.length; i++) {
-            long result = transformNumber(input[i][0], (int) input[i][1]);
-            if (output[i] == result) {
+        for (int i = 0; i < inputs.length; i++) {
+            long actual = transformNumber(inputs[i][0], (int) inputs[i][1]);
+            if (actual == expectedOutputs[i]) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %d, got %d%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %d, got %d%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }
