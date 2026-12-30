@@ -36,7 +36,7 @@ public class RingsJunior {
     }
 
     public static void main(String[] args) {
-        String[][] input = {
+        String[][] inputs = {
             {"BRAG", "BOB"},
             {"AABBOOGG", "BAROBA"},
             {"GBORABORBA", "BAAAAOORGGGB"},
@@ -51,17 +51,17 @@ public class RingsJunior {
             {"RRRGGGGBBBBAAOOOBBBAAARRBB", "BBBBAAAAOOOOBBBGGGRRRGOAGOAGO"}
         };
 
-        String[] output = {
+        String[] expectedOutputs = {
             "15 11", "26 18", "32 31", "42 35", "40 36", "40 36",
             "21 14", "36 29", "50 42", "57 54", "84 84", "90 85"
         };
 
-        for (int i = 0; i < input.length; i++) {
-            String result = scoreTosses(input[i][0], input[i][1]);
-            if (output[i].equals(result)) {
+        for (int i = 0; i < inputs.length; i++) {
+            String actual = scoreTosses(inputs[i][0], inputs[i][1]);
+            if (expectedOutputs[i].equals(actual)) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }

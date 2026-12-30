@@ -1,9 +1,9 @@
-import java.util.Arrays;
-import java.util.List;
-
 /**
  * ACSL 2024-2025 - Contest 1 - Rings - Senior Division
  */
+
+import java.util.Arrays;
+import java.util.List;
 
 public class RingsSenior {
 
@@ -69,7 +69,7 @@ public class RingsSenior {
     }
 
     public static void main(String[] args) {
-        String[][] input = {
+        String[][] inputs = {
             {"3", "A R AO+", "B+ GR OA B", "G OB+"},
             {"3", "A B R G O", "AO OA BO OB GR RG BG GB", "A AO B OB R GR B GB"},
             {
@@ -142,7 +142,7 @@ public class RingsSenior {
             }
         };
 
-        String[] output = {
+        String[] expectedOutputs = {
             "2-24 3-15 1-9",
             "2-60 3-44 1-14",
             "3-44 5-43 4-33 2-32 1-20",
@@ -157,13 +157,13 @@ public class RingsSenior {
             "5-148 4-136 6-136 2-136 3-125 7-118 1-118"
         };
 
-        for (int i = 0; i < input.length; i++) {
-            List<String> tosses = Arrays.asList(input[i]).subList(1, input[i].length);
-            String result = scoreTosses(Integer.parseInt(input[i][0]), tosses);
-            if (output[i].equals(result)) {
+        for (int i = 0; i < inputs.length; i++) {
+            List<String> tosses = Arrays.asList(inputs[i]).subList(1, inputs[i].length);
+            String actual = scoreTosses(Integer.parseInt(inputs[i][0]), tosses);
+            if (expectedOutputs[i].equals(actual)) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }
