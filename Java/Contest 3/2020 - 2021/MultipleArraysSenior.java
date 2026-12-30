@@ -156,7 +156,16 @@ public class MultipleArraysSenior {
             }
         };
 
-        int[] expectedOutputs = {6, 12, 6, 17, 9, 14, 60, -48};
+        int[] expectedOutputs = {
+            6,
+            12,
+            6,
+            17,
+            9,
+            14,
+            60,
+            -48
+        };
 
         for (int i = 0; i < inputs.length; i++) {
             List<String> arrays = Arrays.asList(inputs[i]).subList(1, inputs[i].length);

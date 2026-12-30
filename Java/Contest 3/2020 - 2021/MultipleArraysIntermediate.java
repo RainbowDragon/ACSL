@@ -137,7 +137,16 @@ public class MultipleArraysIntermediate {
             }
         };
 
-        int[] expectedOutputs = {6, 60, 16, 9, 11, 159, -49, 63};
+        int[] expectedOutputs = {
+            6,
+            60,
+            16,
+            9,
+            11,
+            159,
+            -49,
+            63
+        };
 
         for (int i = 0; i < inputs.length; i++) {
             int actual = sumSmallestInVisitedCells(inputs[i][0], inputs[i][1], inputs[i][2], inputs[i][3]);

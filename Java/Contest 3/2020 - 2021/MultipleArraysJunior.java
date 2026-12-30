@@ -97,7 +97,18 @@ public class MultipleArraysJunior {
             {"1", "1", "1"}
         };
 
-        int[] expectedOutputs = {70, 101, 63, 6, 1139, 131, 1032, 46946, -86, 1};
+        int[] expectedOutputs = {
+            70,
+            101,
+            63,
+            6,
+            1139,
+            131,
+            1032,
+            46946,
+            -86,
+            1
+        };
 
         for (int i = 0; i < inputs.length; i++) {
             int actual = sumOfLargest(inputs[i][0], inputs[i][1], inputs[i][2]);
