@@ -70,8 +70,18 @@ public class RingsSenior {
 
     public static void main(String[] args) {
         String[][] inputs = {
-            {"3", "A R AO+", "B+ GR OA B", "G OB+"},
-            {"3", "A B R G O", "AO OA BO OB GR RG BG GB", "A AO B OB R GR B GB"},
+            {
+                "3",
+                "A R AO+",
+                "B+ GR OA B",
+                "G OB+"
+            },
+            {
+                "3",
+                "A B R G O",
+                "AO OA BO OB GR RG BG GB",
+                "A AO B OB R GR B GB"
+            },
             {
                 "5",
                 "A+ B R+ G O+",
@@ -80,7 +90,12 @@ public class RingsSenior {
                 "B R A G GR A BG OA R",
                 "BG+ B+ G+ OA+ R+ A+ O+"
             },
-            {"3", "A+ R+ AO+ B+ BG+ R+", "B+ GR+ AO+ B+", "GR+ OB+ R+ AO+ G+ R+"},
+            {
+                "3",
+                "A+ R+ AO+ B+ BG+ R+",
+                "B+ GR+ AO+ B+",
+                "GR+ OB+ R+ AO+ G+ R+"
+            },
             {
                 "4",
                 "A R+ OA B AO OB BG GR B+",
@@ -103,7 +118,13 @@ public class RingsSenior {
                 "B B B G G A A A O B A O B G B G A O A O",
                 "G B O A A A A B B B O O O G G G A O O B G R B G"
             },
-            {"4", "GR RG BG GB OB BO OA AO", "G R O B A GB OA RG OB", "AO", "BG"},
+            {
+                "4",
+                "GR RG BG GB OB BO OA AO",
+                "G R O B A GB OA RG OB",
+                "AO",
+                "BG"
+            },
             {
                 "5",
                 "A O B+ GR OB R AO+ G R GR+ BG",

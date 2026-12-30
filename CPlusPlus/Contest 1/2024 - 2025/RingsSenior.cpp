@@ -102,11 +102,19 @@ int main() {
     const std::array<Input, 12> inputs = {{
         {
             3,
-            {"A R AO+", "B+ GR OA B", "G OB+"},
+            {
+                "A R AO+",
+                "B+ GR OA B",
+                "G OB+",
+            },
         },
         {
             3,
-            {"A B R G O", "AO OA BO OB GR RG BG GB", "A AO B OB R GR B GB"},
+            {
+                "A B R G O",
+                "AO OA BO OB GR RG BG GB",
+                "A AO B OB R GR B GB",
+            },
         },
         {
             5,
@@ -120,7 +128,11 @@ int main() {
         },
         {
             3,
-            {"A+ R+ AO+ B+ BG+ R+", "B+ GR+ AO+ B+", "GR+ OB+ R+ AO+ G+ R+"},
+            {
+                "A+ R+ AO+ B+ BG+ R+",
+                "B+ GR+ AO+ B+",
+                "GR+ OB+ R+ AO+ G+ R+",
+            },
         },
         {
             4,
@@ -152,7 +164,12 @@ int main() {
         },
         {
             4,
-            {"GR RG BG GB OB BO OA AO", "G R O B A GB OA RG OB", "AO", "BG"},
+            {
+                "GR RG BG GB OB BO OA AO",
+                "G R O B A GB OA RG OB",
+                "AO",
+                "BG",
+            },
         },
         {
             5,
