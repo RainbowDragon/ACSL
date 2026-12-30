@@ -154,21 +154,32 @@ int main() {
     }};
 
     const std::array<int, 8> expected_outputs = {
-        6, 60, 16, 9, 11, 159, -49, 63
+        6,
+        60,
+        16,
+        9,
+        11,
+        159,
+        -49,
+        63,
     };
 
+    std::size_t passed = 0;
     for (std::size_t i = 0; i < inputs.size(); ++i) {
         int actual = sum_smallest_in_visited_cells(
             inputs[i][0], inputs[i][1], inputs[i][2], inputs[i][3]
         );
 
         if (expected_outputs[i] == actual) {
+            ++passed;
             std::cout << "Test Case " << (i + 1) << ": Passed!\n";
         } else {
             std::cout << "Test Case " << (i + 1) << ": Failed! "
                       << "Expected " << expected_outputs[i] << ", got " << actual << '\n';
         }
     }
+
+    std::cout << "Summary: " << passed << "/" << inputs.size() << " passed.\n";
 
     return 0;
 }

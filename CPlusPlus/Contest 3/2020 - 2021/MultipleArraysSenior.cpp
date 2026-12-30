@@ -161,20 +161,31 @@ int main() {
     };
 
     const std::array<int, 8> expected_outputs = {
-        6, 12, 6, 17, 9, 14, 60, -48
+        6,
+        12,
+        6,
+        17,
+        9,
+        14,
+        60,
+        -48,
     };
 
+    std::size_t passed = 0;
     for (std::size_t i = 0; i < inputs.size(); ++i) {
         std::vector<std::string> arrays(inputs[i].begin() + 1, inputs[i].end());
         int actual = sum_of_min_along_path(inputs[i][0], arrays);
 
         if (expected_outputs[i] == actual) {
+            ++passed;
             std::cout << "Test Case " << (i + 1) << ": Passed!\n";
         } else {
             std::cout << "Test Case " << (i + 1) << ": Failed! "
                       << "Expected " << expected_outputs[i] << ", got " << actual << '\n';
         }
     }
+
+    std::cout << "Summary: " << passed << "/" << inputs.size() << " passed.\n";
 
     return 0;
 }
