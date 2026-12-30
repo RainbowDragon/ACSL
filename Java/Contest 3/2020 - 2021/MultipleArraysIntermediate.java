@@ -1,8 +1,8 @@
-import java.util.StringTokenizer;
-
 /**
  * ACSL 2020-2021 - Contest 3 - Multiple Arrays - Intermediate Division
  */
+
+import java.util.StringTokenizer;
 
 public class MultipleArraysIntermediate {
 
@@ -86,7 +86,7 @@ public class MultipleArraysIntermediate {
     }
 
     public static void main(String[] args) {
-        String[][] input = {
+        String[][] inputs = {
             {
                 "3 4",
                 "1 2 3 4 7 7 8 9 5 6 7 8",
@@ -137,14 +137,14 @@ public class MultipleArraysIntermediate {
             }
         };
 
-        int[] output = {6, 60, 16, 9, 11, 159, -49, 63};
+        int[] expectedOutputs = {6, 60, 16, 9, 11, 159, -49, 63};
 
-        for (int i = 0; i < input.length; i++) {
-            int result = sumSmallestInVisitedCells(input[i][0], input[i][1], input[i][2], input[i][3]);
-            if (output[i] == result) {
+        for (int i = 0; i < inputs.length; i++) {
+            int actual = sumSmallestInVisitedCells(inputs[i][0], inputs[i][1], inputs[i][2], inputs[i][3]);
+            if (expectedOutputs[i] == actual) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %d, got %d%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %d, got %d%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }

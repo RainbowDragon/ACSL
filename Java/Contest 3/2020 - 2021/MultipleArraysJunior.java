@@ -1,10 +1,10 @@
-import java.util.ArrayList;
-import java.util.List;
-import java.util.StringTokenizer;
-
 /**
  * ACSL 2020-2021 - Contest 3 - Multiple Arrays - Junior Division
  */
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.StringTokenizer;
 
 public class MultipleArraysJunior {
 
@@ -52,7 +52,7 @@ public class MultipleArraysJunior {
     }
 
     public static void main(String[] args) {
-        String[][] input = {
+        String[][] inputs = {
             {
                 "6 8 1 5 2 3 5 3 7 9",
                 "7 6 2 9",
@@ -97,14 +97,14 @@ public class MultipleArraysJunior {
             {"1", "1", "1"}
         };
 
-        int[] output = {70, 101, 63, 6, 1139, 131, 1032, 46946, -86, 1};
+        int[] expectedOutputs = {70, 101, 63, 6, 1139, 131, 1032, 46946, -86, 1};
 
-        for (int i = 0; i < input.length; i++) {
-            int result = sumOfLargest(input[i][0], input[i][1], input[i][2]);
-            if (output[i] == result) {
+        for (int i = 0; i < inputs.length; i++) {
+            int actual = sumOfLargest(inputs[i][0], inputs[i][1], inputs[i][2]);
+            if (expectedOutputs[i] == actual) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %d, got %d%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %d, got %d%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }

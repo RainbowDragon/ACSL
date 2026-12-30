@@ -1,12 +1,12 @@
+/**
+ * ACSL 2020-2021 - Contest 3 - Multiple Arrays - Senior Division
+ */
+
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.StringTokenizer;
-
-/**
- * ACSL 2020-2021 - Contest 3 - Multiple Arrays - Senior Division
- */
 
 public class MultipleArraysSenior {
 
@@ -92,7 +92,7 @@ public class MultipleArraysSenior {
     }
 
     public static void main(String[] args) {
-        String[][] input = {
+        String[][] inputs = {
             {
                 "3 4",
                 "6 2 7 4 6 1 5 7 5 6 7 8",
@@ -156,15 +156,15 @@ public class MultipleArraysSenior {
             }
         };
 
-        int[] output = {6, 12, 6, 17, 9, 14, 60, -48};
+        int[] expectedOutputs = {6, 12, 6, 17, 9, 14, 60, -48};
 
-        for (int i = 0; i < input.length; i++) {
-            List<String> arrays = Arrays.asList(input[i]).subList(1, input[i].length);
-            int result = sumOfMinAlongPath(input[i][0], arrays);
-            if (output[i] == result) {
+        for (int i = 0; i < inputs.length; i++) {
+            List<String> arrays = Arrays.asList(inputs[i]).subList(1, inputs[i].length);
+            int actual = sumOfMinAlongPath(inputs[i][0], arrays);
+            if (expectedOutputs[i] == actual) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %d, got %d%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %d, got %d%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }
