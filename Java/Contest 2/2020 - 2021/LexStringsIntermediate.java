@@ -1,10 +1,10 @@
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-
 /**
  * ACSL 2020-2021 - Contest 2 - Lex Strings - Intermediate Division
  */
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 public class LexStringsIntermediate {
 
@@ -71,7 +71,7 @@ public class LexStringsIntermediate {
     }
 
     public static void main(String[] args) {
-        String[][] input = {
+        String[][] inputs = {
             {"MBAMMDXXMMMGGMMZ", "3"},
             {"MHHHHJLDDHHDDD", "3"},
             {"THETENNESSEEVOLUNTEERS", "2"},
@@ -84,7 +84,7 @@ public class LexStringsIntermediate {
             {"HHHGGRDDCFFFGGGTTTYUIKJHHH", "1"}
         };
 
-        String[] output = {
+        String[] expectedOutputs = {
             "MMMGGMMMXXABDMZ",
             "HHHDDDHHJLM",
             "EENNSSEEHLNORSTTUV",
@@ -97,12 +97,12 @@ public class LexStringsIntermediate {
             "FGHTDGCIJKRUY"
         };
 
-        for (int i = 0; i < input.length; i++) {
-            String result = rearrangeString(input[i][0], Integer.parseInt(input[i][1]));
-            if (output[i].equals(result)) {
+        for (int i = 0; i < inputs.length; i++) {
+            String actual = rearrangeString(inputs[i][0], Integer.parseInt(inputs[i][1]));
+            if (expectedOutputs[i].equals(actual)) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }

@@ -51,7 +51,7 @@ public class LexStringsJunior {
     }
 
     public static void main(String[] args) {
-        String[] input = {
+        String[] inputs = {
             "A good sorting algorithm.",
             "Tennessee is the volunteer state.",
             "Einstein was a genius.",
@@ -64,7 +64,7 @@ public class LexStringsJunior {
             "COVID-19 is a global pandemic and a virus that changed everything."
         };
 
-        String[] output = {
+        String[] expectedOutputs = {
             "adghilmnorstagiortgo",
             "aehilnorstuvenstenstestete",
             "aeginstuwaeinseins",
@@ -77,12 +77,12 @@ public class LexStringsJunior {
             "abcdeghilmnoprstuvyacdeghilnorstvacdeghintvadeinaia"
         };
 
-        for (int i = 0; i < input.length; i++) {
-            String result = rearrangeString(input[i]);
-            if (output[i].equals(result)) {
+        for (int i = 0; i < inputs.length; i++) {
+            String actual = rearrangeString(inputs[i]);
+            if (expectedOutputs[i].equals(actual)) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }

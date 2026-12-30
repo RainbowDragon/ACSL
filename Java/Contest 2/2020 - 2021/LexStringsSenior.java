@@ -58,7 +58,7 @@ public class LexStringsSenior {
     }
 
     public static void main(String[] args) {
-        String[] input = {
+        String[] inputs = {
             "This is an Example of Sorting an interesting string",
             "HackerRank.com was used for the ACSL Finals this year.",
             "The digits of PI are 3.141592653.",
@@ -71,7 +71,7 @@ public class LexStringsSenior {
             "There are 10 kinds of people: those who know binary and those who don't."
         };
 
-        String[] output = {
+        String[] expectedOutputs = {
             "6in,4ts,3aegr,2o,1ESTfhlmpx",
             "5a,4se,3r,2tonkihc,1ACFHLRSdflmuwy",
             "2135ei,1tsrohgfdaTPI9642",
@@ -84,12 +84,12 @@ public class LexStringsSenior {
             "8o,7e,5hn,3wtsrda,2ikp,1ylfbT10"
         };
 
-        for (int i = 0; i < input.length; i++) {
-            String result = rearrangeString(input[i]);
-            if (output[i].equals(result)) {
+        for (int i = 0; i < inputs.length; i++) {
+            String actual = rearrangeString(inputs[i]);
+            if (expectedOutputs[i].equals(actual)) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }
