@@ -48,7 +48,18 @@ public class BinaryCountingIntermediate {
             "Lions and Tigers and Bears, Oh My! This is from The Wizard of Oz."
         };
 
-        int[] expectedOutputs = {12, 20, 14, 22, 27, 29, 27, 30, 20, 26};
+        int[] expectedOutputs = {
+            12,
+            20,
+            14,
+            22,
+            27,
+            29,
+            27,
+            30,
+            20,
+            26
+        };
 
         for (int i = 0; i < inputs.length; i++) {
             int actual = findLastBinary(inputs[i]);

@@ -79,7 +79,18 @@ public class BinaryCountingSenior {
             "~{w|x|y|z}"
         };
 
-        int[] expectedOutputs = {4, 9, 8, 6, 5, 6, 9, 9, 2, -1};
+        int[] expectedOutputs = {
+            4,
+            9,
+            8,
+            6,
+            5,
+            6,
+            9,
+            9,
+            2,
+            -1
+        };
 
         for (int i = 0; i < inputs.length; i++) {
             int actual = findLastOctal(inputs[i]);

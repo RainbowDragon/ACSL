@@ -39,7 +39,18 @@ public class BinaryCountingJunior {
             "~{w|x|y|z}"
         };
 
-        int[] expectedOutputs = {16, 20, 14, 30, 61, 61, 30, 64, 33, 20};
+        int[] expectedOutputs = {
+            16,
+            20,
+            14,
+            30,
+            61,
+            61,
+            30,
+            64,
+            33,
+            20
+        };
 
         for (int i = 0; i < inputs.length; i++) {
             int actual = findLastBinary(inputs[i]);
