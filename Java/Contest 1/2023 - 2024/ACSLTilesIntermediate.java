@@ -69,7 +69,18 @@ public class ACSLTilesIntermediate {
             {"3333", "43 35 55 34 37 53 23 49 13 22 98 12 33 11 53 79 57 39 77 43 72 22 12 48 17 15 75"}
         };
 
-        int[] expectedOutputs = {21, 86, 11, 23, 46, 16, 114, 61, 36, 67};
+        int[] expectedOutputs = {
+            21,
+            86,
+            11,
+            23,
+            46,
+            16,
+            114,
+            61,
+            36,
+            67
+        };
 
         for (int i = 0; i < inputs.length; i++) {
             int actual = findDiscardSum(Integer.parseInt(inputs[i][0]), inputs[i][1]);

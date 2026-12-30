@@ -61,7 +61,18 @@ public class ACSLTilesJunior {
             {"7169", "71 56 15 65 98 71 89 71 11 55 77 17 66 51"}
         };
 
-        int[] expectedOutputs = {18, 26, 31, 22, 45, 56, 0, 59, 48, 14};
+        int[] expectedOutputs = {
+            18,
+            26,
+            31,
+            22,
+            45,
+            56,
+            0,
+            59,
+            48,
+            14
+        };
 
         for (int i = 0; i < inputs.length; i++) {
             int actual = findDiscardSum(Integer.parseInt(inputs[i][0]), inputs[i][1]);
