@@ -26,20 +26,35 @@ def count_largest_digit(num, base, start):
 
 
 if __name__ == "__main__":
-    test_cases = [
-        (15, 8, 2, 2),
-        (20, 3, 12, 21),
-        (25, 5, 324, 24),
-        (13, 9, 1652, 1),
-        (45, 2, 1111011, 170),
-        (1000, 8, 10, 357),
-        (50, 4, 13, 34),
-        (75, 9, 384, 13),
-        (100, 6, 555, 31),
-        (25, 2, 1100001110, 121),
+    inputs = [
+        (15, 8, 2),
+        (20, 3, 12),
+        (25, 5, 324),
+        (13, 9, 1652),
+        (45, 2, 1111011),
+        (1000, 8, 10),
+        (50, 4, 13),
+        (75, 9, 384),
+        (100, 6, 555),
+        (25, 2, 1100001110),
     ]
 
-    for i, (num, base, start, expected) in enumerate(test_cases, start=1):
+    expected_outputs = [
+        2,
+        21,
+        24,
+        1,
+        170,
+        357,
+        34,
+        13,
+        31,
+        121,
+    ]
+
+    for i, ((num, base, start), expected) in enumerate(
+        zip(inputs, expected_outputs), start=1
+    ):
         actual = count_largest_digit(num, base, start)
         if actual == expected:
             print(f"Test Case {i}: Passed!")
