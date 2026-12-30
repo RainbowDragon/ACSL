@@ -44,9 +44,9 @@ public class FibonacciPascalJunior {
     }
 
     public static void main(String[] args) {
-        int[] input = {8, 89, 610, 10946, 317811, 2, 55, 1597, 17711, 832040};
+        int[] inputs = {8, 89, 610, 10946, 317811, 2, 55, 1597, 17711, 832040};
 
-        String[] output = {
+        String[] expectedOutputs = {
             "1 4 3",
             "1 9 28 35 15 1",
             "1 13 66 165 210 126 28 1",
@@ -59,12 +59,12 @@ public class FibonacciPascalJunior {
             "1 28 351 2600 12650 42504 100947 170544 203490 167960 92378 31824 6188 560 15"
         };
 
-        for (int i = 0; i < input.length; i++) {
-            String result = printNumbers(input[i]);
-            if (output[i].equals(result)) {
+        for (int i = 0; i < inputs.length; i++) {
+            String actual = printNumbers(inputs[i]);
+            if (expectedOutputs[i].equals(actual)) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }

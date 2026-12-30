@@ -1,9 +1,9 @@
-import java.util.HashMap;
-import java.util.Map;
-
 /**
  * ACSL 2021-2022 - Contest 3 - Fibonacci & Pascal - Senior Division
  */
+
+import java.util.HashMap;
+import java.util.Map;
 
 public class FibonacciPascalSenior {
 
@@ -57,18 +57,18 @@ public class FibonacciPascalSenior {
     }
 
     public static void main(String[] args) {
-        long[] input = {
+        long[] inputs = {
             8, 89, 610, 10946, 317811, 55, 1597, 832040, 9227465, 1836311903
         };
 
-        int[] output = {2, 8, 16, 31, 58, 6, 21, 67, 96, 171};
+        int[] expectedOutputs = {2, 8, 16, 31, 58, 6, 21, 67, 96, 171};
 
-        for (int i = 0; i < input.length; i++) {
-            int result = countUniqueValues(input[i]);
-            if (output[i] == result) {
+        for (int i = 0; i < inputs.length; i++) {
+            int actual = countUniqueValues(inputs[i]);
+            if (expectedOutputs[i] == actual) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %d, got %d%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %d, got %d%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }

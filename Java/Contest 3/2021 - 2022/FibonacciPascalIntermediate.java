@@ -50,21 +50,21 @@ public class FibonacciPascalIntermediate {
     }
 
     public static void main(String[] args) {
-        int[] input = {
+        int[] inputs = {
             8, 89, 610, 10946, 317811, 55, 1597, 832040, 9227465, 1836311903
         };
 
-        String[] output = {
+        String[] expectedOutputs = {
             "2 1 4", "5 1 35", "4 4 210", "8 3 3003", "3 11 77520",
             "3 2 21", "5 4 495", "4 11 203490", "9 9 2042975", "7 16 354817320"
         };
 
-        for (int i = 0; i < input.length; i++) {
-            String result = findOddEvenMax(input[i]);
-            if (output[i].equals(result)) {
+        for (int i = 0; i < inputs.length; i++) {
+            String actual = findOddEvenMax(inputs[i]);
+            if (expectedOutputs[i].equals(actual)) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }
