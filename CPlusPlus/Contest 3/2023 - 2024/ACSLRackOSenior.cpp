@@ -82,7 +82,7 @@ bool strategy_b(const std::vector<int>& rack, int card, Candidate& out) {
 }  // namespace
 
 /*
- * Complete the 'playRackO' function below.
+ * Complete the 'play_rack_o' function below.
  *
  * The function is expected to return a STRING.
  * The function accepts following parameters:
@@ -90,7 +90,7 @@ bool strategy_b(const std::vector<int>& rack, int card, Candidate& out) {
  *  2. STRING rack
  *  3. STRING pile
  */
-std::string playRackO(const std::string& info, const std::string& rack, const std::string& pile) {
+std::string play_rack_o(const std::string& info, const std::string& rack, const std::string& pile) {
     int slots = 0;
     int cards = 0;
     {
@@ -178,7 +178,7 @@ int main() {
     };
 
     for (std::size_t i = 0; i < inputs.size(); ++i) {
-        const std::string actual = playRackO(inputs[i][0], inputs[i][1], inputs[i][2]);
+        const std::string actual = play_rack_o(inputs[i][0], inputs[i][1], inputs[i][2]);
 
         if (expected_outputs[i] == actual) {
             std::cout << "Test Case " << (i + 1) << ": Passed!\n";

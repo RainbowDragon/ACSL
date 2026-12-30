@@ -110,7 +110,7 @@ bool update_with_rule5(std::vector<int>& rack, int card) {
 }  // namespace
 
 /*
- * Complete the 'playRackO' function below.
+ * Complete the 'play_rack_o' function below.
  *
  * The function is expected to return an INTEGER.
  * The function accepts following parameters:
@@ -119,7 +119,7 @@ bool update_with_rule5(std::vector<int>& rack, int card) {
  *  3. STRING rack
  *  4. STRING pile
  */
-int playRackO(int slots, int cards, const std::string& rack, const std::string& pile) {
+int play_rack_o(int slots, int cards, const std::string& rack, const std::string& pile) {
     (void)slots;
     (void)cards;
     std::vector<int> rack_list;
@@ -167,11 +167,20 @@ int main() {
     }};
 
     const std::array<int, 10> expected_outputs = {
-        341, 752, 656, 421, -1, 728, -2, 342, 499, 428
+        341,
+        752,
+        656,
+        421,
+        -1,
+        728,
+        -2,
+        342,
+        499,
+        428,
     };
 
     for (std::size_t i = 0; i < inputs.size(); ++i) {
-        const int actual = playRackO(
+        const int actual = play_rack_o(
             std::stoi(inputs[i][0]),
             std::stoi(inputs[i][1]),
             inputs[i][2],
