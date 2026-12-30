@@ -54,7 +54,7 @@ public class StringDifferencesIntermediate {
     }
 
     public static void main(String[] args) {
-        String[][] input = {
+        String[][] inputs = {
             {"BLAMEABLENESSES", "BLAMELESSNESSES"},
             {"MEZZAMINES", "RAZZMATAZZ"},
             {"ABBREVIATIONS", "ABBREVIATORS"},
@@ -67,14 +67,14 @@ public class StringDifferencesIntermediate {
             {"ABCDEFGHIJK", "ABDCEFGKILKJMN"}
         };
 
-        int[] output = {-35, -5, -4, -86, -52, 23, 27, 11, 68, -9};
+        int[] expectedOutputs = {-35, -5, -4, -86, -52, 23, 27, 11, 68, -9};
 
-        for (int i = 0; i < input.length; i++) {
-            int result = samenessFactor(input[i][0], input[i][1]);
-            if (output[i] == result) {
+        for (int i = 0; i < inputs.length; i++) {
+            int actual = samenessFactor(inputs[i][0], inputs[i][1]);
+            if (actual == expectedOutputs[i]) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %d, got %d%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %d, got %d%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }

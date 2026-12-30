@@ -70,7 +70,7 @@ public class StringDifferencesSenior {
     }
 
     public static void main(String[] args) {
-        String[][] input = {
+        String[][] inputs = {
             {
                 "I am going home now",
                 "I will go home now"
@@ -113,14 +113,14 @@ public class StringDifferencesSenior {
             }
         };
 
-        int[] output = {10, 19, 26, 18, 11, 14, 50, 20, 9, 31};
+        int[] expectedOutputs = {10, 19, 26, 18, 11, 14, 50, 20, 9, 31};
 
-        for (int i = 0; i < input.length; i++) {
-            int result = differenceFactor(input[i][0], input[i][1]);
-            if (output[i] == result) {
+        for (int i = 0; i < inputs.length; i++) {
+            int actual = differenceFactor(inputs[i][0], inputs[i][1]);
+            if (actual == expectedOutputs[i]) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %d, got %d%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %d, got %d%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }

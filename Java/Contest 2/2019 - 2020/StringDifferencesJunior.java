@@ -73,7 +73,7 @@ public class StringDifferencesJunior {
     }
 
     public static void main(String[] args) {
-        String[][] input = {
+        String[][] inputs = {
             {"MISSISSIPPI", "MISSOURI"},
             {"CATHERINE", "KATHERYNE"},
             {"CONSTITUTIONAL", "CONVENTIONAL"},
@@ -86,16 +86,16 @@ public class StringDifferencesJunior {
             {"AMERICANCOMPUTERSCIENCELEAGUE", "NATIONALACADEMICGAMESLEAGUE"}
         };
 
-        String[] output = {
+        String[] expectedOutputs = {
             "R", "C", "VN", "SBGRPHCL", "RMY", "DLDD", "LPP", "CCC", "SCSBYCLNY", "NTNLCDGM"
         };
 
-        for (int i = 0; i < input.length; i++) {
-            String result = stringDifferences(input[i][0], input[i][1]);
-            if (output[i].equals(result)) {
+        for (int i = 0; i < inputs.length; i++) {
+            String actual = stringDifferences(inputs[i][0], inputs[i][1]);
+            if (expectedOutputs[i].equals(actual)) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }
