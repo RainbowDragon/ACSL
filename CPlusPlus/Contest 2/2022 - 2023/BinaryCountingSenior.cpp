@@ -89,33 +89,40 @@ int find_last_octal(const std::string& s) {
 }
 
 int main() {
-    struct TestCase {
-        std::string input;
-        int expected;
+    const std::array<std::string, 10> inputs = {
+        "Roses are red.",
+        "A is for Alpha; B is for Bravo; C is for Charlie.",
+        "A stitch in time saves nine.",
+        "1, 2: Buckle my shoe! 3, 4: Shut the door!",
+        "The quick brown fox jumped over the lazy dogs.",
+        "ACSL is 45 years old and going strong.",
+        "What was the first computer programming language you learned?",
+        "Lions and Tigers and Bears, Oh My! This is from The Wizard of Oz.",
+        "zyxwvutsrqponmlkjihgfedcba",
+        "~{w|x|y|z}",
     };
 
-    const std::array<TestCase, 10> test_cases = {{
-        {"Roses are red.", 4},
-        {"A is for Alpha; B is for Bravo; C is for Charlie.", 9},
-        {"A stitch in time saves nine.", 8},
-        {"1, 2: Buckle my shoe! 3, 4: Shut the door!", 6},
-        {"The quick brown fox jumped over the lazy dogs.", 5},
-        {"ACSL is 45 years old and going strong.", 6},
-        {"What was the first computer programming language you learned?", 9},
-        {"Lions and Tigers and Bears, Oh My! This is from The Wizard of Oz.", 9},
-        {"zyxwvutsrqponmlkjihgfedcba", 2},
-        {"~{w|x|y|z}", -1},
-    }};
+    constexpr std::array<int, 10> expected_outputs = {
+        4,
+        9,
+        8,
+        6,
+        5,
+        6,
+        9,
+        9,
+        2,
+        -1,
+    };
 
-    for (std::size_t i = 0; i < test_cases.size(); ++i) {
-        const auto& tc = test_cases[i];
-        int result = find_last_octal(tc.input);
+    for (std::size_t i = 0; i < inputs.size(); ++i) {
+        int actual = find_last_octal(inputs[i]);
 
-        if (result == tc.expected) {
+        if (actual == expected_outputs[i]) {
             std::cout << "Test Case " << (i + 1) << ": Passed!\n";
         } else {
             std::cout << "Test Case " << (i + 1) << ": Failed! "
-                      << "Expected " << tc.expected << ", got " << result << '\n';
+                      << "Expected " << expected_outputs[i] << ", got " << actual << '\n';
         }
     }
 

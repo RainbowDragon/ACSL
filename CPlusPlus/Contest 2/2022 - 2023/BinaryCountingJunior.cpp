@@ -46,33 +46,40 @@ int find_last_binary(const std::string& s) {
 }
 
 int main() {
-    struct TestCase {
-        std::string input;
-        int expected;
+    const std::array<std::string, 10> inputs = {
+        "Roses are red.",
+        "A is Alpha; B is Bravo; C is Charlie.",
+        "A stitch in time saves nine.",
+        "1, 2: Buckle my shoe! 3, 4: Shut the door!",
+        "Is HackerRank the platform used by ACSL?",
+        "What was the first computer programming language you learned?",
+        "Lions and Tigers and Bears, Oh My! This is from The Wizard of Oz.",
+        "Knock, knock. Who is there? Hawaii. Hawaii who? I am good, Hawaii you?",
+        "How do you use HackerRank to do each ACSL competition?",
+        "~{w|x|y|z}",
     };
 
-    const std::array<TestCase, 10> test_cases = {{
-        {"Roses are red.", 16},
-        {"A is Alpha; B is Bravo; C is Charlie.", 20},
-        {"A stitch in time saves nine.", 14},
-        {"1, 2: Buckle my shoe! 3, 4: Shut the door!", 30},
-        {"Is HackerRank the platform used by ACSL?", 61},
-        {"What was the first computer programming language you learned?", 61},
-        {"Lions and Tigers and Bears, Oh My! This is from The Wizard of Oz.", 30},
-        {"Knock, knock. Who is there? Hawaii. Hawaii who? I am good, Hawaii you?", 64},
-        {"How do you use HackerRank to do each ACSL competition?", 33},
-        {"~{w|x|y|z}", 20},
-    }};
+    constexpr std::array<int, 10> expected_outputs = {
+        16,
+        20,
+        14,
+        30,
+        61,
+        61,
+        30,
+        64,
+        33,
+        20,
+    };
 
-    for (std::size_t i = 0; i < test_cases.size(); ++i) {
-        const auto& tc = test_cases[i];
-        int result = find_last_binary(tc.input);
+    for (std::size_t i = 0; i < inputs.size(); ++i) {
+        int actual = find_last_binary(inputs[i]);
 
-        if (result == tc.expected) {
+        if (actual == expected_outputs[i]) {
             std::cout << "Test Case " << (i + 1) << ": Passed!\n";
         } else {
             std::cout << "Test Case " << (i + 1) << ": Failed! "
-                      << "Expected " << tc.expected << ", got " << result << '\n';
+                      << "Expected " << expected_outputs[i] << ", got " << actual << '\n';
         }
     }
 
