@@ -47,36 +47,49 @@ std::string score_tosses(const std::string& tosses1, const std::string& tosses2)
 }
 
 int main() {
-    struct TestCase {
+    struct Input {
         std::string tosses1;
         std::string tosses2;
-        std::string expected;
     };
 
-    const std::array<TestCase, 12> test_cases = {{
-        {"BRAG", "BOB", "15 11"},
-        {"AABBOOGG", "BAROBA", "26 18"},
-        {"GBORABORBA", "BAAAAOORGGGB", "32 31"},
-        {"OORRRGRBBRRAAABB", "AAAAGRRRRGRRRBBOO", "42 35"},
-        {"BARROGGBBGO", "BBAAAARRRGGGOOOO", "40 36"},
-        {"AAAABBBOOGGGRRR", "RRBBOOOGGGAAAA", "40 36"},
-        {"AROBG", "BRAGGROG", "21 14"},
-        {"BOBBRAGROB", "BARBAGGRAB", "36 29"},
-        {"BBBAAAOOOGGGRRR", "BBBBBAAAAGGGOOR", "50 42"},
-        {"RRRRRRBBBBGGGGGGAAAO", "AAAAAAOOOOOORRRBBBBB", "57 54"},
-        {"BABAGORBABAGORBABAGORBABAGOR", "GORBAGORBAGORBAGORBAGORBAGORBA", "84 84"},
-        {"RRRGGGGBBBBAAOOOBBBAAARRBB", "BBBBAAAAOOOOBBBGGGRRRGOAGOAGO", "90 85"},
+    const std::array<Input, 12> inputs = {{
+        {"BRAG", "BOB"},
+        {"AABBOOGG", "BAROBA"},
+        {"GBORABORBA", "BAAAAOORGGGB"},
+        {"OORRRGRBBRRAAABB", "AAAAGRRRRGRRRBBOO"},
+        {"BARROGGBBGO", "BBAAAARRRGGGOOOO"},
+        {"AAAABBBOOGGGRRR", "RRBBOOOGGGAAAA"},
+        {"AROBG", "BRAGGROG"},
+        {"BOBBRAGROB", "BARBAGGRAB"},
+        {"BBBAAAOOOGGGRRR", "BBBBBAAAAGGGOOR"},
+        {"RRRRRRBBBBGGGGGGAAAO", "AAAAAAOOOOOORRRBBBBB"},
+        {"BABAGORBABAGORBABAGORBABAGOR", "GORBAGORBAGORBAGORBAGORBAGORBA"},
+        {"RRRGGGGBBBBAAOOOBBBAAARRBB", "BBBBAAAAOOOOBBBGGGRRRGOAGOAGO"},
     }};
 
-    for (std::size_t i = 0; i < test_cases.size(); ++i) {
-        const auto& tc = test_cases[i];
-        std::string result = score_tosses(tc.tosses1, tc.tosses2);
+    const std::array<std::string, 12> expected_outputs = {
+        "15 11",
+        "26 18",
+        "32 31",
+        "42 35",
+        "40 36",
+        "40 36",
+        "21 14",
+        "36 29",
+        "50 42",
+        "57 54",
+        "84 84",
+        "90 85",
+    };
 
-        if (result == tc.expected) {
+    for (std::size_t i = 0; i < inputs.size(); ++i) {
+        std::string actual = score_tosses(inputs[i].tosses1, inputs[i].tosses2);
+
+        if (actual == expected_outputs[i]) {
             std::cout << "Test Case " << (i + 1) << ": Passed!\n";
         } else {
             std::cout << "Test Case " << (i + 1) << ": Failed! "
-                      << "Expected " << tc.expected << ", got " << result << '\n';
+                      << "Expected " << expected_outputs[i] << ", got " << actual << '\n';
         }
     }
 

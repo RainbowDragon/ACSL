@@ -94,22 +94,19 @@ std::string score_tosses(int num_players, const std::vector<std::string>& tosses
 }
 
 int main() {
-    struct TestCase {
+    struct Input {
         int num_players;
         std::vector<std::string> tosses;
-        std::string expected;
     };
 
-    const std::array<TestCase, 12> test_cases = {{
+    const std::array<Input, 12> inputs = {{
         {
             3,
             {"A R AO+", "B+ GR OA B", "G OB+"},
-            "2-24 3-15 1-9",
         },
         {
             3,
             {"A B R G O", "AO OA BO OB GR RG BG GB", "A AO B OB R GR B GB"},
-            "2-60 3-44 1-14",
         },
         {
             5,
@@ -120,12 +117,10 @@ int main() {
                 "B R A G GR A BG OA R",
                 "BG+ B+ G+ OA+ R+ A+ O+",
             },
-            "3-44 5-43 4-33 2-32 1-20",
         },
         {
             3,
             {"A+ R+ AO+ B+ BG+ R+", "B+ GR+ AO+ B+", "GR+ OB+ R+ AO+ G+ R+"},
-            "3-37 1-36 2-30",
         },
         {
             4,
@@ -135,7 +130,6 @@ int main() {
                 "B+ G AO+ OB GR O+ B",
                 "B+ B G AO+ AO BG GR G O+ G",
             },
-            "2-55 4-55 1-53 3-44",
         },
         {
             6,
@@ -147,7 +141,6 @@ int main() {
                 "GR RG A+ A O O+ B G",
                 "A B+ B O G+ G G AO OB GR BG",
             },
-            "6-59 2-56 4-52 1-39 5-31 3-16",
         },
         {
             3,
@@ -156,12 +149,10 @@ int main() {
                 "B B B G G A A A O B A O B G B G A O A O",
                 "G B O A A A A B B B O O O G G G A O O B G R B G",
             },
-            "3-78 1-69 2-66",
         },
         {
             4,
             {"GR RG BG GB OB BO OA AO", "G R O B A GB OA RG OB", "AO", "BG"},
-            "1-60 2-44 4-10 3-5",
         },
         {
             5,
@@ -172,7 +163,6 @@ int main() {
                 "AO OB R GR+ B G R AO OB GR O B+ O A B",
                 "B+ O G AO OB B+ G A+ B BG GR A O G R",
             },
-            "3-85 2-83 4-74 5-72 1-56",
         },
         {
             6,
@@ -184,7 +174,6 @@ int main() {
                 "GR BG AO OB O+ O O B G A A GR OB AO BG+ AO G B B R",
                 "A A+ R R BG G G O O+ O A A R R B B B BG+ G O O",
             },
-            "4-127 1-124 3-113 5-105 2-103 6-76",
         },
         {
             6,
@@ -196,7 +185,6 @@ int main() {
                 "R B B G A BG BG GR GR A A A O+ O O B B G",
                 "A R G B+ BG BG+ GR GR O O O A B AO OB BG",
             },
-            "3-88 6-86 4-86 2-79 5-76 1-75",
         },
         {
             7,
@@ -209,19 +197,32 @@ int main() {
                 "AO OB+ GR BG+ OB GR+ OB GR+ BG AO+ OB GR+ BG+ R+ A+ G O+ B+",
                 "BG OA+ GR B+ B R+ RG A+ G G AO O B+ A G GB OB+ BO OA+ O G",
             },
-            "5-148 4-136 6-136 2-136 3-125 7-118 1-118",
         },
     }};
 
-    for (std::size_t i = 0; i < test_cases.size(); ++i) {
-        const auto& tc = test_cases[i];
-        std::string result = score_tosses(tc.num_players, tc.tosses);
+    const std::array<std::string, 12> expected_outputs = {
+        "2-24 3-15 1-9",
+        "2-60 3-44 1-14",
+        "3-44 5-43 4-33 2-32 1-20",
+        "3-37 1-36 2-30",
+        "2-55 4-55 1-53 3-44",
+        "6-59 2-56 4-52 1-39 5-31 3-16",
+        "3-78 1-69 2-66",
+        "1-60 2-44 4-10 3-5",
+        "3-85 2-83 4-74 5-72 1-56",
+        "4-127 1-124 3-113 5-105 2-103 6-76",
+        "3-88 6-86 4-86 2-79 5-76 1-75",
+        "5-148 4-136 6-136 2-136 3-125 7-118 1-118",
+    };
 
-        if (result == tc.expected) {
+    for (std::size_t i = 0; i < inputs.size(); ++i) {
+        std::string actual = score_tosses(inputs[i].num_players, inputs[i].tosses);
+
+        if (actual == expected_outputs[i]) {
             std::cout << "Test Case " << (i + 1) << ": Passed!\n";
         } else {
             std::cout << "Test Case " << (i + 1) << ": Failed! "
-                      << "Expected " << tc.expected << ", got " << result << '\n';
+                      << "Expected " << expected_outputs[i] << ", got " << actual << '\n';
         }
     }
 
