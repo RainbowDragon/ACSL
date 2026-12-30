@@ -29,20 +29,35 @@ def find_time(c1, c2, c3, c4, c5):
 
 
 if __name__ == "__main__":
-    test_cases = [
-        ("R", "W", "G", "B", "G", "04:50"),
-        ("W", "B", "B", "G", "R", "08:30"),
-        ("B", "G", "B", "B", "R", "11:35"),
-        ("W", "W", "W", "B", "B", "08:40"),
-        ("W", "R", "G", "G", "G", "01:50"),
-        ("G", "R", "W", "B", "B", "09:45"),
-        ("R", "B", "B", "W", "G", "04:40"),
-        ("W", "W", "W", "W", "W", "00:00"),
-        ("B", "W", "W", "G", "R", "06:20"),
-        ("W", "B", "B", "B", "B", "11:55"),
+    inputs = [
+        ("R", "W", "G", "B", "G"),
+        ("W", "B", "B", "G", "R"),
+        ("B", "G", "B", "B", "R"),
+        ("W", "W", "W", "B", "B"),
+        ("W", "R", "G", "G", "G"),
+        ("G", "R", "W", "B", "B"),
+        ("R", "B", "B", "W", "G"),
+        ("W", "W", "W", "W", "W"),
+        ("B", "W", "W", "G", "R"),
+        ("W", "B", "B", "B", "B"),
     ]
 
-    for i, (c1, c2, c3, c4, c5, expected) in enumerate(test_cases, start=1):
+    expected_outputs = [
+        "04:50",
+        "08:30",
+        "11:35",
+        "08:40",
+        "01:50",
+        "09:45",
+        "04:40",
+        "00:00",
+        "06:20",
+        "11:55",
+    ]
+
+    for i, ((c1, c2, c3, c4, c5), expected) in enumerate(
+        zip(inputs, expected_outputs), start=1
+    ):
         actual = find_time(c1, c2, c3, c4, c5)
         if actual == expected:
             print(f"Test Case {i}: Passed!")

@@ -31,20 +31,35 @@ def find_time(cstr):
 
 
 if __name__ == "__main__":
-    test_cases = [
-        ("RWGBG", "01:35:15"),
-        ("RCMGB", "03:20:40"),
-        ("BYYGR", "08:30:05"),
-        ("MRGBW", "02:10:20"),
-        ("YYYYY", "01:00:00"),
-        ("WGBGR", "05:20:10"),
-        ("CGRMY", "10:35:20"),
-        ("MMMMC", "07:26:00"),
-        ("CCCYY", "09:00:20"),
-        ("WWWWW", "00:00:00"),
+    inputs = [
+        "RWGBG",
+        "RCMGB",
+        "BYYGR",
+        "MRGBW",
+        "YYYYY",
+        "WGBGR",
+        "CGRMY",
+        "MMMMC",
+        "CCCYY",
+        "WWWWW",
     ]
 
-    for i, (cstr, expected) in enumerate(test_cases, start=1):
+    expected_outputs = [
+        "01:35:15",
+        "03:20:40",
+        "08:30:05",
+        "02:10:20",
+        "01:00:00",
+        "05:20:10",
+        "10:35:20",
+        "07:26:00",
+        "09:00:20",
+        "00:00:00",
+    ]
+
+    for i, (cstr, expected) in enumerate(
+        zip(inputs, expected_outputs), start=1
+    ):
         actual = find_time(cstr)
         if actual == expected:
             print(f"Test Case {i}: Passed!")
