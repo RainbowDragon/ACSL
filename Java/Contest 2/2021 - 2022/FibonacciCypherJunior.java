@@ -35,7 +35,7 @@ public class FibonacciCypherJunior {
     }
 
     public static void main(String[] args) {
-        String[][] input = {
+        String[][] inputs = {
             {"h", "ACSL c2"},
             {"s", "Python Programming"},
             {"a", "Fibonacci Numbers"},
@@ -48,7 +48,7 @@ public class FibonacciCypherJunior {
             {"g", "This is the Fibonacci Cypher!"}
         };
 
-        String[] output = {
+        String[] expectedOutputs = {
             "170 173 190 185 144 216 149",
             "196 238 234 224 208 212 142 177 232 211 206 228 199 210 223 205 209 213",
             "168 204 198 213 215 207 217 204 205 140 189 239 219 207 223 222 222",
@@ -61,12 +61,12 @@ public class FibonacciCypherJunior {
             "188 209 211 223 143 221 213 143 222 218 218 134 186 220 200 225 223 195 207 202 213 140 180 239 214 221 217 218 150"
         };
 
-        for (int i = 0; i < input.length; i++) {
-            String result = fibCypher(input[i][0].charAt(0), input[i][1]);
-            if (output[i].equals(result)) {
+        for (int i = 0; i < inputs.length; i++) {
+            String actual = fibCypher(inputs[i][0].charAt(0), inputs[i][1]);
+            if (expectedOutputs[i].equals(actual)) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }

@@ -1,8 +1,8 @@
-import java.util.StringTokenizer;
-
 /**
  * ACSL 2021-2022 - Contest 2 - Fibonacci Cypher - Senior Division
  */
+
+import java.util.StringTokenizer;
 
 public class FibonacciCypherSenior {
 
@@ -56,7 +56,7 @@ public class FibonacciCypherSenior {
     }
 
     public static void main(String[] args) {
-        String[][] input = {
+        String[][] inputs = {
             {"E", "3", "7", "h", "ACSL Sr-5 c2"},
             {"E", "0", "1", "s", "Python Programming is easier than programming in Java."},
             {"D", "2", "5", "j", "396 404 447 472 329 380 381 341 423 411 436 408 474 428 383 405 414 431 332 437 474 485 347 407 453 377 430 459 471 421 401 353 413 446 456 424 392 457 447 441 419 435 413 442 330"},
@@ -69,7 +69,7 @@ public class FibonacciCypherSenior {
             {"D", "11", "13", "q", "378 404 434 338 480 454 464 453 450 380 441 459 344 356 377 397 406 439 409 459 392 440 416 323 418 465 425 405 404 436 393 405 432 350 458 426 409 446 392 432 427 377 411 410 377 410 416 422 362 445 440 443 465 422 476 393 434 332 391 457 478 432 420 445 399 413 431 433 383 422 410 440 338 365 462 468 430 392 410 362 419 477 475 431 395 414 377 338 478 461 453 392 371 467 434 462 411 410 377 405 421 365 409 472 403 444 411 411 394 392 376 340 348 388 350 352 373 364"}
         };
 
-        String[] output = {
+        String[] expectedOutputs = {
             "386 358 425 415 347 419 405 402 377 377 390 416",
             "425 463 464 443 465 440 323 386 444 432 457 426 406 457 415 414 452 415 329 465 475 377 461 427 412 405 443 417 338 458 413 397 464 323 442 420 402 463 468 448 457 457 450 458 445 383 441 470 353 380 457 409 433 346",
             "Help ME figure out how to solve this problem!",
@@ -82,18 +82,18 @@ public class FibonacciCypherSenior {
             "The ratio of 2 adjacent Fibonacci numbers in the sequence approaches the Golden number, phi, which is approx. 1.618..."
         };
 
-        for (int i = 0; i < input.length; i++) {
-            String result = fibCypher(
-                input[i][0].charAt(0),
-                Integer.parseInt(input[i][1]),
-                Integer.parseInt(input[i][2]),
-                input[i][3].charAt(0),
-                input[i][4]
+        for (int i = 0; i < inputs.length; i++) {
+            String actual = fibCypher(
+                inputs[i][0].charAt(0),
+                Integer.parseInt(inputs[i][1]),
+                Integer.parseInt(inputs[i][2]),
+                inputs[i][3].charAt(0),
+                inputs[i][4]
             );
-            if (output[i].equals(result)) {
+            if (expectedOutputs[i].equals(actual)) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }
