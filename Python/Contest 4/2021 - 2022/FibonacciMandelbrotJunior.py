@@ -24,22 +24,35 @@ def abs_result(real_part_c, imag_part_c):
 
 
 if __name__ == "__main__":
-    test_cases = [
-        (0.3, -0.67, "0.817"),
-        (2.0, -0.3, "ESCAPES 2"),
-        (-0.5, 0.56, "0.018"),
-        (-0.62, 0.43, "0.508"),
-        (0.0, 0.543, "0.574"),
-        (0.45, -0.56, "2.153"),
-        (-0.325, 0.765, "1.057"),
-        (0.561, -0.456, "ESCAPES 5"),
-        (-0.213, 0.729, "0.834"),
-        (-0.053, 0.0, "0.050"),
+    inputs = [
+        (0.3, -0.67),
+        (2.0, -0.3),
+        (-0.5, 0.56),
+        (-0.62, 0.43),
+        (0.0, 0.543),
+        (0.45, -0.56),
+        (-0.325, 0.765),
+        (0.561, -0.456),
+        (-0.213, 0.729),
+        (-0.053, 0.0),
     ]
 
-    for i, (real_c, imag_c, expected) in enumerate(test_cases, start=1):
+    expected_outputs = [
+        "0.817",
+        "ESCAPES 2",
+        "0.018",
+        "0.508",
+        "0.574",
+        "2.153",
+        "1.057",
+        "ESCAPES 5",
+        "0.834",
+        "0.050",
+    ]
+
+    for i, ((real_c, imag_c), expected) in enumerate(zip(inputs, expected_outputs), start=1):
         actual = abs_result(real_c, imag_c)
-        if actual == expected:
+        if expected == actual:
             print(f"Test Case {i}: Passed!")
         else:
             print(f"Test Case {i}: Failed! Expected {expected}, got {actual}")

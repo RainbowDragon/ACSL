@@ -2,6 +2,7 @@
 # ACSL 2021-2022 - Contest 4 - Fibonacci & Mandelbrot - Senior Division
 #
 
+
 def build_fibonacci_set(limit):
     fibs = {1, 2}
     first, second = 1, 2
@@ -84,22 +85,35 @@ def num_fibonacci_cycles(real_part_ll, imag_part_ll, real_part_ur, imag_part_ur,
 
 
 if __name__ == "__main__":
-    test_cases = [
-        (0.1, 0.2, 0.4, 0.35, 0.075, 9),
-        (-0.1, -0.1, 0.0, 0.1, 0.05, 15),
-        (-2.5, -1.0, -2.0, 0.0, 0.05, 1),
-        (-0.1, -0.3, -0.05, -0.2, 0.005, 222),
-        (-0.3, -0.3, 0.2, 0.2, 0.1, 34),
-        (-1.5, -1.5, 1.5, 1.5, 0.2, 30),
-        (-0.4, -0.3, 0.4, 0.3, 0.06, 127),
-        (0.175, -0.1, 0.235, 0.4, 0.006, 764),
-        (-0.2, -0.2, 0.0, 0.5, 0.02, 388),
-        (-0.375, -0.1, 0.075, 0.5, 0.025, 456),
+    inputs = [
+        (0.1, 0.2, 0.4, 0.35, 0.075),
+        (-0.1, -0.1, 0.0, 0.1, 0.05),
+        (-2.5, -1.0, -2.0, 0.0, 0.05),
+        (-0.1, -0.3, -0.05, -0.2, 0.005),
+        (-0.3, -0.3, 0.2, 0.2, 0.1),
+        (-1.5, -1.5, 1.5, 1.5, 0.2),
+        (-0.4, -0.3, 0.4, 0.3, 0.06),
+        (0.175, -0.1, 0.235, 0.4, 0.006),
+        (-0.2, -0.2, 0.0, 0.5, 0.02),
+        (-0.375, -0.1, 0.075, 0.5, 0.025),
     ]
 
-    for i, (r_ll, i_ll, r_ur, i_ur, incr, expected) in enumerate(test_cases, start=1):
+    expected_outputs = [
+        9,
+        15,
+        1,
+        222,
+        34,
+        30,
+        127,
+        764,
+        388,
+        456,
+    ]
+
+    for i, ((r_ll, i_ll, r_ur, i_ur, incr), expected) in enumerate(zip(inputs, expected_outputs), start=1):
         actual = num_fibonacci_cycles(r_ll, i_ll, r_ur, i_ur, incr)
-        if actual == expected:
+        if expected == actual:
             print(f"Test Case {i}: Passed!")
         else:
             print(f"Test Case {i}: Failed! Expected {expected}, got {actual}")

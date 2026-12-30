@@ -2,6 +2,7 @@
 # ACSL 2021-2022 - Contest 4 - Fibonacci & Mandelbrot - Intermediate Division
 #
 
+
 def add_complex(first, second):
     return [first[0] + second[0], first[1] + second[1]]
 
@@ -54,22 +55,35 @@ def cycle_length(real_part_c, imag_part_c):
 
 
 if __name__ == "__main__":
-    test_cases = [
-        (-0.1, 0.75, "3"),
-        (2.0, -0.3, "ESCAPES 2"),
-        (-0.5, 0.56, "5"),
-        (-1.21, -0.32, "8"),
-        (0.01, -0.64, "13"),
-        (-0.52, 0.57, "5"),
-        (-1.07, -0.2, "8"),
-        (-1.04, -0.28, "21"),
-        (0.33, 0.77, "ESCAPES 6"),
-        (0.26, -0.02, "1"),
+    inputs = [
+        (-0.1, 0.75),
+        (2.0, -0.3),
+        (-0.5, 0.56),
+        (-1.21, -0.32),
+        (0.01, -0.64),
+        (-0.52, 0.57),
+        (-1.07, -0.2),
+        (-1.04, -0.28),
+        (0.33, 0.77),
+        (0.26, -0.02),
     ]
 
-    for i, (real_c, imag_c, expected) in enumerate(test_cases, start=1):
+    expected_outputs = [
+        "3",
+        "ESCAPES 2",
+        "5",
+        "8",
+        "13",
+        "5",
+        "8",
+        "21",
+        "ESCAPES 6",
+        "1",
+    ]
+
+    for i, ((real_c, imag_c), expected) in enumerate(zip(inputs, expected_outputs), start=1):
         actual = cycle_length(real_c, imag_c)
-        if actual == expected:
+        if expected == actual:
             print(f"Test Case {i}: Passed!")
         else:
             print(f"Test Case {i}: Failed! Expected {expected}, got {actual}")
