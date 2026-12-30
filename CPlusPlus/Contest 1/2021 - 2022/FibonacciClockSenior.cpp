@@ -51,33 +51,40 @@ std::string find_time(const std::string& cstr) {
 }
 
 int main() {
-    struct TestCase {
-        std::string cstr;
-        std::string expected;
+    const std::array<std::string, 10> inputs = {
+        "RWGBG",
+        "RCMGB",
+        "BYYGR",
+        "MRGBW",
+        "YYYYY",
+        "WGBGR",
+        "CGRMY",
+        "MMMMC",
+        "CCCYY",
+        "WWWWW",
     };
 
-    const std::array<TestCase, 10> test_cases = {{
-        {"RWGBG", "01:35:15"},
-        {"RCMGB", "03:20:40"},
-        {"BYYGR", "08:30:05"},
-        {"MRGBW", "02:10:20"},
-        {"YYYYY", "01:00:00"},
-        {"WGBGR", "05:20:10"},
-        {"CGRMY", "10:35:20"},
-        {"MMMMC", "07:26:00"},
-        {"CCCYY", "09:00:20"},
-        {"WWWWW", "00:00:00"},
-    }};
+    const std::array<std::string, 10> expected_outputs = {
+        "01:35:15",
+        "03:20:40",
+        "08:30:05",
+        "02:10:20",
+        "01:00:00",
+        "05:20:10",
+        "10:35:20",
+        "07:26:00",
+        "09:00:20",
+        "00:00:00",
+    };
 
-    for (std::size_t i = 0; i < test_cases.size(); ++i) {
-        const auto& tc = test_cases[i];
-        std::string result = find_time(tc.cstr);
+    for (std::size_t i = 0; i < inputs.size(); ++i) {
+        std::string actual = find_time(inputs[i]);
 
-        if (result == tc.expected) {
+        if (actual == expected_outputs[i]) {
             std::cout << "Test Case " << (i + 1) << ": Passed!\n";
         } else {
             std::cout << "Test Case " << (i + 1) << ": Failed! "
-                      << "Expected " << tc.expected << ", got " << result << '\n';
+                      << "Expected " << expected_outputs[i] << ", got " << actual << '\n';
         }
     }
 

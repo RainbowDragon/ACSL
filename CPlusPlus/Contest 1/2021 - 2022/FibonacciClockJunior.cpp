@@ -43,35 +43,42 @@ std::string find_time(char c1, char c2, char c3, char c4, char c5) {
 }
 
 int main() {
-    struct TestCase {
-        std::array<char, 5> colors;
-        std::string expected;
-    };
-
-    const std::array<TestCase, 10> test_cases = {{
-        {{'R', 'W', 'G', 'B', 'G'}, "04:50"},
-        {{'W', 'B', 'B', 'G', 'R'}, "08:30"},
-        {{'B', 'G', 'B', 'B', 'R'}, "11:35"},
-        {{'W', 'W', 'W', 'B', 'B'}, "08:40"},
-        {{'W', 'R', 'G', 'G', 'G'}, "01:50"},
-        {{'G', 'R', 'W', 'B', 'B'}, "09:45"},
-        {{'R', 'B', 'B', 'W', 'G'}, "04:40"},
-        {{'W', 'W', 'W', 'W', 'W'}, "00:00"},
-        {{'B', 'W', 'W', 'G', 'R'}, "06:20"},
-        {{'W', 'B', 'B', 'B', 'B'}, "11:55"},
+    constexpr std::array<std::array<char, 5>, 10> inputs = {{
+        {'R', 'W', 'G', 'B', 'G'},
+        {'W', 'B', 'B', 'G', 'R'},
+        {'B', 'G', 'B', 'B', 'R'},
+        {'W', 'W', 'W', 'B', 'B'},
+        {'W', 'R', 'G', 'G', 'G'},
+        {'G', 'R', 'W', 'B', 'B'},
+        {'R', 'B', 'B', 'W', 'G'},
+        {'W', 'W', 'W', 'W', 'W'},
+        {'B', 'W', 'W', 'G', 'R'},
+        {'W', 'B', 'B', 'B', 'B'},
     }};
 
-    for (std::size_t i = 0; i < test_cases.size(); ++i) {
-        const auto& tc = test_cases[i];
-        std::string result = find_time(
-            tc.colors[0], tc.colors[1], tc.colors[2], tc.colors[3], tc.colors[4]
+    const std::array<std::string, 10> expected_outputs = {
+        "04:50",
+        "08:30",
+        "11:35",
+        "08:40",
+        "01:50",
+        "09:45",
+        "04:40",
+        "00:00",
+        "06:20",
+        "11:55",
+    };
+
+    for (std::size_t i = 0; i < inputs.size(); ++i) {
+        std::string actual = find_time(
+            inputs[i][0], inputs[i][1], inputs[i][2], inputs[i][3], inputs[i][4]
         );
 
-        if (result == tc.expected) {
+        if (actual == expected_outputs[i]) {
             std::cout << "Test Case " << (i + 1) << ": Passed!\n";
         } else {
             std::cout << "Test Case " << (i + 1) << ": Failed! "
-                      << "Expected " << tc.expected << ", got " << result << '\n';
+                      << "Expected " << expected_outputs[i] << ", got " << actual << '\n';
         }
     }
 
