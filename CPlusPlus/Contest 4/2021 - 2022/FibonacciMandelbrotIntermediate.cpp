@@ -75,34 +75,40 @@ std::string cycle_length(double real_part_c, double imag_part_c) {
 }
 
 int main() {
-    struct TestCase {
-        double real_part_c;
-        double imag_part_c;
-        std::string expected;
-    };
-
-    const std::array<TestCase, 10> test_cases = {{
-        {-0.1, 0.75, "3"},
-        {2.0, -0.3, "ESCAPES 2"},
-        {-0.5, 0.56, "5"},
-        {-1.21, -0.32, "8"},
-        {0.01, -0.64, "13"},
-        {-0.52, 0.57, "5"},
-        {-1.07, -0.2, "8"},
-        {-1.04, -0.28, "21"},
-        {0.33, 0.77, "ESCAPES 6"},
-        {0.26, -0.02, "1"},
+    const std::array<std::pair<double, double>, 10> inputs = {{
+        {-0.1, 0.75},
+        {2.0, -0.3},
+        {-0.5, 0.56},
+        {-1.21, -0.32},
+        {0.01, -0.64},
+        {-0.52, 0.57},
+        {-1.07, -0.2},
+        {-1.04, -0.28},
+        {0.33, 0.77},
+        {0.26, -0.02},
     }};
 
-    for (std::size_t i = 0; i < test_cases.size(); ++i) {
-        const auto& tc = test_cases[i];
-        std::string result = cycle_length(tc.real_part_c, tc.imag_part_c);
+    const std::array<std::string, 10> expected_outputs = {
+        "3",
+        "ESCAPES 2",
+        "5",
+        "8",
+        "13",
+        "5",
+        "8",
+        "21",
+        "ESCAPES 6",
+        "1",
+    };
 
-        if (result == tc.expected) {
+    for (std::size_t i = 0; i < inputs.size(); ++i) {
+        const std::string actual = cycle_length(inputs[i].first, inputs[i].second);
+
+        if (expected_outputs[i] == actual) {
             std::cout << "Test Case " << (i + 1) << ": Passed!\n";
         } else {
             std::cout << "Test Case " << (i + 1) << ": Failed! "
-                      << "Expected " << tc.expected << ", got " << result << '\n';
+                      << "Expected " << expected_outputs[i] << ", got " << actual << '\n';
         }
     }
 

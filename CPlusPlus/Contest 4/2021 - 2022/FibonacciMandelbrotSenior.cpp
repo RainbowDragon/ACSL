@@ -116,39 +116,51 @@ int num_fibonacci_cycles(
 }
 
 int main() {
-    struct TestCase {
+    struct TestInput {
         double real_part_ll;
         double imag_part_ll;
         double real_part_ur;
         double imag_part_ur;
         double incr;
-        int expected;
     };
 
-    const std::array<TestCase, 10> test_cases = {{
-        {0.1, 0.2, 0.4, 0.35, 0.075, 9},
-        {-0.1, -0.1, 0.0, 0.1, 0.05, 15},
-        {-2.5, -1.0, -2.0, 0.0, 0.05, 1},
-        {-0.1, -0.3, -0.05, -0.2, 0.005, 222},
-        {-0.3, -0.3, 0.2, 0.2, 0.1, 34},
-        {-1.5, -1.5, 1.5, 1.5, 0.2, 30},
-        {-0.4, -0.3, 0.4, 0.3, 0.06, 127},
-        {0.175, -0.1, 0.235, 0.4, 0.006, 764},
-        {-0.2, -0.2, 0.0, 0.5, 0.02, 388},
-        {-0.375, -0.1, 0.075, 0.5, 0.025, 456},
+    const std::array<TestInput, 10> inputs = {{
+        {0.1, 0.2, 0.4, 0.35, 0.075},
+        {-0.1, -0.1, 0.0, 0.1, 0.05},
+        {-2.5, -1.0, -2.0, 0.0, 0.05},
+        {-0.1, -0.3, -0.05, -0.2, 0.005},
+        {-0.3, -0.3, 0.2, 0.2, 0.1},
+        {-1.5, -1.5, 1.5, 1.5, 0.2},
+        {-0.4, -0.3, 0.4, 0.3, 0.06},
+        {0.175, -0.1, 0.235, 0.4, 0.006},
+        {-0.2, -0.2, 0.0, 0.5, 0.02},
+        {-0.375, -0.1, 0.075, 0.5, 0.025},
     }};
 
-    for (std::size_t i = 0; i < test_cases.size(); ++i) {
-        const auto& tc = test_cases[i];
-        int result = num_fibonacci_cycles(
-            tc.real_part_ll, tc.imag_part_ll, tc.real_part_ur, tc.imag_part_ur, tc.incr
+    const std::array<int, 10> expected_outputs = {
+        9,
+        15,
+        1,
+        222,
+        34,
+        30,
+        127,
+        764,
+        388,
+        456,
+    };
+
+    for (std::size_t i = 0; i < inputs.size(); ++i) {
+        const auto& in = inputs[i];
+        const int actual = num_fibonacci_cycles(
+            in.real_part_ll, in.imag_part_ll, in.real_part_ur, in.imag_part_ur, in.incr
         );
 
-        if (result == tc.expected) {
+        if (expected_outputs[i] == actual) {
             std::cout << "Test Case " << (i + 1) << ": Passed!\n";
         } else {
             std::cout << "Test Case " << (i + 1) << ": Failed! "
-                      << "Expected " << tc.expected << ", got " << result << '\n';
+                      << "Expected " << expected_outputs[i] << ", got " << actual << '\n';
         }
     }
 
