@@ -28,20 +28,35 @@ def transform_to_single_digit(number):
 
 
 if __name__ == "__main__":
-    test_cases = [
-        (2, 3, 5, 28),
-        (221, 2, 4, 17),
-        (184, 231, 35, 140),
-        (71, 5, 27, 135),
-        (1, 24, 100, 397),
-        (599, 23, 43, 218),
-        (4326, 1234, 80, 399),
-        (704, 1776, 200, 1003),
-        (6283, 185, 31, 154),
-        (3141, 59, 26, 126),
+    inputs = [
+        (2, 3, 5),
+        (221, 2, 4),
+        (184, 231, 35),
+        (71, 5, 27),
+        (1, 24, 100),
+        (599, 23, 43),
+        (4326, 1234, 80),
+        (704, 1776, 200),
+        (6283, 185, 31),
+        (3141, 59, 26),
     ]
 
-    for i, (s, d, r, expected) in enumerate(test_cases, start=1):
+    expected_outputs = [
+        28,
+        17,
+        140,
+        135,
+        397,
+        218,
+        399,
+        1003,
+        154,
+        126,
+    ]
+
+    for i, ((s, d, r), expected) in enumerate(
+        zip(inputs, expected_outputs), start=1
+    ):
         actual = sum_of_last_row(s, d, r)
         if actual == expected:
             print(f"Test Case {i}: Passed!")

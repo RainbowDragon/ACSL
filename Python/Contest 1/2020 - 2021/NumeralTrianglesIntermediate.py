@@ -44,20 +44,35 @@ def sum_of_oct_digit(number):
 
 
 if __name__ == "__main__":
-    test_cases = [
-        (2, 3, 5, 36),
-        (221, 2, 4, 38),
-        (1, 4, 20, 230),
-        (10, 10, 10, 99),
-        (3245, 5, 11, 178),
-        (4567, 7, 65, 1038),
-        (3141, 5, 26, 429),
-        (765, 43, 21, 329),
-        (704, 1776, 20, 374),
-        (77, 7, 100, 1547),
+    inputs = [
+        (2, 3, 5),
+        (221, 2, 4),
+        (1, 4, 20),
+        (10, 10, 10),
+        (3245, 5, 11),
+        (4567, 7, 65),
+        (3141, 5, 26),
+        (765, 43, 21),
+        (704, 1776, 20),
+        (77, 7, 100),
     ]
 
-    for i, (s, d, r, expected) in enumerate(test_cases, start=1):
+    expected_outputs = [
+        36,
+        38,
+        230,
+        99,
+        178,
+        1038,
+        429,
+        329,
+        374,
+        1547,
+    ]
+
+    for i, ((s, d, r), expected) in enumerate(
+        zip(inputs, expected_outputs), start=1
+    ):
         actual = sum_of_last_row(s, d, r)
         if actual == expected:
             print(f"Test Case {i}: Passed!")

@@ -22,20 +22,35 @@ def sum_of_last_row(s, d, r):
 
 
 if __name__ == "__main__":
-    test_cases = [
-        ("A", "9", 5, "5"),
-        ("ABC", "F", 4, "C"),
-        ("BAD", "50", 10, "A"),
-        ("FED", "ABC", 25, "F"),
-        ("184", "231", 35, "5"),
-        ("ABE", "CAB", 40, "5"),
-        ("31415", "92653", 60, "F"),
-        ("DEAF", "BED", 72, "3"),
-        ("BAD", "DAD", 100, "A"),
-        ("704", "1776", 244, "E"),
+    inputs = [
+        ("A", "9", 5),
+        ("ABC", "F", 4),
+        ("BAD", "50", 10),
+        ("FED", "ABC", 25),
+        ("184", "231", 35),
+        ("ABE", "CAB", 40),
+        ("31415", "92653", 60),
+        ("DEAF", "BED", 72),
+        ("BAD", "DAD", 100),
+        ("704", "1776", 244),
     ]
 
-    for i, (s, d, r, expected) in enumerate(test_cases, start=1):
+    expected_outputs = [
+        "5",
+        "C",
+        "A",
+        "F",
+        "5",
+        "5",
+        "F",
+        "3",
+        "A",
+        "E",
+    ]
+
+    for i, ((s, d, r), expected) in enumerate(
+        zip(inputs, expected_outputs), start=1
+    ):
         actual = sum_of_last_row(s, d, r)
         if actual == expected:
             print(f"Test Case {i}: Passed!")
