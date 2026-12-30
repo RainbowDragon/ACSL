@@ -40,7 +40,7 @@ def score_tosses(num_players, tosses):
 
 
 if __name__ == "__main__":
-    test_cases = [
+    inputs = [
         (
             3,
             [
@@ -48,7 +48,6 @@ if __name__ == "__main__":
                 "B+ GR OA B",
                 "G OB+",
             ],
-            "2-24 3-15 1-9",
         ),
         (
             3,
@@ -57,7 +56,6 @@ if __name__ == "__main__":
                 "AO OA BO OB GR RG BG GB",
                 "A AO B OB R GR B GB",
             ],
-            "2-60 3-44 1-14",
         ),
         (
             5,
@@ -68,7 +66,6 @@ if __name__ == "__main__":
                 "B R A G GR A BG OA R",
                 "BG+ B+ G+ OA+ R+ A+ O+",
             ],
-            "3-44 5-43 4-33 2-32 1-20",
         ),
         (
             3,
@@ -77,7 +74,6 @@ if __name__ == "__main__":
                 "B+ GR+ AO+ B+",
                 "GR+ OB+ R+ AO+ G+ R+",
             ],
-            "3-37 1-36 2-30",
         ),
         (
             4,
@@ -87,7 +83,6 @@ if __name__ == "__main__":
                 "B+ G AO+ OB GR O+ B",
                 "B+ B G AO+ AO BG GR G O+ G",
             ],
-            "2-55 4-55 1-53 3-44",
         ),
         (
             6,
@@ -99,7 +94,6 @@ if __name__ == "__main__":
                 "GR RG A+ A O O+ B G",
                 "A B+ B O G+ G G AO OB GR BG",
             ],
-            "6-59 2-56 4-52 1-39 5-31 3-16",
         ),
         (
             3,
@@ -108,7 +102,6 @@ if __name__ == "__main__":
                 "B B B G G A A A O B A O B G B G A O A O",
                 "G B O A A A A B B B O O O G G G A O O B G R B G",
             ],
-            "3-78 1-69 2-66",
         ),
         (
             4,
@@ -118,7 +111,6 @@ if __name__ == "__main__":
                 "AO",
                 "BG",
             ],
-            "1-60 2-44 4-10 3-5",
         ),
         (
             5,
@@ -129,7 +121,6 @@ if __name__ == "__main__":
                 "AO OB R GR+ B G R AO OB GR O B+ O A B",
                 "B+ O G AO OB B+ G A+ B BG GR A O G R",
             ],
-            "3-85 2-83 4-74 5-72 1-56",
         ),
         (
             6,
@@ -141,7 +132,6 @@ if __name__ == "__main__":
                 "GR BG AO OB O+ O O B G A A GR OB AO BG+ AO G B B R",
                 "A A+ R R BG G G O O+ O A A R R B B B BG+ G O O",
             ],
-            "4-127 1-124 3-113 5-105 2-103 6-76",
         ),
         (
             6,
@@ -153,7 +143,6 @@ if __name__ == "__main__":
                 "R B B G A BG BG GR GR A A A O+ O O B B G",
                 "A R G B+ BG BG+ GR GR O O O A B AO OB BG",
             ],
-            "3-88 6-86 4-86 2-79 5-76 1-75",
         ),
         (
             7,
@@ -166,11 +155,27 @@ if __name__ == "__main__":
                 "AO OB+ GR BG+ OB GR+ OB GR+ BG AO+ OB GR+ BG+ R+ A+ G O+ B+",
                 "BG OA+ GR B+ B R+ RG A+ G G AO O B+ A G GB OB+ BO OA+ O G",
             ],
-            "5-148 4-136 6-136 2-136 3-125 7-118 1-118",
         ),
     ]
 
-    for i, (num_players, tosses, expected) in enumerate(test_cases, start=1):
+    expected_outputs = [
+        "2-24 3-15 1-9",
+        "2-60 3-44 1-14",
+        "3-44 5-43 4-33 2-32 1-20",
+        "3-37 1-36 2-30",
+        "2-55 4-55 1-53 3-44",
+        "6-59 2-56 4-52 1-39 5-31 3-16",
+        "3-78 1-69 2-66",
+        "1-60 2-44 4-10 3-5",
+        "3-85 2-83 4-74 5-72 1-56",
+        "4-127 1-124 3-113 5-105 2-103 6-76",
+        "3-88 6-86 4-86 2-79 5-76 1-75",
+        "5-148 4-136 6-136 2-136 3-125 7-118 1-118",
+    ]
+
+    for i, ((num_players, tosses), expected) in enumerate(
+        zip(inputs, expected_outputs), start=1
+    ):
         actual = score_tosses(num_players, tosses)
         if actual == expected:
             print(f"Test Case {i}: Passed!")

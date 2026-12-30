@@ -28,22 +28,39 @@ def score_tosses(tosses1, tosses2):
 
 
 if __name__ == "__main__":
-    test_cases = [
-        ("BRAG", "BOB", "15 11"),
-        ("AABBOOGG", "BAROBA", "26 18"),
-        ("GBORABORBA", "BAAAAOORGGGB", "32 31"),
-        ("OORRRGRBBRRAAABB", "AAAAGRRRRGRRRBBOO", "42 35"),
-        ("BARROGGBBGO", "BBAAAARRRGGGOOOO", "40 36"),
-        ("AAAABBBOOGGGRRR", "RRBBOOOGGGAAAA", "40 36"),
-        ("AROBG", "BRAGGROG", "21 14"),
-        ("BOBBRAGROB", "BARBAGGRAB", "36 29"),
-        ("BBBAAAOOOGGGRRR", "BBBBBAAAAGGGOOR", "50 42"),
-        ("RRRRRRBBBBGGGGGGAAAO", "AAAAAAOOOOOORRRBBBBB", "57 54"),
-        ("BABAGORBABAGORBABAGORBABAGOR", "GORBAGORBAGORBAGORBAGORBAGORBA", "84 84"),
-        ("RRRGGGGBBBBAAOOOBBBAAARRBB", "BBBBAAAAOOOOBBBGGGRRRGOAGOAGO", "90 85"),
+    inputs = [
+        ("BRAG", "BOB"),
+        ("AABBOOGG", "BAROBA"),
+        ("GBORABORBA", "BAAAAOORGGGB"),
+        ("OORRRGRBBRRAAABB", "AAAAGRRRRGRRRBBOO"),
+        ("BARROGGBBGO", "BBAAAARRRGGGOOOO"),
+        ("AAAABBBOOGGGRRR", "RRBBOOOGGGAAAA"),
+        ("AROBG", "BRAGGROG"),
+        ("BOBBRAGROB", "BARBAGGRAB"),
+        ("BBBAAAOOOGGGRRR", "BBBBBAAAAGGGOOR"),
+        ("RRRRRRBBBBGGGGGGAAAO", "AAAAAAOOOOOORRRBBBBB"),
+        ("BABAGORBABAGORBABAGORBABAGOR", "GORBAGORBAGORBAGORBAGORBAGORBA"),
+        ("RRRGGGGBBBBAAOOOBBBAAARRBB", "BBBBAAAAOOOOBBBGGGRRRGOAGOAGO"),
     ]
 
-    for i, (tosses1, tosses2, expected) in enumerate(test_cases, start=1):
+    expected_outputs = [
+        "15 11",
+        "26 18",
+        "32 31",
+        "42 35",
+        "40 36",
+        "40 36",
+        "21 14",
+        "36 29",
+        "50 42",
+        "57 54",
+        "84 84",
+        "90 85",
+    ]
+
+    for i, ((tosses1, tosses2), expected) in enumerate(
+        zip(inputs, expected_outputs), start=1
+    ):
         actual = score_tosses(tosses1, tosses2)
         if actual == expected:
             print(f"Test Case {i}: Passed!")
