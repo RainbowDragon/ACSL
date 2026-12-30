@@ -113,7 +113,18 @@ public class StringDifferencesSenior {
             }
         };
 
-        int[] expectedOutputs = {10, 19, 26, 18, 11, 14, 50, 20, 9, 31};
+        int[] expectedOutputs = {
+            10,
+            19,
+            26,
+            18,
+            11,
+            14,
+            50,
+            20,
+            9,
+            31
+        };
 
         for (int i = 0; i < inputs.length; i++) {
             int actual = differenceFactor(inputs[i][0], inputs[i][1]);

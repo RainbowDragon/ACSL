@@ -87,7 +87,16 @@ public class StringDifferencesJunior {
         };
 
         String[] expectedOutputs = {
-            "R", "C", "VN", "SBGRPHCL", "RMY", "DLDD", "LPP", "CCC", "SCSBYCLNY", "NTNLCDGM"
+            "R",
+            "C",
+            "VN",
+            "SBGRPHCL",
+            "RMY",
+            "DLDD",
+            "LPP",
+            "CCC",
+            "SCSBYCLNY",
+            "NTNLCDGM"
         };
 
         for (int i = 0; i < inputs.length; i++) {

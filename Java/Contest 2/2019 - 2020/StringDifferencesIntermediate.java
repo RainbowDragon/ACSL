@@ -67,7 +67,18 @@ public class StringDifferencesIntermediate {
             {"ABCDEFGHIJK", "ABDCEFGKILKJMN"}
         };
 
-        int[] expectedOutputs = {-35, -5, -4, -86, -52, 23, 27, 11, 68, -9};
+        int[] expectedOutputs = {
+            -35,
+            -5,
+            -4,
+            -86,
+            -52,
+            23,
+            27,
+            11,
+            68,
+            -9
+        };
 
         for (int i = 0; i < inputs.length; i++) {
             int actual = samenessFactor(inputs[i][0], inputs[i][1]);
