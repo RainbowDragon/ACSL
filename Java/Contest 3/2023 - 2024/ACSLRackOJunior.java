@@ -122,7 +122,18 @@ public class ACSLRackOJunior {
             {"10", "75", "70 65 60 55 50 45 40 35 30 10", "44 8 15 46 23 72 3 68 53 37 75 39"}
         };
 
-        int[] expectedOutputs = {326, 772, 421, 775, 0, 713, 0, 285, 499, 411};
+        int[] expectedOutputs = {
+            326,
+            772,
+            421,
+            775,
+            0,
+            713,
+            0,
+            285,
+            499,
+            411
+        };
 
         for (int i = 0; i < inputs.length; i++) {
             int actual = playRackO(
