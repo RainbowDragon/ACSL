@@ -31,35 +31,46 @@ long long transform_number(long long num, int pos, int delta) {
 }
 
 int main() {
-    struct TestCase {
+    struct Input {
         long long num;
         int pos;
         int delta;
-        long long expected;
     };
 
-    constexpr std::array<TestCase, 10> test_cases = {{
-        {124987LL, 2, 3, 124950LL},
-        {540670LL, 3, 9, 540300LL},
-        {7145042LL, 2, 8, 7145020LL},
-        {124987LL, 2, 523, 124950LL},
-        {4386709LL, 1, 2, 4386707LL},
-        {4318762LL, 4, 3, 4315000LL},
-        {72431685LL, 1, 7, 72431682LL},
-        {123456789LL, 7, 8, 121000000LL},
-        {9876543210LL, 10, 25, 1000000000LL},
-        {314159265358LL, 8, 428, 314140000000LL},
+    constexpr std::array<Input, 10> inputs = {{
+        {124987LL, 2, 3},
+        {540670LL, 3, 9},
+        {7145042LL, 2, 8},
+        {124987LL, 2, 523},
+        {4386709LL, 1, 2},
+        {4318762LL, 4, 3},
+        {72431685LL, 1, 7},
+        {123456789LL, 7, 8},
+        {9876543210LL, 10, 25},
+        {314159265358LL, 8, 428},
     }};
 
-    for (std::size_t i = 0; i < test_cases.size(); ++i) {
-        const auto& tc = test_cases[i];
-        long long result = transform_number(tc.num, tc.pos, tc.delta);
+    constexpr std::array<long long, 10> expected_outputs = {
+        124950LL,
+        540300LL,
+        7145020LL,
+        124950LL,
+        4386707LL,
+        4315000LL,
+        72431682LL,
+        121000000LL,
+        1000000000LL,
+        314140000000LL,
+    };
 
-        if (result == tc.expected) {
+    for (std::size_t i = 0; i < inputs.size(); ++i) {
+        long long actual = transform_number(inputs[i].num, inputs[i].pos, inputs[i].delta);
+
+        if (actual == expected_outputs[i]) {
             std::cout << "Test Case " << (i + 1) << ": Passed!\n";
         } else {
             std::cout << "Test Case " << (i + 1) << ": Failed! "
-                      << "Expected " << tc.expected << ", got " << result << '\n';
+                      << "Expected " << expected_outputs[i] << ", got " << actual << '\n';
         }
     }
 

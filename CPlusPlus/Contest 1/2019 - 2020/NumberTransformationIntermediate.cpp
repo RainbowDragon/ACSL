@@ -7,6 +7,14 @@
 #include <cstdlib>
 #include <iostream>
 
+/*
+ * Complete the 'transform_number' function below.
+ *
+ * The function is expected to return a LONG_INTEGER.
+ * The function accepts following parameters:
+ *  1. LONG_INTEGER num
+ *  2. INTEGER pos
+ */
 long long transform_number(long long num, int pos) {
     long long place = 1;
     for (int i = 1; i < pos; ++i) {
@@ -36,34 +44,45 @@ long long transform_number(long long num, int pos) {
 }
 
 int main() {
-    struct TestCase {
+    struct Input {
         long long num;
         int pos;
-        long long expected;
     };
 
-    constexpr std::array<TestCase, 10> test_cases = {{
-        {296351LL, 5, 193648LL},
-        {762184LL, 3, 873173LL},
-        {45873216LL, 7, 95322341LL},
-        {19750418LL, 6, 86727361LL},
-        {386257914LL, 5, 831752441LL},
-        {4318672LL, 4, 2198216LL},
-        {35197545LL, 1, 80642095LL},
-        {975318642LL, 9, 924681357LL},
-        {9876543210LL, 5, 3210941234LL},
-        {314159265358LL, 10, 754315221114LL},
+    constexpr std::array<Input, 10> inputs = {{
+        {296351LL, 5},
+        {762184LL, 3},
+        {45873216LL, 7},
+        {19750418LL, 6},
+        {386257914LL, 5},
+        {4318672LL, 4},
+        {35197545LL, 1},
+        {975318642LL, 9},
+        {9876543210LL, 5},
+        {314159265358LL, 10},
     }};
 
-    for (std::size_t i = 0; i < test_cases.size(); ++i) {
-        const auto& tc = test_cases[i];
-        long long result = transform_number(tc.num, tc.pos);
+    constexpr std::array<long long, 10> expected_outputs = {
+        193648LL,
+        873173LL,
+        95322341LL,
+        86727361LL,
+        831752441LL,
+        2198216LL,
+        80642095LL,
+        924681357LL,
+        3210941234LL,
+        754315221114LL,
+    };
 
-        if (result == tc.expected) {
+    for (std::size_t i = 0; i < inputs.size(); ++i) {
+        long long actual = transform_number(inputs[i].num, inputs[i].pos);
+
+        if (actual == expected_outputs[i]) {
             std::cout << "Test Case " << (i + 1) << ": Passed!\n";
         } else {
             std::cout << "Test Case " << (i + 1) << ": Failed! "
-                      << "Expected " << tc.expected << ", got " << result << '\n';
+                      << "Expected " << expected_outputs[i] << ", got " << actual << '\n';
         }
     }
 

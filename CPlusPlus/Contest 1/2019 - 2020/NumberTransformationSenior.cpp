@@ -56,34 +56,45 @@ std::string transform_number(long long num, int pos) {
 }
 
 int main() {
-    struct TestCase {
+    struct Input {
         long long num;
         int pos;
-        std::string expected;
     };
 
-    const std::array<TestCase, 10> test_cases = {{
-        {102438LL, 3, "546414"},
-        {4329LL, 1, "1312113"},
-        {6710LL, 2, "7841"},
-        {16807LL, 1, "8131571"},
-        {60098065452LL, 7, "1488173823436"},
-        {43287LL, 3, "65365"},
-        {72431685LL, 1, "12798611133"},
-        {246897531573LL, 12, "424675311351"},
-        {96783LL, 5, "23216"},
-        {16058314729LL, 3, "8137121510811152"},
+    constexpr std::array<Input, 10> inputs = {{
+        {102438LL, 3},
+        {4329LL, 1},
+        {6710LL, 2},
+        {16807LL, 1},
+        {60098065452LL, 7},
+        {43287LL, 3},
+        {72431685LL, 1},
+        {246897531573LL, 12},
+        {96783LL, 5},
+        {16058314729LL, 3},
     }};
 
-    for (std::size_t i = 0; i < test_cases.size(); ++i) {
-        const auto& tc = test_cases[i];
-        std::string result = transform_number(tc.num, tc.pos);
+    const std::array<std::string, 10> expected_outputs = {
+        "546414",
+        "1312113",
+        "7841",
+        "8131571",
+        "1488173823436",
+        "65365",
+        "12798611133",
+        "424675311351",
+        "23216",
+        "8137121510811152",
+    };
 
-        if (result == tc.expected) {
+    for (std::size_t i = 0; i < inputs.size(); ++i) {
+        std::string actual = transform_number(inputs[i].num, inputs[i].pos);
+
+        if (actual == expected_outputs[i]) {
             std::cout << "Test Case " << (i + 1) << ": Passed!\n";
         } else {
             std::cout << "Test Case " << (i + 1) << ": Failed! "
-                      << "Expected " << tc.expected << ", got " << result << '\n';
+                      << "Expected " << expected_outputs[i] << ", got " << actual << '\n';
         }
     }
 
