@@ -35,7 +35,7 @@ public class FibonacciClockJunior {
     }
 
     public static void main(String[] args) {
-        char[][] input = {
+        char[][] inputs = {
             {'R', 'W', 'G', 'B', 'G'}, {'W', 'B', 'B', 'G', 'R'},
             {'B', 'G', 'B', 'B', 'R'}, {'W', 'W', 'W', 'B', 'B'},
             {'W', 'R', 'G', 'G', 'G'}, {'G', 'R', 'W', 'B', 'B'},
@@ -43,17 +43,17 @@ public class FibonacciClockJunior {
             {'B', 'W', 'W', 'G', 'R'}, {'W', 'B', 'B', 'B', 'B'}
         };
 
-        String[] output = {
+        String[] expectedOutputs = {
             "04:50", "08:30", "11:35", "08:40", "01:50",
             "09:45", "04:40", "00:00", "06:20", "11:55"
         };
 
-        for (int i = 0; i < input.length; i++) {
-            String result = findTime(input[i][0], input[i][1], input[i][2], input[i][3], input[i][4]);
-            if (output[i].equals(result)) {
+        for (int i = 0; i < inputs.length; i++) {
+            String actual = findTime(inputs[i][0], inputs[i][1], inputs[i][2], inputs[i][3], inputs[i][4]);
+            if (expectedOutputs[i].equals(actual)) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }

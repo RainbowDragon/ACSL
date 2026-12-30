@@ -42,22 +42,22 @@ public class FibonacciClockSenior {
     }
 
     public static void main(String[] args) {
-        String[] input = {
+        String[] inputs = {
             "RWGBG", "RCMGB", "BYYGR", "MRGBW", "YYYYY",
             "WGBGR", "CGRMY", "MMMMC", "CCCYY", "WWWWW"
         };
 
-        String[] output = {
+        String[] expectedOutputs = {
             "01:35:15", "03:20:40", "08:30:05", "02:10:20", "01:00:00",
             "05:20:10", "10:35:20", "07:26:00", "09:00:20", "00:00:00"
         };
 
-        for (int i = 0; i < input.length; i++) {
-            String result = findTime(input[i]);
-            if (output[i].equals(result)) {
+        for (int i = 0; i < inputs.length; i++) {
+            String actual = findTime(inputs[i]);
+            if (expectedOutputs[i].equals(actual)) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }
