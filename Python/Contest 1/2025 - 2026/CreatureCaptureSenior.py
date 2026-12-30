@@ -42,22 +42,39 @@ def find_creature(input1, input2, input3):
 
 
 if __name__ == "__main__":
-    test_cases = [
-        ("4D93 414D", "A566 997A", "F633 EAAD", "(0C,E0)"),
-        ("093C A396", "D675 2A5D", "397E 7354", "(AC,D2)"),
-        ("4C0D 3334", "33BB 4C7A", "EC8E 6D4D", "(7F,41)"),
-        ("16FA AC24", "57FD 6B27", "63B4 5F22", "(C2,D6)"),
-        ("B531 7760", "C8FA 8A69", "F543 B74E", "(3E,91)"),
-        ("EF65 207B", "6F4A 6096", "43C8 8C18", "(CF,E0)"),
-        ("FB2B 055A", "348E C209", "C50D 3178", "(F6,85)"),
-        ("C293 4C25", "F3F5 7D87", "DA02 646C", "(76,6E)"),
-        ("809D 6813", "2A9A 1210", "EED9 D64F", "(18,8A)"),
-        ("DEA5 A601", "37F3 014D", "5935 2171", "(38,A6)"),
-        ("BCD5 3A4F", "3E0B B87B", "3975 BD11", "(F6,86)"),
-        ("DB8B 0D26", "BDDE 112D", "22FF AC4E", "(CE,B1)"),
+    inputs = [
+        ("4D93 414D", "A566 997A", "F633 EAAD"),
+        ("093C A396", "D675 2A5D", "397E 7354"),
+        ("4C0D 3334", "33BB 4C7A", "EC8E 6D4D"),
+        ("16FA AC24", "57FD 6B27", "63B4 5F22"),
+        ("B531 7760", "C8FA 8A69", "F543 B74E"),
+        ("EF65 207B", "6F4A 6096", "43C8 8C18"),
+        ("FB2B 055A", "348E C209", "C50D 3178"),
+        ("C293 4C25", "F3F5 7D87", "DA02 646C"),
+        ("809D 6813", "2A9A 1210", "EED9 D64F"),
+        ("DEA5 A601", "37F3 014D", "5935 2171"),
+        ("BCD5 3A4F", "3E0B B87B", "3975 BD11"),
+        ("DB8B 0D26", "BDDE 112D", "22FF AC4E"),
     ]
 
-    for i, (input1, input2, input3, expected) in enumerate(test_cases, start=1):
+    expected_outputs = [
+        "(0C,E0)",
+        "(AC,D2)",
+        "(7F,41)",
+        "(C2,D6)",
+        "(3E,91)",
+        "(CF,E0)",
+        "(F6,85)",
+        "(76,6E)",
+        "(18,8A)",
+        "(38,A6)",
+        "(F6,86)",
+        "(CE,B1)",
+    ]
+
+    for i, ((input1, input2, input3), expected) in enumerate(
+        zip(inputs, expected_outputs), start=1
+    ):
         actual = find_creature(input1, input2, input3)
         if actual == expected:
             print(f"Test Case {i}: Passed!")

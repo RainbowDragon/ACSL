@@ -32,22 +32,39 @@ def find_creature(guess, distance):
 
 
 if __name__ == "__main__":
-    test_cases = [
-        ("C6", "4", "86 F7"),
-        ("3D", "5", "0B 8D"),
-        ("0F", "3", "0C 3F"),
-        ("88", "6", "28 E8"),
-        ("61", "7", "00 D1"),
-        ("45", "A", "0B E5"),
-        ("65", "3", "35 95"),
-        ("43", "5", "02 93"),
-        ("D7", "8", "57 FD"),
-        ("5B", "7", "09 CB"),
-        ("CA", "9", "3A F4"),
-        ("00", "6", "06 60"),
+    inputs = [
+        ("C6", "4"),
+        ("3D", "5"),
+        ("0F", "3"),
+        ("88", "6"),
+        ("61", "7"),
+        ("45", "A"),
+        ("65", "3"),
+        ("43", "5"),
+        ("D7", "8"),
+        ("5B", "7"),
+        ("CA", "9"),
+        ("00", "6"),
     ]
 
-    for i, (guess, distance, expected) in enumerate(test_cases, start=1):
+    expected_outputs = [
+        "86 F7",
+        "0B 8D",
+        "0C 3F",
+        "28 E8",
+        "00 D1",
+        "0B E5",
+        "35 95",
+        "02 93",
+        "57 FD",
+        "09 CB",
+        "3A F4",
+        "06 60",
+    ]
+
+    for i, ((guess, distance), expected) in enumerate(
+        zip(inputs, expected_outputs), start=1
+    ):
         actual = find_creature(guess, distance)
         if actual == expected:
             print(f"Test Case {i}: Passed!")
