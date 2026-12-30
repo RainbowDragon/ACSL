@@ -83,20 +83,16 @@ int main() {
         171,
     };
 
-    std::size_t passed = 0;
     for (std::size_t i = 0; i < inputs.size(); ++i) {
         int actual = count_unique_values(inputs[i]);
 
         if (expected_outputs[i] == actual) {
-            ++passed;
             std::cout << "Test Case " << (i + 1) << ": Passed!\n";
         } else {
             std::cout << "Test Case " << (i + 1) << ": Failed! "
                       << "Expected " << expected_outputs[i] << ", got " << actual << '\n';
         }
     }
-
-    std::cout << "Summary: " << passed << "/" << inputs.size() << " passed.\n";
 
     return 0;
 }
