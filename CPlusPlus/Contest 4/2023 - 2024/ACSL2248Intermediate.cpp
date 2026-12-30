@@ -1,191 +1,171 @@
 /**
- *      ACSL 2023-2024 - Contest 4 - ACSL 2248 - Intermediate Division
- *
+ * ACSL 2023-2024 - Contest 4 - ACSL 2248 - Intermediate Division
  */
 
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <array>
+#include <cstddef>
+#include <iostream>
+#include <sstream>
+#include <string>
+#include <vector>
 
-using namespace std;
+constexpr std::size_t kRowCount = 8;
+constexpr std::size_t kColCount = 5;
+constexpr std::array<int, 5> kDr = {0, 0, 1, 1, 1};
+constexpr std::array<int, 5> kDc = {-1, 1, -1, 0, 1};
 
-int rowCount = 8;
-int colCount = 5;
-int dr[5] = {0, 0, 1, 1, 1};
-int dc[5] = {-1, 1, -1, 0, 1};
+using Board = std::vector<std::vector<int>>;
 
-int getLastValue(int sum) 
-{
-    int lastValue = 2;
-    while (lastValue < sum)
-    {
-        lastValue *= 2;
+int get_last_value(int sum) {
+    int last_value = 2;
+    while (last_value < sum) {
+        last_value *= 2;
     }
-
-    return lastValue;
+    return last_value;
 }
 
-void replenishBoard(vector<vector<int>> & board, int minValue)
-{
-    for (int i = 0; i < rowCount; i++)
-        for (int j = 0; j < colCount; j++)
-        {
-            if (board[i][j] < minValue) 
-            {
+void replenish_board(Board& board, int min_value) {
+    for (std::size_t i = 0; i < kRowCount; ++i) {
+        for (std::size_t j = 0; j < kColCount; ++j) {
+            if (board[i][j] < min_value) {
                 board[i][j] = 0;
             }
         }
+    }
 }
 
-void shiftBoard(vector<vector<int>> & board) 
-{
-    for (int j = 0; j < colCount; j++)
-    {
-        vector<int> temp(rowCount, 0);
-        int index = rowCount - 1;
-        for (int i = rowCount - 1; i >= 0; i--)
-        {
-            if (board[i][j] > 0) 
-            {
-                temp[index] = board[i][j];
-                index--;
+void shift_board(Board& board) {
+    for (std::size_t j = 0; j < kColCount; ++j) {
+        std::vector<int> temp(kRowCount, 0);
+        std::size_t index = kRowCount - 1;
+        for (std::size_t i = kRowCount; i > 0; --i) {
+            const std::size_t row = i - 1;
+            if (board[row][j] > 0) {
+                temp[index] = board[row][j];
+                if (index > 0) {
+                    --index;
+                }
             }
         }
-
-        for (int i = 0; i < rowCount; i++)
-        {
+        for (std::size_t i = 0; i < kRowCount; ++i) {
             board[i][j] = temp[i];
         }
     }
 }
 
-void fillBoard(vector<vector<int>> & board, int maxValue, int minValue) 
-{
-    int value = maxValue;
-    for (int i = 0; i < rowCount; i++)
-        for (int j = 0; j < colCount; j++)
-        {
-            if (board[i][j] == 0) 
-            {
+void fill_board(Board& board, int max_value, int min_value) {
+    int value = max_value;
+    for (std::size_t i = 0; i < kRowCount; ++i) {
+        for (std::size_t j = 0; j < kColCount; ++j) {
+            if (board[i][j] == 0) {
                 board[i][j] = value;
-                if (value > minValue) 
-                {
-                    value /= 2;
-                }
-                else 
-                {
-                    value = maxValue;
-                }
+                value = (value > min_value) ? (value / 2) : max_value;
             }
         }
+    }
 }
 
-string getBoardAsString(vector<vector<int>> & board) 
-{
-    string result = "";
-    for (int i = 0; i < rowCount; i++)
-        for (int j = 0; j < colCount; j++)
-        {
-            if (i > 0 || j > 0) 
-            {
-                result += " ";
+std::string get_board_as_string(const Board& board) {
+    std::string result;
+    result.reserve(kRowCount * kColCount * 5);
+    for (std::size_t i = 0; i < kRowCount; ++i) {
+        for (std::size_t j = 0; j < kColCount; ++j) {
+            if (i > 0 || j > 0) {
+                result.push_back(' ');
             }
-            result += to_string(board[i][j]);
+            result += std::to_string(board[i][j]);
         }
-
+    }
     return result;
 }
 
 /*
- * Complete the 'play2248' function below.
+ * Complete the 'play_2248' function below.
  *
  * The function is expected to return a STRING.
  * The function accepts STRING boardValues as parameter.
  */
-string play2248(string boardValues)
-{
-    vector<vector<int>> board(rowCount, vector<int>(colCount, 0));
-    istringstream iss(boardValues);
-    int maxValue = 0;
-    for (int i = 0; i < rowCount; i++)
-        for (int j = 0; j < colCount; j++)
-        {
+std::string play_2248(const std::string& boardValues) {
+    Board board(kRowCount, std::vector<int>(kColCount, 0));
+    std::istringstream iss(boardValues);
+    int max_value = 0;
+    for (std::size_t i = 0; i < kRowCount; ++i) {
+        for (std::size_t j = 0; j < kColCount; ++j) {
             iss >> board[i][j];
-            maxValue = max(maxValue, board[i][j]);
-        }
-    
-    int sum = 0;
-    int row = 0;
-    int col = 0;
-    bool found = false;
-    int lastValue = 0;
-    for (int i = 0; i < rowCount; i++)
-    {
-        for (int j = 0; j < colCount; j++)
-        {
-            for (int k = 1; k < 5; k++)
-            {
-                row = i + dr[k];
-                col = j + dc[k];
-                if (0 <= row && row < rowCount && 0 <= col && col < colCount && board[i][j] == board[row][col]) 
-                {
-                    found = true;
-                    lastValue = board[i][j];
-                    sum += lastValue * 2;
-                    board[i][j] = board[row][col] = 0;
-                    break;
-                }
-            }
-            if (found)
-            {
-                break;
-            }
-        }
-        if (found)
-        {
-            break;
+            max_value = std::max(max_value, board[i][j]);
         }
     }
 
-    bool isDone = false;
-    while (!isDone) 
-    {
-        isDone = true;
-        for (int k = 0; k < 5; k++)
-        {
-            int nextRow = row + dr[k];
-            int nextCol = col + dc[k];
-            if (0 <= nextRow && nextRow < rowCount && 0 <= nextCol && nextCol < colCount) 
-            {
-                if (board[nextRow][nextCol] == lastValue || board[nextRow][nextCol] == (lastValue * 2)) 
-                {
-                    isDone = false;
-                    lastValue = board[nextRow][nextCol];
-                    sum += lastValue;
-                    row = nextRow;
-                    col = nextCol;
-                    board[nextRow][nextCol] = 0;
+    int sum = 0;
+    bool found = false;
+    int last_value = 0;
+    std::size_t hit_row = 0;
+    std::size_t hit_col = 0;
+
+    for (std::size_t i = 0; i < kRowCount && !found; ++i) {
+        for (std::size_t j = 0; j < kColCount && !found; ++j) {
+            for (std::size_t k = 1; k < kDr.size(); ++k) {
+                const int nr = static_cast<int>(i) + kDr[k];
+                const int nc = static_cast<int>(j) + kDc[k];
+                if (nr >= 0 && nr < static_cast<int>(kRowCount) &&
+                    nc >= 0 && nc < static_cast<int>(kColCount)) {
+                    const std::size_t r = static_cast<std::size_t>(nr);
+                    const std::size_t c = static_cast<std::size_t>(nc);
+                    if (board[i][j] == board[r][c]) {
+                        found = true;
+                        last_value = board[i][j];
+                        sum += last_value * 2;
+                        board[i][j] = 0;
+                        board[r][c] = 0;
+                        hit_row = r;
+                        hit_col = c;
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
+    std::size_t row = hit_row;
+    std::size_t col = hit_col;
+    bool is_done = false;
+    while (!is_done) {
+        is_done = true;
+        for (std::size_t k = 0; k < kDr.size(); ++k) {
+            const int nr = static_cast<int>(row) + kDr[k];
+            const int nc = static_cast<int>(col) + kDc[k];
+            if (nr >= 0 && nr < static_cast<int>(kRowCount) &&
+                nc >= 0 && nc < static_cast<int>(kColCount)) {
+                const std::size_t next_row = static_cast<std::size_t>(nr);
+                const std::size_t next_col = static_cast<std::size_t>(nc);
+                const int candidate = board[next_row][next_col];
+                if (candidate == last_value || candidate == (last_value * 2)) {
+                    is_done = false;
+                    last_value = candidate;
+                    sum += last_value;
+                    row = next_row;
+                    col = next_col;
+                    board[next_row][next_col] = 0;
                     break;
                 }
             }
         }
-    }    
-    
-    board[row][col] = getLastValue(sum);
+    }
 
-    maxValue = max(maxValue, board[row][col]);
-    int minValue = maxValue / 128;
-    replenishBoard(board, minValue);
+    board[row][col] = get_last_value(sum);
 
-    shiftBoard(board);
+    max_value = std::max(max_value, board[row][col]);
+    const int min_value = max_value / 128;
+    replenish_board(board, min_value);
+    shift_board(board);
+    fill_board(board, max_value, min_value);
 
-    fillBoard(board, maxValue, minValue);
-    
-    return getBoardAsString(board);
+    return get_board_as_string(board);
 }
 
-int main()
-{
-    string input[10] = 
-    {
+int main() {
+    const std::array<std::string, 10> inputs = {
         "8 128 4 128 32 16 16 4 256 16 32 4 16 64 4 8 64 64 256 8 16 2 2 256 4 32 128 2 64 8 256 32 128 16 2 8 64 64 128 32",
         "256 128 64 128 32 32 16 8 256 16 4 2 16 64 4 4 128 32 256 8 16 16 64 256 4 32 64 2 64 8 256 2 128 16 2 8 128 256 4 32",
         "256 16 256 2 32 2 32 2 16 8 32 2 256 64 16 4 2 128 2 32 8 8 32 256 2 2 4 8 32 128 2 16 32 64 256 4 2 128 4 8",
@@ -195,11 +175,10 @@ int main()
         "2 4 256 128 4 256 32 8 64 64 64 128 16 256 64 64 4 4 64 64 64 4 8 64 2 32 4 2 128 256 16 64 64 2 8 256 32 32 32 2",
         "256 8 4 16 128 64 4 32 256 256 8 32 8 4 2 64 8 8 2 8 64 16 64 16 128 4 4 4 32 64 64 2 8 8 32 128 128 128 64 4",
         "256 16 256 2 32 2 32 2 16 8 32 2 256 64 16 4 2 128 2 32 8 8 32 256 2 2 4 8 32 128 16 16 32 64 256 4 16 128 4 8",
-        "2 64 32 32 8 32 32 128 256 32 64 128 64 32 32 64 128 16 8 64 8 4 256 64 64 64 256 64 64 4 8 128 64 32 256 256 256 128 64 8"
+        "2 64 32 32 8 32 32 128 256 32 64 128 64 32 32 64 128 16 8 64 8 4 256 64 64 64 256 64 64 4 8 128 64 32 256 256 256 128 64 8",
     };
 
-    string output[10] = 
-    {
+    const std::array<std::string, 10> expected_outputs = {
         "512 256 128 128 64 32 16 8 256 32 4 512 256 64 16 8 128 64 256 4 16 128 32 256 8 32 16 16 64 4 256 64 64 16 8 8 128 128 512 32",
         "1024 512 256 128 64 32 16 8 128 1024 256 512 256 256 128 32 64 32 64 32 16 16 8 256 16 32 128 64 256 8 256 128 8 64 8 8 16 1024 16 32",
         "512 256 128 64 32 16 8 4 512 32 256 128 64 32 8 16 8 256 16 16 4 512 256 64 32 256 16 128 256 128 32 32 32 32 256 4 4 512 4 8",
@@ -209,22 +188,17 @@ int main()
         "1024 512 256 128 64 256 32 16 8 1024 64 512 256 256 128 64 64 8 32 16 64 32 16 8 1024 32 128 8 128 512 16 64 64 256 1024 256 32 32 32 8",
         "256 128 64 16 128 256 32 16 256 256 64 8 32 4 2 64 32 8 2 8 64 64 64 16 128 4 4 4 32 64 64 2 8 8 32 128 128 128 64 4",
         "256 128 64 32 32 16 8 4 16 8 2 256 256 64 16 256 16 256 2 32 2 32 128 256 2 32 2 32 32 128 2 4 32 64 256 4 128 128 4 8",
-        "1024 512 256 128 64 32 32 16 8 1024 64 512 256 256 8 64 64 128 8 32 8 32 16 64 64 64 1024 64 64 64 8 128 64 32 256 256 256 128 64 8"
+        "1024 512 256 128 64 32 32 16 8 1024 64 512 256 256 8 64 64 128 8 32 8 32 16 64 64 64 1024 64 64 64 8 128 64 32 256 256 256 128 64 8",
     };
 
-    for (int i = 0; i < 10; i++)
-    {
-        string result = play2248(input[i]);
+    for (std::size_t i = 0; i < inputs.size(); ++i) {
+        const std::string actual = play_2248(inputs[i]);
 
-        if (output[i].compare(result) == 0) 
-        {
-            cout << "Test Case " << i << ": Passed!" << endl;
-        }
-        else 
-        {
-            cout << "Test Case " << i << ": Failed!" << endl;
-            cout << "Expected output: " << output[i] << endl;
-            cout << "Your output: " << result << endl;
+        if (expected_outputs[i] == actual) {
+            std::cout << "Test Case " << (i + 1) << ": Passed!\n";
+        } else {
+            std::cout << "Test Case " << (i + 1) << ": Failed! "
+                      << "Expected " << expected_outputs[i] << ", got " << actual << '\n';
         }
     }
 
