@@ -68,8 +68,18 @@ public class CreatureCaptureSenior {
         };
 
         String[] expectedOutputs = {
-            "(0C,E0)", "(AC,D2)", "(7F,41)", "(C2,D6)", "(3E,91)", "(CF,E0)",
-            "(F6,85)", "(76,6E)", "(18,8A)", "(38,A6)", "(F6,86)", "(CE,B1)"
+            "(0C,E0)",
+            "(AC,D2)",
+            "(7F,41)",
+            "(C2,D6)",
+            "(3E,91)",
+            "(CF,E0)",
+            "(F6,85)",
+            "(76,6E)",
+            "(18,8A)",
+            "(38,A6)",
+            "(F6,86)",
+            "(CE,B1)"
         };
 
         for (int i = 0; i < inputs.length; i++) {
