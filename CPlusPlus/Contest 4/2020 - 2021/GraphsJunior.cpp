@@ -7,6 +7,7 @@
 #include <iostream>
 #include <sstream>
 #include <string>
+#include <utility>
 
 /*
  * Complete the 'find_characteristic' function below.
@@ -82,34 +83,40 @@ int find_characteristic(int choice, const std::string& edges) {
 }
 
 int main() {
-    struct TestCase {
-        int choice;
-        std::string edges;
-        int expected;
-    };
-
-    const std::array<TestCase, 10> test_cases = {{
-        {2, "12 13 23 31 34 41", 25},
-        {1, "12 23 34 11 21 32 45 53 95 43 99 29 91", 5},
-        {3, "12 23 34 41 31 52 45 61 14 21 33 55 13 54 32 56 36", 49},
-        {1, "12 11 33 34 43 55 52 41 31 25 88 79 98 45 13 42 87 35 51 21 14 78", 10},
-        {2, "12 11 33 34 43 55 52 41 31 25 88 79 98 45 13 42 87 35 51 21 14 78", 50},
-        {1, "12 31 41 42 43 45 51 63 64 56 16", 0},
-        {2, "12 13 22 23 24 34 42 98 71 87 17 96 67", 42},
-        {3, "12 14 21 24 25 32 41 43 59 65 91 87 76 95", 24},
-        {2, "11 12 14 15 23 25 31 43 45 51 52 68 79 87 89", 52},
-        {3, "55 77 45 54", 6},
+    const std::array<std::pair<int, std::string>, 10> inputs = {{
+        {2, "12 13 23 31 34 41"},
+        {1, "12 23 34 11 21 32 45 53 95 43 99 29 91"},
+        {3, "12 23 34 41 31 52 45 61 14 21 33 55 13 54 32 56 36"},
+        {1, "12 11 33 34 43 55 52 41 31 25 88 79 98 45 13 42 87 35 51 21 14 78"},
+        {2, "12 11 33 34 43 55 52 41 31 25 88 79 98 45 13 42 87 35 51 21 14 78"},
+        {1, "12 31 41 42 43 45 51 63 64 56 16"},
+        {2, "12 13 22 23 24 34 42 98 71 87 17 96 67"},
+        {3, "12 14 21 24 25 32 41 43 59 65 91 87 76 95"},
+        {2, "11 12 14 15 23 25 31 43 45 51 52 68 79 87 89"},
+        {3, "55 77 45 54"},
     }};
 
-    for (std::size_t i = 0; i < test_cases.size(); ++i) {
-        const auto& tc = test_cases[i];
-        int result = find_characteristic(tc.choice, tc.edges);
+    const std::array<int, 10> expected_outputs = {
+        25,
+        5,
+        49,
+        10,
+        50,
+        0,
+        42,
+        24,
+        52,
+        6,
+    };
 
-        if (result == tc.expected) {
+    for (std::size_t i = 0; i < inputs.size(); ++i) {
+        const int actual = find_characteristic(inputs[i].first, inputs[i].second);
+
+        if (expected_outputs[i] == actual) {
             std::cout << "Test Case " << (i + 1) << ": Passed!\n";
         } else {
             std::cout << "Test Case " << (i + 1) << ": Failed! "
-                      << "Expected " << tc.expected << ", got " << result << '\n';
+                      << "Expected " << expected_outputs[i] << ", got " << actual << '\n';
         }
     }
 
