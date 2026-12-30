@@ -1,9 +1,9 @@
-import java.util.ArrayList;
-import java.util.List;
-
 /**
  * ACSL 2023-2024 - Contest 2 - ACSL Book - Intermediate Division
  */
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class ACSLBookIntermediate {
 
@@ -44,7 +44,7 @@ public class ACSLBookIntermediate {
     }
 
     public static void main(String[] args) {
-        String[][] input = {
+        String[][] inputs = {
             {
                 "ACSL, or the American Computer Science League, is an international computer science competition among more than 300 schools.  "
                     + "Originally founded in 1978 as the Rhode Island Computer Science League, it then became the New England Computer Science League.  "
@@ -121,7 +121,7 @@ public class ACSLBookIntermediate {
             }
         };
 
-        String[] output = {
+        String[] expectedOutputs = {
             "python 3",
             "Boolean is always True",
             "Java is the language of AP CS",
@@ -134,12 +134,12 @@ public class ACSLBookIntermediate {
             "Try 8x squared is 170"
         };
 
-        for (int i = 0; i < input.length; i++) {
-            String result = decodeMessage(input[i][0], input[i][1]);
-            if (output[i].equals(result)) {
+        for (int i = 0; i < inputs.length; i++) {
+            String actual = decodeMessage(inputs[i][0], inputs[i][1]);
+            if (expectedOutputs[i].equals(actual)) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }

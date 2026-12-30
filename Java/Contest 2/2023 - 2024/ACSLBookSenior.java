@@ -1,9 +1,9 @@
-import java.util.ArrayList;
-import java.util.List;
-
 /**
  * ACSL 2023-2024 - Contest 2 - ACSL Book - Senior Division
  */
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class ACSLBookSenior {
 
@@ -80,7 +80,7 @@ public class ACSLBookSenior {
     }
 
     public static void main(String[] args) {
-        String[][] input = {
+        String[][] inputs = {
             {
                 "ACSL, or the American Computer Science League, is an international computer science competition among more than 300 schools.  "
                     + "Originally founded in 1978 as the Rhode Island Computer Science League, it then became the New England Computer Science League.",
@@ -153,7 +153,7 @@ public class ACSLBookSenior {
             }
         };
 
-        String[] output = {
+        String[] expectedOutputs = {
             "1.1.1 1.5.3 1.5.7 1.10.5 1.10.9 1.12.6 1.16.3 1.13.11_2.18.1 1.18.5 1.14.2 1.13.4 2.11.5 2.18.6 2.6.3 2.9.8_2.19.1 2.10.2 2.1.3 2.11.2 1.16.4 2.14.3 2.14.2_2.11.1 2.15.3 2.17.5 2.20.4 2.18.5 2.19.7_(1.1.1 2.9.1 2.19.1 2.20.1)_1.13.9 1.18.7_2.2.1 2.2.3 2.19.5!",
             "2.1.2 1.3.1 1.4.2 2.7.7 1.12.5 2.5.1 2.3.1_3.5.1 1.10.4_1.15.9 3.2.4 3.4.1 2.5.1 1.13.2 1.15.6_1.1.1 3.4.2 3.2.3 2.6.2!",
             "1.5.1 1.2.6 4.3.2 1.3.6_2.1.8 2.2.2_3.2.2 4.1.2 3.4.7_3.10.5 2.4.2 3.13.3 4.5.7 3.13.5 3.6.2 3.6.7 4.5.8_5.2.1 3.3.1_1.12.6 1.6.1_1.9.1 1.14.1!_5.1.1 5.1.5 4.1.3 4.3.4 4.1.5_3.8.1 3.2.1_3.1.4 3.12.4 3.2.6 3.4.3_4.5.5 3.8.2 5.2.3 5.3.1?",
@@ -166,12 +166,12 @@ public class ACSLBookSenior {
             "1.1.1 2.10.2 1.10.2_2.11.1 2.6.1 2.16.1 2.2.4 3.12.6_3.10.2 4.6.1_4.9.1^3.13.1+3.6.1=2.5.1_4.11.1 3.20.1 4.2.3_+3.15.1 5.12.3_5.12.1 3.27.1 1.11.6_-3.15.1 3.22.3,_3.13.1_3.23.6 5.8.3 4.10.1 3.8.9 3.26.5 5.1.2 4.13.1 3.20.1 5.8.10_3.23.8 3.12.5 3.27.3 3.12.1 4.5.3 3.26.8 5.7.2."
         };
 
-        for (int i = 0; i < input.length; i++) {
-            String result = encodeMessage(input[i][0], input[i][1]);
-            if (output[i].equals(result)) {
+        for (int i = 0; i < inputs.length; i++) {
+            String actual = encodeMessage(inputs[i][0], inputs[i][1]);
+            if (expectedOutputs[i].equals(actual)) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }
