@@ -48,29 +48,27 @@ public class ACSLTilesJunior {
     }
 
     public static void main(String[] args) {
-        int[] originalRows = {5923, 8423, 1253, 2694, 6479, 3972, 9146, 7918, 9758, 7169};
-
-        String[] tilesList = {
-            "56 85 27 73 14 34 62",
-            "74 92 57 93 26 87 14 63 82 54 12",
-            "51 81 35 84 95 26 59 13 71 35 46 28",
-            "69 76 41 89 16 78 64 36 12 95 52",
-            "58 73 92 54 75 35 78 25 81 24 16 95 36 82 14 27 43 13 51",
-            "18 17 65 61 37 51 57 38 72 92 54 59 43 41 31 28",
-            "95 74 51 19 75 26 32 39 35 31 25 73",
-            "63 18 56 98 48 52 26 92 83 13 17 58 91 67 58",
-            "52 14 51 27 77 62 76 82 96 56 46 49 87",
-            "71 56 15 65 98 71 89 71 11 55 77 17 66 51"
+        String[][] inputs = {
+            {"5923", "56 85 27 73 14 34 62"},
+            {"8423", "74 92 57 93 26 87 14 63 82 54 12"},
+            {"1253", "51 81 35 84 95 26 59 13 71 35 46 28"},
+            {"2694", "69 76 41 89 16 78 64 36 12 95 52"},
+            {"6479", "58 73 92 54 75 35 78 25 81 24 16 95 36 82 14 27 43 13 51"},
+            {"3972", "18 17 65 61 37 51 57 38 72 92 54 59 43 41 31 28"},
+            {"9146", "95 74 51 19 75 26 32 39 35 31 25 73"},
+            {"7918", "63 18 56 98 48 52 26 92 83 13 17 58 91 67 58"},
+            {"9758", "52 14 51 27 77 62 76 82 96 56 46 49 87"},
+            {"7169", "71 56 15 65 98 71 89 71 11 55 77 17 66 51"}
         };
 
-        int[] output = {18, 26, 31, 22, 45, 56, 0, 59, 48, 14};
+        int[] expectedOutputs = {18, 26, 31, 22, 45, 56, 0, 59, 48, 14};
 
-        for (int i = 0; i < originalRows.length; i++) {
-            int result = findDiscardSum(originalRows[i], tilesList[i]);
-            if (output[i] == result) {
+        for (int i = 0; i < inputs.length; i++) {
+            int actual = findDiscardSum(Integer.parseInt(inputs[i][0]), inputs[i][1]);
+            if (actual == expectedOutputs[i]) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %d, got %d%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %d, got %d%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }
