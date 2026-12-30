@@ -71,22 +71,39 @@ def verify_plate(plate, day):
 
 
 if __name__ == "__main__":
-    test_cases = [
-        ("F.112358", "Thursday", "fortunate"),
-        ("C.ARLEN", "Friday", "invalid"),
-        ("A.M1437", "Saturday", "restricted"),
-        ("D.RRC888", "Sunday", "lucky"),
-        ("P.062825", "Monday", "green"),
-        ("Z.47786", "Tuesday", "blue"),
-        ("X.44997", "Saturday", "lucky"),
-        ("P.31415", "Thursday", "restricted"),
-        ("E.F2171", "Friday", "blue"),
-        ("KELVINO", "Saturday", "invalid"),
-        ("P.543210", "Sunday", "fortunate"),
-        ("J.CABNYC", "Monday", "fortunate"),
+    inputs = [
+        ("F.112358", "Thursday"),
+        ("C.ARLEN", "Friday"),
+        ("A.M1437", "Saturday"),
+        ("D.RRC888", "Sunday"),
+        ("P.062825", "Monday"),
+        ("Z.47786", "Tuesday"),
+        ("X.44997", "Saturday"),
+        ("P.31415", "Thursday"),
+        ("E.F2171", "Friday"),
+        ("KELVINO", "Saturday"),
+        ("P.543210", "Sunday"),
+        ("J.CABNYC", "Monday"),
     ]
 
-    for i, (plate, day, expected) in enumerate(test_cases, start=1):
+    expected_outputs = [
+        "fortunate",
+        "invalid",
+        "restricted",
+        "lucky",
+        "green",
+        "blue",
+        "lucky",
+        "restricted",
+        "blue",
+        "invalid",
+        "fortunate",
+        "fortunate",
+    ]
+
+    for i, ((plate, day), expected) in enumerate(
+        zip(inputs, expected_outputs), start=1
+    ):
         actual = verify_plate(plate, day)
         if actual == expected:
             print(f"Test Case {i}: Passed!")

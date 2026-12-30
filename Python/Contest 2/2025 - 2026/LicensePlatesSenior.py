@@ -68,22 +68,39 @@ def classify_plate(plate):
 
 
 if __name__ == "__main__":
-    test_cases = [
-        ("FIB1123", "BOR"),
-        ("NPR9876", "DE"),
-        ("DEF5470", "BHIO"),
-        ("CAR2552", "OPR"),
-        ("BOB1236", "OPRS"),
-        ("HAP0037", "R"),
-        ("FAB3278", "BH"),
-        ("ALC4335", "BOR"),
-        ("FGH1263", "BIOS"),
-        ("POP0615", "EPRS"),
-        ("ABE4321", "BDHO"),
-        ("VUT3456", "EO"),
+    inputs = [
+        "FIB1123",
+        "NPR9876",
+        "DEF5470",
+        "CAR2552",
+        "BOB1236",
+        "HAP0037",
+        "FAB3278",
+        "ALC4335",
+        "FGH1263",
+        "POP0615",
+        "ABE4321",
+        "VUT3456",
     ]
 
-    for i, (plate, expected) in enumerate(test_cases, start=1):
+    expected_outputs = [
+        "BOR",
+        "DE",
+        "BHIO",
+        "OPR",
+        "OPRS",
+        "R",
+        "BH",
+        "BOR",
+        "BIOS",
+        "EPRS",
+        "BDHO",
+        "EO",
+    ]
+
+    for i, (plate, expected) in enumerate(
+        zip(inputs, expected_outputs), start=1
+    ):
         actual = classify_plate(plate)
         if actual == expected:
             print(f"Test Case {i}: Passed!")

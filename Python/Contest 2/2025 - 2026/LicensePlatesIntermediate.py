@@ -51,22 +51,39 @@ def verify_plate(plate):
 
 
 if __name__ == "__main__":
-    test_cases = [
-        ("FIB-2358", "V"),
-        ("ABC-3D4", "G6B"),
-        ("401-PRO", "G6D"),
-        ("7211948", "G7A"),
-        ("JFK1963", "G7D"),
-        ("CLB-EHS", "V"),
-        ("4256139", "G7A"),
-        ("FB-61529", "G7E"),
-        ("PAL-5W5", "G6B"),
-        ("1C9L2B9", "G7F"),
-        ("JMJC-ACSL", "IV"),
-        ("IN-VALID", "V"),
+    inputs = [
+        "FIB-2358",
+        "ABC-3D4",
+        "401-PRO",
+        "7211948",
+        "JFK1963",
+        "CLB-EHS",
+        "4256139",
+        "FB-61529",
+        "PAL-5W5",
+        "1C9L2B9",
+        "JMJC-ACSL",
+        "IN-VALID",
     ]
 
-    for i, (plate, expected) in enumerate(test_cases, start=1):
+    expected_outputs = [
+        "V",
+        "G6B",
+        "G6D",
+        "G7A",
+        "G7D",
+        "V",
+        "G7A",
+        "G7E",
+        "G6B",
+        "G7F",
+        "IV",
+        "V",
+    ]
+
+    for i, (plate, expected) in enumerate(
+        zip(inputs, expected_outputs), start=1
+    ):
         actual = verify_plate(plate)
         if actual == expected:
             print(f"Test Case {i}: Passed!")
