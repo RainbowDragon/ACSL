@@ -38,20 +38,35 @@ def find_last_octal(s):
 
 
 if __name__ == "__main__":
-    test_cases = [
-        ("Roses are red.", 4),
-        ("A is for Alpha; B is for Bravo; C is for Charlie.", 9),
-        ("A stitch in time saves nine.", 8),
-        ("1, 2: Buckle my shoe! 3, 4: Shut the door!", 6),
-        ("The quick brown fox jumped over the lazy dogs.", 5),
-        ("ACSL is 45 years old and going strong.", 6),
-        ("What was the first computer programming language you learned?", 9),
-        ("Lions and Tigers and Bears, Oh My! This is from The Wizard of Oz.", 9),
-        ("zyxwvutsrqponmlkjihgfedcba", 2),
-        ("~{w|x|y|z}", -1),
+    inputs = [
+        "Roses are red.",
+        "A is for Alpha; B is for Bravo; C is for Charlie.",
+        "A stitch in time saves nine.",
+        "1, 2: Buckle my shoe! 3, 4: Shut the door!",
+        "The quick brown fox jumped over the lazy dogs.",
+        "ACSL is 45 years old and going strong.",
+        "What was the first computer programming language you learned?",
+        "Lions and Tigers and Bears, Oh My! This is from The Wizard of Oz.",
+        "zyxwvutsrqponmlkjihgfedcba",
+        "~{w|x|y|z}",
     ]
 
-    for i, (s, expected) in enumerate(test_cases, start=1):
+    expected_outputs = [
+        4,
+        9,
+        8,
+        6,
+        5,
+        6,
+        9,
+        9,
+        2,
+        -1,
+    ]
+
+    for i, (s, expected) in enumerate(
+        zip(inputs, expected_outputs), start=1
+    ):
         actual = find_last_octal(s)
         if actual == expected:
             print(f"Test Case {i}: Passed!")
