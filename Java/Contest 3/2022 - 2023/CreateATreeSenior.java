@@ -1,9 +1,9 @@
-import java.util.ArrayList;
-import java.util.List;
-
 /**
  * ACSL 2022-2023 - Contest 3 - Create a Tree - Senior Division
  */
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class CreateATreeSenior {
 
@@ -114,7 +114,7 @@ public class CreateATreeSenior {
     }
 
     public static void main(String[] args) {
-        String[] input = {
+        String[] inputs = {
             "PYTHONN",
             "BINARYSEARCHTREE",
             "CORONAVIRUS",
@@ -127,7 +127,7 @@ public class CreateATreeSenior {
             "ABDFHKMOQTVWYZ"
         };
 
-        String[] output = {
+        String[] expectedOutputs = {
             "PHONNYT NNOHTYP",
             "BAAIECEEHNRRRYST AAEECHERRTSYRNIB",
             "CAOONIRRVUS AINORSUVROC",
@@ -140,12 +140,12 @@ public class CreateATreeSenior {
             "ABDFHKMOQTVWYZ ZYWVTQOMKHFDBA"
         };
 
-        for (int i = 0; i < input.length; i++) {
-            String result = preorderAndPostorder(input[i]);
-            if (output[i].equals(result)) {
+        for (int i = 0; i < inputs.length; i++) {
+            String actual = preorderAndPostorder(inputs[i]);
+            if (expectedOutputs[i].equals(actual)) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }
