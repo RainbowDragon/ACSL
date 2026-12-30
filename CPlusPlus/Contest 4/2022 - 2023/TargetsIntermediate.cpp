@@ -12,8 +12,6 @@
 #include <utility>
 #include <vector>
 
-namespace {
-
 constexpr std::array<int, 8> kDr = {0, -1, 0, 1, -1, -1, 1, 1};
 constexpr std::array<int, 8> kDc = {-1, 0, 1, 0, -1, 1, 1, -1};
 
@@ -37,8 +35,6 @@ void record_first_hit(
         }
     }
 }
-
-}  // namespace
 
 /*
  * Complete the 'targets_with_most_arrows' function below.
@@ -108,7 +104,7 @@ std::string targets_with_most_arrows(int size, const std::string& targets) {
 }
 
 int main() {
-    const std::array<std::pair<int, std::string>, 10> test_input = {{
+    const std::array<std::pair<int, std::string>, 10> inputs = {{
         {6, "13 21 41 42 44"},
         {5, "31 21 13 32 11 12"},
         {10, "81 84 86 87 88 71 73 75 77 32 33 45 47 48 11 13 15 16"},
@@ -121,7 +117,7 @@ int main() {
         {5, "11 12 13 21 22 23 31 32 33"},
     }};
 
-    const std::array<std::string, 10> test_output = {{
+    const std::array<std::string, 10> expected_outputs = {
         "13",
         "11 13",
         "16 32",
@@ -132,18 +128,18 @@ int main() {
         "11 14 22 33 41 44",
         "63",
         "11 13 31 33",
-    }};
+    };
 
-    for (std::size_t i = 0; i < test_input.size(); ++i) {
-        const std::string result = targets_with_most_arrows(
-            test_input[i].first, test_input[i].second
+    for (std::size_t i = 0; i < inputs.size(); ++i) {
+        const std::string actual = targets_with_most_arrows(
+            inputs[i].first, inputs[i].second
         );
-        if (result == test_output[i]) {
-            std::cout << "Test Case " << i << ": Passed!\n";
+
+        if (expected_outputs[i] == actual) {
+            std::cout << "Test Case " << (i + 1) << ": Passed!\n";
         } else {
-            std::cout << "Test Case " << i << ": Failed!\n";
-            std::cout << "Expected output: " << test_output[i] << '\n';
-            std::cout << "Your output: " << result << '\n';
+            std::cout << "Test Case " << (i + 1) << ": Failed! "
+                      << "Expected " << expected_outputs[i] << ", got " << actual << '\n';
         }
     }
 

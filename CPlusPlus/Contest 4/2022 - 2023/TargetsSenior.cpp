@@ -9,8 +9,6 @@
 #include <string>
 #include <vector>
 
-namespace {
-
 constexpr std::array<int, 8> kDr = {0, -1, 0, 1, -1, -1, 1, 1};
 constexpr std::array<int, 8> kDc = {-1, 0, 1, 0, -1, 1, 1, -1};
 
@@ -33,10 +31,8 @@ void update_board(
     }
 }
 
-}  // namespace
-
 /*
- * Complete the 'missingArrow' function below.
+ * Complete the 'missing_arrow' function below.
  *
  * The function is expected to return a STRING.
  * The function accepts following parameters:
@@ -151,14 +147,7 @@ std::string missing_arrow(
 }
 
 int main() {
-    struct TestCase {
-        std::string size;
-        std::string targets;
-        std::string numbers;
-        std::string arrows;
-    };
-
-    const std::array<TestCase, 10> test_input = {{
+    const std::array<std::array<std::string, 4>, 10> inputs = {{
         {"4", "02 11 20 21", "0103 1012", "13E 30B 33E"},
         {"6", "15 23 24 32 33 34 42 43 51", "401211 401211", "00G 20G 40G 53B 02G 03D 04G 35A"},
         {"6", "00 10 13 20 21 24 30 31 43 50 53", "420113 022124", "01H 02H 03H 04H 15H 14H 45A 51B 55E 52E"},
@@ -171,24 +160,32 @@ int main() {
         {"6", "05 11 20 21 22 23 33 42 43 52 53 54", "321312 401043", "00D 02H 04H 14H 15B 24H 34H 35H 40C 50C 55A"},
     }};
 
-    const std::array<std::string, 10> test_output = {{
-        "32E", "30C", "35H", "55E", "02D",
-        "34D", "50B", "55A", "41H", "30F",
-    }};
+    const std::array<std::string, 10> expected_outputs = {
+        "32E",
+        "30C",
+        "35H",
+        "55E",
+        "02D",
+        "34D",
+        "50B",
+        "55A",
+        "41H",
+        "30F",
+    };
 
-    for (std::size_t i = 0; i < test_input.size(); ++i) {
+    for (std::size_t i = 0; i < inputs.size(); ++i) {
         const std::string actual = missing_arrow(
-            std::stoi(test_input[i].size),
-            test_input[i].targets,
-            test_input[i].numbers,
-            test_input[i].arrows
+            std::stoi(inputs[i][0]),
+            inputs[i][1],
+            inputs[i][2],
+            inputs[i][3]
         );
-        if (actual == test_output[i]) {
-            std::cout << "Test Case " << i << ": Passed!\n";
+
+        if (expected_outputs[i] == actual) {
+            std::cout << "Test Case " << (i + 1) << ": Passed!\n";
         } else {
-            std::cout << "Test Case " << i << ": Failed!\n";
-            std::cout << "Expected output: " << test_output[i] << '\n';
-            std::cout << "Your output: " << actual << '\n';
+            std::cout << "Test Case " << (i + 1) << ": Failed! "
+                      << "Expected " << expected_outputs[i] << ", got " << actual << '\n';
         }
     }
 
