@@ -34,35 +34,46 @@ int find_mode_count(int num, int base, const std::string& start) {
 }
 
 int main() {
-    struct TestCase {
+    struct Input {
         int num;
         int base;
         std::string start;
-        int expected;
     };
 
-    const std::array<TestCase, 10> test_cases = {{
-        {15, 8, "2", 9},
-        {25, 2, "1111011", 105},
-        {20, 12, "9AB", 14},
-        {10, 16, "ABCDEF", 10},
-        {1000, 2, "1", 4938},
-        {50, 4, "12", 42},
-        {75, 9, "384", 88},
-        {500, 14, "9CBA", 336},
-        {700, 11, "AAA0", 940},
-        {25, 2, "110000111010", 165},
+    const std::array<Input, 10> inputs = {{
+        {15, 8, "2"},
+        {25, 2, "1111011"},
+        {20, 12, "9AB"},
+        {10, 16, "ABCDEF"},
+        {1000, 2, "1"},
+        {50, 4, "12"},
+        {75, 9, "384"},
+        {500, 14, "9CBA"},
+        {700, 11, "AAA0"},
+        {25, 2, "110000111010"},
     }};
 
-    for (std::size_t i = 0; i < test_cases.size(); ++i) {
-        const auto& tc = test_cases[i];
-        int result = find_mode_count(tc.num, tc.base, tc.start);
+    constexpr std::array<int, 10> expected_outputs = {
+        9,
+        105,
+        14,
+        10,
+        4938,
+        42,
+        88,
+        336,
+        940,
+        165,
+    };
 
-        if (result == tc.expected) {
+    for (std::size_t i = 0; i < inputs.size(); ++i) {
+        int actual = find_mode_count(inputs[i].num, inputs[i].base, inputs[i].start);
+
+        if (actual == expected_outputs[i]) {
             std::cout << "Test Case " << (i + 1) << ": Passed!\n";
         } else {
             std::cout << "Test Case " << (i + 1) << ": Failed! "
-                      << "Expected " << tc.expected << ", got " << result << '\n';
+                      << "Expected " << expected_outputs[i] << ", got " << actual << '\n';
         }
     }
 

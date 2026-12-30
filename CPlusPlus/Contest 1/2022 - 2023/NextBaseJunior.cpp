@@ -14,7 +14,7 @@
  * The function accepts following parameters:
  *  1. INTEGER num
  *  2. INTEGER base
- *  3. INTEGER start
+ *  3. LONG_INTEGER start
  */
 int find_digit_sum(int num, int base, long long start) {
     long long start_value = std::stoll(std::to_string(start), nullptr, base);
@@ -32,35 +32,46 @@ int find_digit_sum(int num, int base, long long start) {
 }
 
 int main() {
-    struct TestCase {
+    struct Input {
         int num;
         int base;
         long long start;
-        int expected;
     };
 
-    constexpr std::array<TestCase, 10> test_cases = {{
-        {15, 8, 2LL, 65},
-        {20, 3, 12LL, 64},
-        {25, 5, 324LL, 189},
-        {13, 9, 1652LL, 212},
-        {45, 2, 1111011LL, 170},
-        {1000, 8, 10LL, 10948},
-        {50, 4, 13LL, 225},
-        {75, 9, 384LL, 876},
-        {100, 6, 555LL, 675},
-        {25, 2, 1100001110LL, 121},
+    constexpr std::array<Input, 10> inputs = {{
+        {15, 8, 2LL},
+        {20, 3, 12LL},
+        {25, 5, 324LL},
+        {13, 9, 1652LL},
+        {45, 2, 1111011LL},
+        {1000, 8, 10LL},
+        {50, 4, 13LL},
+        {75, 9, 384LL},
+        {100, 6, 555LL},
+        {25, 2, 1100001110LL},
     }};
 
-    for (std::size_t i = 0; i < test_cases.size(); ++i) {
-        const auto& tc = test_cases[i];
-        int result = find_digit_sum(tc.num, tc.base, tc.start);
+    constexpr std::array<int, 10> expected_outputs = {
+        65,
+        64,
+        189,
+        212,
+        170,
+        10948,
+        225,
+        876,
+        675,
+        121,
+    };
 
-        if (result == tc.expected) {
+    for (std::size_t i = 0; i < inputs.size(); ++i) {
+        int actual = find_digit_sum(inputs[i].num, inputs[i].base, inputs[i].start);
+
+        if (actual == expected_outputs[i]) {
             std::cout << "Test Case " << (i + 1) << ": Passed!\n";
         } else {
             std::cout << "Test Case " << (i + 1) << ": Failed! "
-                      << "Expected " << tc.expected << ", got " << result << '\n';
+                      << "Expected " << expected_outputs[i] << ", got " << actual << '\n';
         }
     }
 
