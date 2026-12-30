@@ -124,35 +124,44 @@ std::string classify_plate(const std::string& plate) {
 }
 
 int main() {
-    struct TestCase {
-        std::string plate;
-        std::string expected;
+    const std::array<std::string, 12> inputs = {
+        "FIB1123",
+        "NPR9876",
+        "DEF5470",
+        "CAR2552",
+        "BOB1236",
+        "HAP0037",
+        "FAB3278",
+        "ALC4335",
+        "FGH1263",
+        "POP0615",
+        "ABE4321",
+        "VUT3456",
     };
 
-    const std::array<TestCase, 12> test_cases = {{
-        {"FIB1123", "BOR"},
-        {"NPR9876", "DE"},
-        {"DEF5470", "BHIO"},
-        {"CAR2552", "OPR"},
-        {"BOB1236", "OPRS"},
-        {"HAP0037", "R"},
-        {"FAB3278", "BH"},
-        {"ALC4335", "BOR"},
-        {"FGH1263", "BIOS"},
-        {"POP0615", "EPRS"},
-        {"ABE4321", "BDHO"},
-        {"VUT3456", "EO"},
-    }};
+    const std::array<std::string, 12> expected_outputs = {
+        "BOR",
+        "DE",
+        "BHIO",
+        "OPR",
+        "OPRS",
+        "R",
+        "BH",
+        "BOR",
+        "BIOS",
+        "EPRS",
+        "BDHO",
+        "EO",
+    };
 
-    for (std::size_t i = 0; i < test_cases.size(); ++i) {
-        const auto& tc = test_cases[i];
-        std::string result = classify_plate(tc.plate);
+    for (std::size_t i = 0; i < inputs.size(); ++i) {
+        std::string actual = classify_plate(inputs[i]);
 
-        if (result == tc.expected) {
+        if (actual == expected_outputs[i]) {
             std::cout << "Test Case " << (i + 1) << ": Passed!\n";
         } else {
             std::cout << "Test Case " << (i + 1) << ": Failed! "
-                      << "Expected " << tc.expected << ", got " << result << '\n';
+                      << "Expected " << expected_outputs[i] << ", got " << actual << '\n';
         }
     }
 

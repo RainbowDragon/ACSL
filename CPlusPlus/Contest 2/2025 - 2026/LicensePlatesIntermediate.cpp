@@ -137,35 +137,44 @@ std::string verify_plate(const std::string& plate) {
 }
 
 int main() {
-    struct TestCase {
-        std::string plate;
-        std::string expected;
+    const std::array<std::string, 12> inputs = {
+        "FIB-2358",
+        "ABC-3D4",
+        "401-PRO",
+        "7211948",
+        "JFK1963",
+        "CLB-EHS",
+        "4256139",
+        "FB-61529",
+        "PAL-5W5",
+        "1C9L2B9",
+        "JMJC-ACSL",
+        "IN-VALID",
     };
 
-    const std::array<TestCase, 12> test_cases = {{
-        {"FIB-2358", "V"},
-        {"ABC-3D4", "G6B"},
-        {"401-PRO", "G6D"},
-        {"7211948", "G7A"},
-        {"JFK1963", "G7D"},
-        {"CLB-EHS", "V"},
-        {"4256139", "G7A"},
-        {"FB-61529", "G7E"},
-        {"PAL-5W5", "G6B"},
-        {"1C9L2B9", "G7F"},
-        {"JMJC-ACSL", "IV"},
-        {"IN-VALID", "V"},
-    }};
+    const std::array<std::string, 12> expected_outputs = {
+        "V",
+        "G6B",
+        "G6D",
+        "G7A",
+        "G7D",
+        "V",
+        "G7A",
+        "G7E",
+        "G6B",
+        "G7F",
+        "IV",
+        "V",
+    };
 
-    for (std::size_t i = 0; i < test_cases.size(); ++i) {
-        const auto& tc = test_cases[i];
-        std::string result = verify_plate(tc.plate);
+    for (std::size_t i = 0; i < inputs.size(); ++i) {
+        std::string actual = verify_plate(inputs[i]);
 
-        if (result == tc.expected) {
+        if (actual == expected_outputs[i]) {
             std::cout << "Test Case " << (i + 1) << ": Passed!\n";
         } else {
             std::cout << "Test Case " << (i + 1) << ": Failed! "
-                      << "Expected " << tc.expected << ", got " << result << '\n';
+                      << "Expected " << expected_outputs[i] << ", got " << actual << '\n';
         }
     }
 

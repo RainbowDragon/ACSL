@@ -95,36 +95,49 @@ std::string verify_plate(const std::string& plate, const std::string& day) {
 }
 
 int main() {
-    struct TestCase {
+    struct Input {
         std::string plate;
         std::string day;
-        std::string expected;
     };
 
-    const std::array<TestCase, 12> test_cases = {{
-        {"F.112358", "Thursday", "fortunate"},
-        {"C.ARLEN", "Friday", "invalid"},
-        {"A.M1437", "Saturday", "restricted"},
-        {"D.RRC888", "Sunday", "lucky"},
-        {"P.062825", "Monday", "green"},
-        {"Z.47786", "Tuesday", "blue"},
-        {"X.44997", "Saturday", "lucky"},
-        {"P.31415", "Thursday", "restricted"},
-        {"E.F2171", "Friday", "blue"},
-        {"KELVINO", "Saturday", "invalid"},
-        {"P.543210", "Sunday", "fortunate"},
-        {"J.CABNYC", "Monday", "fortunate"},
+    const std::array<Input, 12> inputs = {{
+        {"F.112358", "Thursday"},
+        {"C.ARLEN", "Friday"},
+        {"A.M1437", "Saturday"},
+        {"D.RRC888", "Sunday"},
+        {"P.062825", "Monday"},
+        {"Z.47786", "Tuesday"},
+        {"X.44997", "Saturday"},
+        {"P.31415", "Thursday"},
+        {"E.F2171", "Friday"},
+        {"KELVINO", "Saturday"},
+        {"P.543210", "Sunday"},
+        {"J.CABNYC", "Monday"},
     }};
 
-    for (std::size_t i = 0; i < test_cases.size(); ++i) {
-        const auto& tc = test_cases[i];
-        std::string result = verify_plate(tc.plate, tc.day);
+    const std::array<std::string, 12> expected_outputs = {
+        "fortunate",
+        "invalid",
+        "restricted",
+        "lucky",
+        "green",
+        "blue",
+        "lucky",
+        "restricted",
+        "blue",
+        "invalid",
+        "fortunate",
+        "fortunate",
+    };
 
-        if (result == tc.expected) {
+    for (std::size_t i = 0; i < inputs.size(); ++i) {
+        std::string actual = verify_plate(inputs[i].plate, inputs[i].day);
+
+        if (actual == expected_outputs[i]) {
             std::cout << "Test Case " << (i + 1) << ": Passed!\n";
         } else {
             std::cout << "Test Case " << (i + 1) << ": Failed! "
-                      << "Expected " << tc.expected << ", got " << result << '\n';
+                      << "Expected " << expected_outputs[i] << ", got " << actual << '\n';
         }
     }
 
