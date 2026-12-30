@@ -40,20 +40,35 @@ def string_differences(s1, s2):
 
 
 if __name__ == "__main__":
-    test_cases = [
-        ("MISSISSIPPI", "MISSOURI", "R"),
-        ("CATHERINE", "KATHERYNE", "C"),
-        ("CONSTITUTIONAL", "CONVENTIONAL", "VN"),
-        ("COMPARTMENTALIZATION", "SEMIAUTOBIOGRAPHICAL", "SBGRPHCL"),
-        ("PHYSICIAN", "PHARMACY", "RMY"),
-        ("FEEFIFOFUM", "FIDDLEDEEDEE", "DLDD"),
-        ("MYLOLLIPOPS", "MYLARBALLOONS", "LPP"),
-        ("CONNECTICUTCT", "CONSTITUTIONSTATE", "CCC"),
-        ("MASSACHUSETTSBAYCOLONY", "MINUTEMANNATIONALHISTORICALPARK", "SCSBYCLNY"),
-        ("AMERICANCOMPUTERSCIENCELEAGUE", "NATIONALACADEMICGAMESLEAGUE", "NTNLCDGM"),
+    inputs = [
+        ("MISSISSIPPI", "MISSOURI"),
+        ("CATHERINE", "KATHERYNE"),
+        ("CONSTITUTIONAL", "CONVENTIONAL"),
+        ("COMPARTMENTALIZATION", "SEMIAUTOBIOGRAPHICAL"),
+        ("PHYSICIAN", "PHARMACY"),
+        ("FEEFIFOFUM", "FIDDLEDEEDEE"),
+        ("MYLOLLIPOPS", "MYLARBALLOONS"),
+        ("CONNECTICUTCT", "CONSTITUTIONSTATE"),
+        ("MASSACHUSETTSBAYCOLONY", "MINUTEMANNATIONALHISTORICALPARK"),
+        ("AMERICANCOMPUTERSCIENCELEAGUE", "NATIONALACADEMICGAMESLEAGUE"),
     ]
 
-    for i, (s1, s2, expected) in enumerate(test_cases, start=1):
+    expected_outputs = [
+        "R",
+        "C",
+        "VN",
+        "SBGRPHCL",
+        "RMY",
+        "DLDD",
+        "LPP",
+        "CCC",
+        "SCSBYCLNY",
+        "NTNLCDGM",
+    ]
+
+    for i, ((s1, s2), expected) in enumerate(
+        zip(inputs, expected_outputs), start=1
+    ):
         actual = string_differences(s1, s2)
         if actual == expected:
             print(f"Test Case {i}: Passed!")

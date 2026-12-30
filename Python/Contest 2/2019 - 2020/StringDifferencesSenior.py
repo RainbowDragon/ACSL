@@ -55,60 +55,65 @@ def difference_factor(s1, s2):
 
 
 if __name__ == "__main__":
-    test_cases = [
+    inputs = [
         (
             "I am going home now",
             "I will go home now",
-            10,
         ),
         (
             "The big black bear bit a big black bug",
             "The big black bug bled black blood",
-            19,
         ),
         (
             "Complementary angle measures sum to 90 degrees.",
             "The measures of supplementary angles add to 180 degrees.",
-            26,
         ),
         (
             "A Tale of Two Cities was published by Dickens in 1859.",
             "In 1839, Charles Dickens published Nicholas Nickleby.",
-            18,
         ),
         (
             "Connecticut is The Constitution State.",
             "Hartford is the capital of Connecticut.",
-            11,
         ),
         (
             "To be or not to be, that is the question.",
             "To err is human; to really foul things up requires a computer.",
-            14,
         ),
         (
             "The Pythagorean Theorem says that the sum of the squares of the two legs equals the square of the hypotenuse.",
             "To find a leg using the Pythagorean Theorem, take the square root of the hypotenuse squared minus the other leg squared.",
-            50,
         ),
         (
             "Uncle Tom's Cabin was published by Harriet Beecher Stowe in 1852.",
             "In 1876, Mark Twain published The Adventures of Tom Sawyer.",
-            20,
         ),
         (
             "Once upon a midnight dreary while I pondered weak and weary,",
             "Over many a quaint and curious volume of forgotten lore.",
-            9,
         ),
         (
             "A tutor who tooted the flute tried to tutor two tooters to toot!",
             "Is it harder to toot or to tutor two tooters to toot?",
-            31,
         ),
     ]
 
-    for i, (s1, s2, expected) in enumerate(test_cases, start=1):
+    expected_outputs = [
+        10,
+        19,
+        26,
+        18,
+        11,
+        14,
+        50,
+        20,
+        9,
+        31,
+    ]
+
+    for i, ((s1, s2), expected) in enumerate(
+        zip(inputs, expected_outputs), start=1
+    ):
         actual = difference_factor(s1, s2)
         if actual == expected:
             print(f"Test Case {i}: Passed!")
