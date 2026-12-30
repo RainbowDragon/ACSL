@@ -104,8 +104,18 @@ public class UnoDuoSenior {
         };
 
         String[] expectedOutputs = {
-            "3 R4S B3T", "1 Y2O G3T", "1 Y4S B3O", "6 B1O G1X", "3 G2S G1O", "7 B1O Y2X",
-            "1 Y4X B3T", "6 R2X R3S", "2 R G1X", "3 Y3X G2O", "4 R3T B3X", "0 R2O G3T"
+            "3 R4S B3T",
+            "1 Y2O G3T",
+            "1 Y4S B3O",
+            "6 B1O G1X",
+            "3 G2S G1O",
+            "7 B1O Y2X",
+            "1 Y4X B3T",
+            "6 R2X R3S",
+            "2 R G1X",
+            "3 Y3X G2O",
+            "4 R3T B3X",
+            "0 R2O G3T"
         };
 
         for (int i = 0; i < inputs.length; i++) {
