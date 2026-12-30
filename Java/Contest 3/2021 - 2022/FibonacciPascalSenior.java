@@ -58,10 +58,30 @@ public class FibonacciPascalSenior {
 
     public static void main(String[] args) {
         long[] inputs = {
-            8, 89, 610, 10946, 317811, 55, 1597, 832040, 9227465, 1836311903
+            8L,
+            89L,
+            610L,
+            10946L,
+            317811L,
+            55L,
+            1597L,
+            832040L,
+            9227465L,
+            1836311903L
         };
 
-        int[] expectedOutputs = {2, 8, 16, 31, 58, 6, 21, 67, 96, 171};
+        int[] expectedOutputs = {
+            2,
+            8,
+            16,
+            31,
+            58,
+            6,
+            21,
+            67,
+            96,
+            171
+        };
 
         for (int i = 0; i < inputs.length; i++) {
             int actual = countUniqueValues(inputs[i]);
