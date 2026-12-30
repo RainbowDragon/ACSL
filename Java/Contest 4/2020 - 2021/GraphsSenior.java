@@ -1,8 +1,8 @@
-import java.util.StringTokenizer;
-
 /**
  * ACSL 2020-2021 - Contest 4 - Graphs - Senior Division
  */
+
+import java.util.StringTokenizer;
 
 public class GraphsSenior {
 
@@ -57,7 +57,7 @@ public class GraphsSenior {
     }
 
     public static void main(String[] args) {
-        String[][] input = {
+        String[][] inputs = {
             {"2", "12 23 34 41 31"},
             {"3", "12 23 34 41 13 32"},
             {"4", "67 75 54 12 13 23 31 34 41 45 56"},
@@ -70,14 +70,25 @@ public class GraphsSenior {
             {"2", "55 77 45 54"}
         };
 
-        long[] output = {1653, 15242, 356313, 37651, 581, 8478, 74349, 754366, 59578, 0};
+        long[] expectedOutputs = {
+            1653L,
+            15242L,
+            356313L,
+            37651L,
+            581L,
+            8478L,
+            74349L,
+            754366L,
+            59578L,
+            0L
+        };
 
-        for (int i = 0; i < input.length; i++) {
-            long result = sumPathsOfLengthN(Integer.parseInt(input[i][0]), input[i][1]);
-            if (output[i] == result) {
+        for (int i = 0; i < inputs.length; i++) {
+            long actual = sumPathsOfLengthN(Integer.parseInt(inputs[i][0]), inputs[i][1]);
+            if (expectedOutputs[i] == actual) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %d, got %d%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %d, got %d%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }

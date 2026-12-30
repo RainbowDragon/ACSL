@@ -1,8 +1,8 @@
-import java.util.StringTokenizer;
-
 /**
  * ACSL 2020-2021 - Contest 4 - Graphs - Intermediate Division
  */
+
+import java.util.StringTokenizer;
 
 public class GraphsIntermediate {
 
@@ -39,7 +39,7 @@ public class GraphsIntermediate {
     }
 
     public static void main(String[] args) {
-        String[] input = {
+        String[] inputs = {
             "12 23 34 41 31",
             "12 23 34 41 13 32",
             "76 75 12 13 23 31 34 41 56",
@@ -52,14 +52,25 @@ public class GraphsIntermediate {
             "55 77 45 54"
         };
 
-        int[] output = {1653, 1789, 2956, 4515, 581, 8478, 6301, 7880, 7249, 0};
+        int[] expectedOutputs = {
+            1653,
+            1789,
+            2956,
+            4515,
+            581,
+            8478,
+            6301,
+            7880,
+            7249,
+            0
+        };
 
-        for (int i = 0; i < input.length; i++) {
-            int result = sumPathsOfLength2(input[i]);
-            if (output[i] == result) {
+        for (int i = 0; i < inputs.length; i++) {
+            int actual = sumPathsOfLength2(inputs[i]);
+            if (expectedOutputs[i] == actual) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %d, got %d%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %d, got %d%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }

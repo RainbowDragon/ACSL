@@ -1,8 +1,8 @@
-import java.util.StringTokenizer;
-
 /**
  * ACSL 2020-2021 - Contest 4 - Graphs - Junior Division
  */
+
+import java.util.StringTokenizer;
 
 public class GraphsJunior {
 
@@ -80,7 +80,7 @@ public class GraphsJunior {
     }
 
     public static void main(String[] args) {
-        String[][] input = {
+        String[][] inputs = {
             {"2", "12 13 23 31 34 41"},
             {"1", "12 23 34 11 21 32 45 53 95 43 99 29 91"},
             {"3", "12 23 34 41 31 52 45 61 14 21 33 55 13 54 32 56 36"},
@@ -93,14 +93,25 @@ public class GraphsJunior {
             {"3", "55 77 45 54"}
         };
 
-        int[] output = {25, 5, 49, 10, 50, 0, 42, 24, 52, 6};
+        int[] expectedOutputs = {
+            25,
+            5,
+            49,
+            10,
+            50,
+            0,
+            42,
+            24,
+            52,
+            6
+        };
 
-        for (int i = 0; i < input.length; i++) {
-            int result = findCharacteristic(Integer.parseInt(input[i][0]), input[i][1]);
-            if (output[i] == result) {
+        for (int i = 0; i < inputs.length; i++) {
+            int actual = findCharacteristic(Integer.parseInt(inputs[i][0]), inputs[i][1]);
+            if (expectedOutputs[i] == actual) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %d, got %d%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %d, got %d%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }
