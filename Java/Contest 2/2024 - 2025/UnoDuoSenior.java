@@ -1,12 +1,12 @@
+/**
+ * ACSL 2024-2025 - Contest 2 - Uno Duo - Senior Division
+ */
+
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Deque;
 import java.util.List;
-
-/**
- * ACSL 2024-2025 - Contest 2 - Uno Duo - Senior Division
- */
 
 public class UnoDuoSenior {
 
@@ -88,7 +88,7 @@ public class UnoDuoSenior {
     }
 
     public static void main(String[] args) {
-        String[][] input = {
+        String[][] inputs = {
             {"R4S B3O", "R3X T B1T R1X B3X B1X Y4O", "B4X Y3O B4T G2X B B3T"},
             {"G4T Y2S", "B4O G4X B1O G4O R4O R1O 1", "Y2T G3T Y4O G2T Y2O"},
             {"R4T R3T", "G2S R4X B3O Y3X G3S Y3S Y4X", "B3T Y1T Y2T Y2O G2O B1T Y2S B2X B4X B2S Y1S R1O B1X B4S Y4S"},
@@ -103,17 +103,17 @@ public class UnoDuoSenior {
             {"B4O Y", "B3X B2X B2O Y3O G3O Y1X Y1O", "Y3T G Y4T R1T 1 Y3X R3S G3S Y1T R4O Y2T 3 R R2T B1X R2X 2 R1O B3S B1S R1X R1S Y1S G1O G4S Y2O G1S B4X Y2S R4S G4O X T B4S R2O Y4S B3O R3O S R3X 4 B2S O Y4O B B4T G2T G3T"}
         };
 
-        String[] output = {
+        String[] expectedOutputs = {
             "3 R4S B3T", "1 Y2O G3T", "1 Y4S B3O", "6 B1O G1X", "3 G2S G1O", "7 B1O Y2X",
             "1 Y4X B3T", "6 R2X R3S", "2 R G1X", "3 Y3X G2O", "4 R3T B3X", "0 R2O G3T"
         };
 
-        for (int i = 0; i < input.length; i++) {
-            String result = printResult(input[i][0], input[i][1], input[i][2]);
-            if (output[i].equals(result)) {
+        for (int i = 0; i < inputs.length; i++) {
+            String actual = printResult(inputs[i][0], inputs[i][1], inputs[i][2]);
+            if (expectedOutputs[i].equals(actual)) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }

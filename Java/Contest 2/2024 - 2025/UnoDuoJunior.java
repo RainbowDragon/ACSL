@@ -1,10 +1,10 @@
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-
 /**
  * ACSL 2024-2025 - Contest 2 - Uno Duo - Junior Division
  */
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 public class UnoDuoJunior {
 
@@ -54,7 +54,7 @@ public class UnoDuoJunior {
     }
 
     public static void main(String[] args) {
-        String[][] input = {
+        String[][] inputs = {
             {"B3O", "R3X B1T B2T R1X B3X B1X Y4O"},
             {"R4S", "R4X B4X B3X B3T G3T G1T R1O"},
             {"B1T", "G1O B1O R1T B4T G4O R4O R1X"},
@@ -69,7 +69,7 @@ public class UnoDuoJunior {
             {"Y4O", "G1X Y1O Y1X R2X B4S B4O R1X"}
         };
 
-        String[] output = {
+        String[] expectedOutputs = {
             "B3O B3X R3X R1X B1X B1T B2T",
             "R4S R4X B4X B3X B3T G3T G1T",
             "B1T B1O G1O G4O R4O",
@@ -84,12 +84,12 @@ public class UnoDuoJunior {
             "Y4O Y1O Y1X G1X R1X R2X"
         };
 
-        for (int i = 0; i < input.length; i++) {
-            String result = printPile(input[i][0], input[i][1]);
-            if (output[i].equals(result)) {
+        for (int i = 0; i < inputs.length; i++) {
+            String actual = printPile(inputs[i][0], inputs[i][1]);
+            if (expectedOutputs[i].equals(actual)) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }
