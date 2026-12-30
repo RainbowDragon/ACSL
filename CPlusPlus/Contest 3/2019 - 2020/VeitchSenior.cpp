@@ -80,38 +80,38 @@ std::string get_boolean_expression(const std::string& veitch_diagram) {
 }
 
 int main() {
-    struct TestCase {
-        std::string diagram;
-        std::string expected;
+    const std::array<std::string, 15> inputs = {
+        "FF33", "00CC", "6090", "8810", "9008",
+        "F0B8", "9699", "8DD8", "C3C3", "F111",
+        "F620", "F677", "910A", "4F74", "2019",
     };
 
-    const std::array<TestCase, 15> test_cases = {{
-        {"FF33", "B+~A~B"},
-        {"00CC", "A~B"},
-        {"6090", "BC~D+~B~CD"},
-        {"8810", "AB~C+~A~B~CD"},
-        {"9008", "B~C~D+A~B~C~D"},
-        {"F0B8", "B~D+~A~BD+A~B~C"},
-        {"9699", "~B~C+BCD+B~C~D"},
-        {"8DD8", "A~C+ACD+~A~CD"},
-        {"C3C3", "AB~D+~ABD+A~BD+~A~B~D"},
-        {"F111", "B~D+~A~CD+~A~B~C~D"},
-        {"F620", "B~D+BCD+~A~BCD"},
-        {"F677", "C+~A~B~C+B~C~D"},
-        {"910A", "~AB~C+A~C~D+~A~BC~D"},
-        {"4F74", "BD+~BCD+AC~D+~A~B~CD"},
-        {"2019", "~A~B~C+~ABC~D+A~B~C~D"},
-    }};
+    const std::array<std::string, 15> expected_outputs = {
+        "B+~A~B",
+        "A~B",
+        "BC~D+~B~CD",
+        "AB~C+~A~B~CD",
+        "B~C~D+A~B~C~D",
+        "B~D+~A~BD+A~B~C",
+        "~B~C+BCD+B~C~D",
+        "A~C+ACD+~A~CD",
+        "AB~D+~ABD+A~BD+~A~B~D",
+        "B~D+~A~CD+~A~B~C~D",
+        "B~D+BCD+~A~BCD",
+        "C+~A~B~C+B~C~D",
+        "~AB~C+A~C~D+~A~BC~D",
+        "BD+~BCD+AC~D+~A~B~CD",
+        "~A~B~C+~ABC~D+A~B~C~D",
+    };
 
-    for (std::size_t i = 0; i < test_cases.size(); ++i) {
-        const auto& tc = test_cases[i];
-        std::string result = get_boolean_expression(tc.diagram);
+    for (std::size_t i = 0; i < inputs.size(); ++i) {
+        std::string actual = get_boolean_expression(inputs[i]);
 
-        if (result == tc.expected) {
+        if (expected_outputs[i] == actual) {
             std::cout << "Test Case " << (i + 1) << ": Passed!\n";
         } else {
             std::cout << "Test Case " << (i + 1) << ": Failed! "
-                      << "Expected " << tc.expected << ", got " << result << '\n';
+                      << "Expected " << expected_outputs[i] << ", got " << actual << '\n';
         }
     }
 

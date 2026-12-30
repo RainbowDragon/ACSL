@@ -38,33 +38,23 @@ std::string get_boolean_expression(const std::string& veitch_diagram) {
 }
 
 int main() {
-    struct TestCase {
-        std::string diagram;
-        std::string expected;
+    const std::array<std::string, 10> inputs = {
+        "33", "3C", "94", "77", "95", "F0", "1D", "9D", "E9", "E7"
     };
 
-    const std::array<TestCase, 10> test_cases = {{
-        {"33", "~A"},
-        {"3C", "~AB+A~B"},
-        {"94", "B~C+A~BC"},
-        {"77", "C+~A~C"},
-        {"95", "~A~C+AB~C+A~BC"},
-        {"F0", "B"},
-        {"1D", "A~B+~A~C"},
-        {"9D", "~C+A~BC"},
-        {"E9", "AB+~B~C+~ABC"},
-        {"E7", "C+AB~C+~A~B~C"},
-    }};
+    const std::array<std::string, 10> expected_outputs = {
+        "~A", "~AB+A~B", "B~C+A~BC", "C+~A~C", "~A~C+AB~C+A~BC",
+        "B", "A~B+~A~C", "~C+A~BC", "AB+~B~C+~ABC", "C+AB~C+~A~B~C"
+    };
 
-    for (std::size_t i = 0; i < test_cases.size(); ++i) {
-        const auto& tc = test_cases[i];
-        std::string result = get_boolean_expression(tc.diagram);
+    for (std::size_t i = 0; i < inputs.size(); ++i) {
+        std::string actual = get_boolean_expression(inputs[i]);
 
-        if (result == tc.expected) {
+        if (expected_outputs[i] == actual) {
             std::cout << "Test Case " << (i + 1) << ": Passed!\n";
         } else {
             std::cout << "Test Case " << (i + 1) << ": Failed! "
-                      << "Expected " << tc.expected << ", got " << result << '\n';
+                      << "Expected " << expected_outputs[i] << ", got " << actual << '\n';
         }
     }
 
