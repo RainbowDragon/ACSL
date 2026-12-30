@@ -48,7 +48,7 @@ def _update_with_rule5(rack, card):
 
 
 #
-# Complete the 'playRackO' function below.
+# Complete the 'play_rack_o' function below.
 #
 # The function is expected to return an INTEGER.
 # The function accepts following parameters:
@@ -79,7 +79,7 @@ def play_rack_o(slots, cards, rack, pile):
 
 
 if __name__ == "__main__":
-    test_input = [
+    inputs = [
         ("10", "60", "40 35 20 56 32 58 42 17 45 34", "31 44 10 28 19 46 7 37 16 2"),
         ("15", "90", "15 56 38 9 28 17 46 51 7 53 65 70 74 84 47", "45 73 52 54 16 21 44 40 68 30 20 87"),
         ("8", "100", "6 13 47 62 32 70 76 12", "3 67 80 10 39 44 2 43 40 85 21 33 4 52"),
@@ -91,11 +91,25 @@ if __name__ == "__main__":
         ("15", "60", "2 10 13 19 20 26 30 34 39 41 47 48 52 58 60", "9 31 50 59 1"),
         ("10", "75", "70 65 60 55 50 45 40 35 30 10", "44 8 15 46 23 72 3 68 53 37 75 39"),
     ]
-    test_output = [326, 772, 421, 775, 0, 713, 0, 285, 499, 411]
 
-    for i, (slots, cards, rack, pile) in enumerate(test_input):
+    expected_outputs = [
+        326,
+        772,
+        421,
+        775,
+        0,
+        713,
+        0,
+        285,
+        499,
+        411,
+    ]
+
+    for i, ((slots, cards, rack, pile), expected) in enumerate(
+        zip(inputs, expected_outputs), start=1
+    ):
         actual = play_rack_o(int(slots), int(cards), rack, pile)
-        if actual == test_output[i]:
+        if actual == expected:
             print(f"Test Case {i}: Passed!")
         else:
-            print(f"Test Case {i}: Failed! Expected {test_output[i]}, got {actual}")
+            print(f"Test Case {i}: Failed! Expected {expected}, got {actual}")
