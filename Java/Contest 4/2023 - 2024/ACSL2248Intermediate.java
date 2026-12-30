@@ -181,16 +181,13 @@ public class ACSL2248Intermediate {
             "1024 512 256 128 64 32 32 16 8 1024 64 512 256 256 8 64 64 128 8 32 8 32 16 64 64 64 1024 64 64 64 8 128 64 32 256 256 256 128 64 8"
         };
 
-        int passed = 0;
         for (int i = 0; i < inputs.length; i++) {
             String actual = play2248(inputs[i]);
             if (expectedOutputs[i].equals(actual)) {
-                passed++;
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
                 System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, expectedOutputs[i], actual);
             }
         }
-        System.out.printf("Summary: %d/%d passed.%n", passed, inputs.length);
     }
 }

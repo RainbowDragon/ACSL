@@ -247,16 +247,13 @@ public class ACSL2248Senior {
             "8192 4096 2048 1024 512 256 128 64 8192 4096 2048 1024 512 256 128 128 64 8192 256 2048 2048 4096 2048 128 256 64 1024 1024 128 64 8192 512 512 256 64 256 256 512 128 2048"
         };
 
-        int passed = 0;
         for (int i = 0; i < inputs.length; i++) {
             String actual = play2248(inputs[i]);
             if (expectedOutputs[i].equals(actual)) {
-                passed++;
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
                 System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, expectedOutputs[i], actual);
             }
         }
-        System.out.printf("Summary: %d/%d passed.%n", passed, inputs.length);
     }
 }
