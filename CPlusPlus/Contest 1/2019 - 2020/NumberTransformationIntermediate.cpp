@@ -7,14 +7,6 @@
 #include <cstdlib>
 #include <iostream>
 
-/*
- * Complete the 'transform_number' function below.
- *
- * The function is expected to return a LONG_INTEGER.
- * The function accepts following parameters:
- *  1. LONG_INTEGER num
- *  2. INTEGER pos
- */
 long long transform_number(long long num, int pos) {
     long long place = 1;
     for (int i = 1; i < pos; ++i) {
