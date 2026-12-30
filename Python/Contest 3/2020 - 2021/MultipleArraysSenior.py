@@ -2,6 +2,7 @@
 # ACSL 2020-2021 - Contest 3 - Multiple Arrays - Senior Division
 #
 
+
 def parse_arrays(arrays, rows, cols):
     matrices = []
     for s in arrays:
@@ -57,7 +58,7 @@ def sum_of_min_along_path(dim, arrays):
 
 
 if __name__ == "__main__":
-    test_cases = [
+    inputs = [
         (
             "3 4",
             [
@@ -66,7 +67,6 @@ if __name__ == "__main__":
                 "3 6 9 2 4 8 2 6 3 2 1 4",
                 "4 3 5 7 6 8 9 1 2 9 3 5",
             ],
-            6,
         ),
         (
             "4 4",
@@ -75,7 +75,6 @@ if __name__ == "__main__":
                 "5 4 0 9 5 4 6 2 8 1 8 2 8 1 7 2",
                 "2 7 1 8 2 8 5 8 2 8 4 5 9 0 4 5",
             ],
-            12,
         ),
         (
             "5 3",
@@ -86,7 +85,6 @@ if __name__ == "__main__":
                 "5 5 5 6 6 6 7 7 7 8 8 8 9 9 9",
                 "1 2 3 4 5 6 7 8 9 8 7 6 5 4 3",
             ],
-            6,
         ),
         (
             "3 5",
@@ -95,7 +93,6 @@ if __name__ == "__main__":
                 "1 3 5 7 9 7 5 9 1 2 4 3 8 6 4",
                 "3 2 4 5 1 6 5 8 9 2 3 8 1 4 6",
             ],
-            17,
         ),
         (
             "5 3",
@@ -106,7 +103,6 @@ if __name__ == "__main__":
                 "9 4 9 2 3 9 1 8 7 6 5 4 3 2 8",
                 "1 5 4 7 8 9 3 2 1 4 5 6 9 8 7",
             ],
-            9,
         ),
         (
             "5 6",
@@ -118,7 +114,6 @@ if __name__ == "__main__":
                 "1 4 1 5 9 2 6 5 3 5 8 9 7 9 3 2 3 8 4 6 2 6 4 3 3 8 3 2 7 3",
                 "4 1 5 9 2 6 5 3 5 8 9 7 9 3 2 3 8 4 6 2 6 4 3 3 8 3 2 7 3 1",
             ],
-            14,
         ),
         (
             "5 4",
@@ -128,7 +123,6 @@ if __name__ == "__main__":
                 "12 11 23 13 15 25 17 27 19 29 11 11 13 13 15 15 17 17 19 19",
                 "21 31 15 27 11 23 27 19 23 29 31 19 18 17 16 15 14 13 12 11",
             ],
-            60,
         ),
         (
             "4 5",
@@ -141,11 +135,23 @@ if __name__ == "__main__":
                 "-6 -2 -6 -4 -3 -3 -8 -3 -2 -7 -3 -1 -8 -1 -5 -9 -2 -6 -5 -3",
                 "-5 -8 -9 -7 -9 -3 -2 -3 -8 -4 -6 -2 -6 -4 -3 -3 -8 -3 -2 -7",
             ],
-            -48,
         ),
     ]
 
-    for i, (dim, arrays, expected) in enumerate(test_cases, start=1):
+    expected_outputs = [
+        6,
+        12,
+        6,
+        17,
+        9,
+        14,
+        60,
+        -48,
+    ]
+
+    for i, ((dim, arrays), expected) in enumerate(
+        zip(inputs, expected_outputs), start=1
+    ):
         actual = sum_of_min_along_path(dim, arrays)
         if actual == expected:
             print(f"Test Case {i}: Passed!")
