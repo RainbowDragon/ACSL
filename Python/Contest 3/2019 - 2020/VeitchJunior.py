@@ -24,20 +24,33 @@ def get_boolean_expression(veitch_diagram):
 
 
 if __name__ == "__main__":
-    test_cases = [
-        ("33", "~A"),
-        ("3C", "~AB+A~B"),
-        ("94", "B~C+A~BC"),
-        ("77", "C+~A~C"),
-        ("95", "~A~C+AB~C+A~BC"),
-        ("F0", "B"),
-        ("1D", "A~B+~A~C"),
-        ("9D", "~C+A~BC"),
-        ("E9", "AB+~B~C+~ABC"),
-        ("E7", "C+AB~C+~A~B~C"),
+    inputs = [
+        "33",
+        "3C",
+        "94",
+        "77",
+        "95",
+        "F0",
+        "1D",
+        "9D",
+        "E9",
+        "E7",
     ]
 
-    for i, (diagram, expected) in enumerate(test_cases, start=1):
+    expected_outputs = [
+        "~A",
+        "~AB+A~B",
+        "B~C+A~BC",
+        "C+~A~C",
+        "~A~C+AB~C+A~BC",
+        "B",
+        "A~B+~A~C",
+        "~C+A~BC",
+        "AB+~B~C+~ABC",
+        "C+AB~C+~A~B~C",
+    ]
+
+    for i, (diagram, expected) in enumerate(zip(inputs, expected_outputs), start=1):
         actual = get_boolean_expression(diagram)
         if actual == expected:
             print(f"Test Case {i}: Passed!")
