@@ -57,33 +57,40 @@ std::string create_tree(const std::string& text) {
 }
 
 int main() {
-    struct TestCase {
-        std::string text;
-        std::string expected;
+    const std::array<std::string, 10> inputs = {
+        "PYTHONN",
+        "BINARYSEARCHTREE",
+        "CORONAVIRUS",
+        "FINALSFORACSL",
+        "HACKERRANKPLATFORM",
+        "MOTHER",
+        "ACSLCONTEST",
+        "SUPERCALIFRAGILISTIC",
+        "JAVAPROGRAMMING",
+        "ABDFHKMOQTVWYZ",
     };
 
-    const std::array<TestCase, 10> test_cases = {{
-        {"PYTHONN", "PHYOTNN"},
-        {"BINARYSEARCHTREE", "BAIAENCHRERYERST"},
-        {"CORONAVIRUS", "CAOORNRVIUS"},
-        {"FINALSFORACSL", "FAIAFNCLSLORS"},
-        {"HACKERRANKPLATFORM", "HAKACKRAERTFNLPMOR"},
-        {"MOTHER", "MHOETR"},
-        {"ACSLCONTEST", "ACCSLTEOTNS"},
-        {"SUPERCALIFRAGILISTIC", "SPUERTCLRSAIACFLGIII"},
-        {"JAVAPROGRAMMING", "JAVAGPAGIORMRMN"},
-        {"ABDFHKMOQTVWYZ", "ABDFHKMOQTVWYZ"},
-    }};
+    const std::array<std::string, 10> expected_outputs = {
+        "PHYOTNN",
+        "BAIAENCHRERYERST",
+        "CAOORNRVIUS",
+        "FAIAFNCLSLORS",
+        "HAKACKRAERTFNLPMOR",
+        "MHOETR",
+        "ACCSLTEOTNS",
+        "SPUERTCLRSAIACFLGIII",
+        "JAVAGPAGIORMRMN",
+        "ABDFHKMOQTVWYZ",
+    };
 
-    for (std::size_t i = 0; i < test_cases.size(); ++i) {
-        const auto& tc = test_cases[i];
-        const std::string result = create_tree(tc.text);
+    for (std::size_t i = 0; i < inputs.size(); ++i) {
+        const std::string actual = create_tree(inputs[i]);
 
-        if (result == tc.expected) {
+        if (expected_outputs[i] == actual) {
             std::cout << "Test Case " << (i + 1) << ": Passed!\n";
         } else {
             std::cout << "Test Case " << (i + 1) << ": Failed! "
-                      << "Expected " << tc.expected << ", got " << result << '\n';
+                      << "Expected " << expected_outputs[i] << ", got " << actual << '\n';
         }
     }
 

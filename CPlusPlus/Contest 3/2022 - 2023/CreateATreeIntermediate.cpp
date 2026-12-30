@@ -83,33 +83,40 @@ std::string only_left_or_right(const std::string& text) {
 }
 
 int main() {
-    struct TestCase {
-        std::string text;
-        std::string expected;
+    const std::array<std::string, 10> inputs = {
+        "PYTHONN",
+        "BINARYSEARCHTREE",
+        "CORONAVIRUS",
+        "FINALSFORACSL",
+        "HACKERRANKPLATFORM",
+        "MOTHER",
+        "ACSLCONTEST",
+        "SUPERCALIFRAGILISTIC",
+        "JAVAPROGRAMMING",
+        "ABDFHKMOQTVWYZ",
     };
 
-    const std::array<TestCase, 10> test_cases = {{
-        {"PYTHONN", "NOY H"},
-        {"BINARYSEARCHTREE", "AERY CNS"},
-        {"CORONAVIRUS", "NOUV NONE"},
-        {"FINALSFORACSL", "FLS IOR"},
-        {"HACKERRANKPLATFORM", "AR CEL"},
-        {"MOTHER", "HT O"},
-        {"ACSLCONTEST", "T A"},
-        {"SUPERCALIFRAGILISTIC", "CIILU FG"},
-        {"JAVAPROGRAMMING", "AORV NONE"},
-        {"ABDFHKMOQTVWYZ", "NONE ABDFHKMOQTVWY"},
-    }};
+    const std::array<std::string, 10> expected_outputs = {
+        "NOY H",
+        "AERY CNS",
+        "NOUV NONE",
+        "FLS IOR",
+        "AR CEL",
+        "HT O",
+        "T A",
+        "CIILU FG",
+        "AORV NONE",
+        "NONE ABDFHKMOQTVWY",
+    };
 
-    for (std::size_t i = 0; i < test_cases.size(); ++i) {
-        const auto& tc = test_cases[i];
-        const std::string result = only_left_or_right(tc.text);
+    for (std::size_t i = 0; i < inputs.size(); ++i) {
+        const std::string actual = only_left_or_right(inputs[i]);
 
-        if (result == tc.expected) {
+        if (expected_outputs[i] == actual) {
             std::cout << "Test Case " << (i + 1) << ": Passed!\n";
         } else {
             std::cout << "Test Case " << (i + 1) << ": Failed! "
-                      << "Expected " << tc.expected << ", got " << result << '\n';
+                      << "Expected " << expected_outputs[i] << ", got " << actual << '\n';
         }
     }
 

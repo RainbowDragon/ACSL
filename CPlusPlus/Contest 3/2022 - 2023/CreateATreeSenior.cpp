@@ -107,33 +107,40 @@ std::string preorder_and_postorder(const std::string& text) {
 }
 
 int main() {
-    struct TestCase {
-        std::string text;
-        std::string expected;
+    const std::array<std::string, 10> inputs = {
+        "PYTHONN",
+        "BINARYSEARCHTREE",
+        "CORONAVIRUS",
+        "FINALSFORACSL",
+        "HACKERRANKPLATFORM",
+        "MOTHER",
+        "ACSLCONTEST",
+        "SUPERCALIFRAGILISTIC",
+        "JAVAPROGRAMMING",
+        "ABDFHKMOQTVWYZ",
     };
 
-    const std::array<TestCase, 10> test_cases = {{
-        {"PYTHONN", "PHONNYT NNOHTYP"},
-        {"BINARYSEARCHTREE", "BAAIECEEHNRRRYST AAEECHERRTSYRNIB"},
-        {"CORONAVIRUS", "CAOONIRRVUS AINORSUVROC"},
-        {"FINALSFORACSL", "FAAFCINLLSORS ACFALLSROSNIF"},
-        {"HACKERRANKPLATFORM", "HAAACEFKKRRNLMPORT AAFECAKMLORPNRTRKH"},
-        {"MOTHER", "MHEOTR EHRTOM"},
-        {"ACSLCONTEST", "ACCSLEONSTT CENSOLTTSCA"},
-        {"SUPERCALIFRAGILISTIC", "SPECAACLIFGIIILRRSUT ACACIIIGFLILERSRPTUS"},
-        {"JAVAPROGRAMMING", "JAAAGGIVPOMMNRR AAGIGAMNMORRPVJ"},
-        {"ABDFHKMOQTVWYZ", "ABDFHKMOQTVWYZ ZYWVTQOMKHFDBA"},
-    }};
+    const std::array<std::string, 10> expected_outputs = {
+        "PHONNYT NNOHTYP",
+        "BAAIECEEHNRRRYST AAEECHERRTSYRNIB",
+        "CAOONIRRVUS AINORSUVROC",
+        "FAAFCINLLSORS ACFALLSROSNIF",
+        "HAAACEFKKRRNLMPORT AAFECAKMLORPNRTRKH",
+        "MHEOTR EHRTOM",
+        "ACCSLEONSTT CENSOLTTSCA",
+        "SPECAACLIFGIIILRRSUT ACACIIIGFLILERSRPTUS",
+        "JAAAGGIVPOMMNRR AAGIGAMNMORRPVJ",
+        "ABDFHKMOQTVWYZ ZYWVTQOMKHFDBA",
+    };
 
-    for (std::size_t i = 0; i < test_cases.size(); ++i) {
-        const auto& tc = test_cases[i];
-        const std::string result = preorder_and_postorder(tc.text);
+    for (std::size_t i = 0; i < inputs.size(); ++i) {
+        const std::string actual = preorder_and_postorder(inputs[i]);
 
-        if (result == tc.expected) {
+        if (expected_outputs[i] == actual) {
             std::cout << "Test Case " << (i + 1) << ": Passed!\n";
         } else {
             std::cout << "Test Case " << (i + 1) << ": Failed! "
-                      << "Expected " << tc.expected << ", got " << result << '\n';
+                      << "Expected " << expected_outputs[i] << ", got " << actual << '\n';
         }
     }
 
