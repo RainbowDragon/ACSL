@@ -56,33 +56,23 @@ std::string find_odd_even_max(int fib_number) {
 }
 
 int main() {
-    struct TestCase {
-        int fib_number;
-        std::string expected;
+    const std::array<int, 10> inputs = {
+        8, 89, 610, 10946, 317811, 55, 1597, 832040, 9227465, 1836311903
     };
 
-    const std::array<TestCase, 10> test_cases = {{
-        {8, "2 1 4"},
-        {89, "5 1 35"},
-        {610, "4 4 210"},
-        {10946, "8 3 3003"},
-        {317811, "3 11 77520"},
-        {55, "3 2 21"},
-        {1597, "5 4 495"},
-        {832040, "4 11 203490"},
-        {9227465, "9 9 2042975"},
-        {1836311903, "7 16 354817320"},
-    }};
+    const std::array<std::string, 10> expected_outputs = {
+        "2 1 4", "5 1 35", "4 4 210", "8 3 3003", "3 11 77520",
+        "3 2 21", "5 4 495", "4 11 203490", "9 9 2042975", "7 16 354817320",
+    };
 
-    for (std::size_t i = 0; i < test_cases.size(); ++i) {
-        const auto& tc = test_cases[i];
-        std::string result = find_odd_even_max(tc.fib_number);
+    for (std::size_t i = 0; i < inputs.size(); ++i) {
+        std::string actual = find_odd_even_max(inputs[i]);
 
-        if (result == tc.expected) {
+        if (expected_outputs[i] == actual) {
             std::cout << "Test Case " << (i + 1) << ": Passed!\n";
         } else {
             std::cout << "Test Case " << (i + 1) << ": Failed! "
-                      << "Expected " << tc.expected << ", got " << result << '\n';
+                      << "Expected " << expected_outputs[i] << ", got " << actual << '\n';
         }
     }
 

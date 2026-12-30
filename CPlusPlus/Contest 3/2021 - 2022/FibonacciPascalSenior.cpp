@@ -57,33 +57,22 @@ int count_unique_values(long long fib_number) {
 }
 
 int main() {
-    struct TestCase {
-        long long fib_number;
-        int expected;
+    const std::array<long long, 10> inputs = {
+        8, 89, 610, 10946, 317811, 55, 1597, 832040, 9227465, 1836311903
     };
 
-    const std::array<TestCase, 10> test_cases = {{
-        {8, 2},
-        {89, 8},
-        {610, 16},
-        {10946, 31},
-        {317811, 58},
-        {55, 6},
-        {1597, 21},
-        {832040, 67},
-        {9227465, 96},
-        {1836311903, 171},
-    }};
+    const std::array<int, 10> expected_outputs = {
+        2, 8, 16, 31, 58, 6, 21, 67, 96, 171
+    };
 
-    for (std::size_t i = 0; i < test_cases.size(); ++i) {
-        const auto& tc = test_cases[i];
-        int result = count_unique_values(tc.fib_number);
+    for (std::size_t i = 0; i < inputs.size(); ++i) {
+        int actual = count_unique_values(inputs[i]);
 
-        if (result == tc.expected) {
+        if (expected_outputs[i] == actual) {
             std::cout << "Test Case " << (i + 1) << ": Passed!\n";
         } else {
             std::cout << "Test Case " << (i + 1) << ": Failed! "
-                      << "Expected " << tc.expected << ", got " << result << '\n';
+                      << "Expected " << expected_outputs[i] << ", got " << actual << '\n';
         }
     }
 
