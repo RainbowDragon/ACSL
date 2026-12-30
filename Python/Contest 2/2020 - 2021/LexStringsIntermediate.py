@@ -1,6 +1,7 @@
 #
 # ACSL 2020-2021 - Contest 2 - Lex Strings - Intermediate Division
 #
+
 from itertools import groupby
 
 

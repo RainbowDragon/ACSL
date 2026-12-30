@@ -1,6 +1,7 @@
 #
 # ACSL 2025-2026 - Contest 2 - License Plates - Intermediate Division
 #
+
 import re
 
 

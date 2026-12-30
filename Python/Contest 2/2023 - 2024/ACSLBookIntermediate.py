@@ -1,6 +1,7 @@
 #
 # ACSL 2023-2024 - Contest 2 - ACSL Book - Intermediate Division
 #
+
 import re
 
 

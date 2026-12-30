@@ -1,6 +1,7 @@
 #
 # ACSL 2023-2024 - Contest 1 - ACSL Tiles - Senior Division
 #
+
 from collections import deque
 
 

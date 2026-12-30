@@ -1,6 +1,7 @@
 #
 # ACSL 2024-2025 - Contest 2 - Uno Duo - Senior Division
 #
+
 from collections import deque
 
 
