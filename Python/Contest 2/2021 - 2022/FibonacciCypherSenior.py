@@ -37,8 +37,20 @@ def fib_cypher(option, num1, num2, key, msg):
 
 if __name__ == "__main__":
     inputs = [
-        ("E", 3, 7, "h", "ACSL Sr-5 c2"),
-        ("E", 0, 1, "s", "Python Programming is easier than programming in Java."),
+        (
+            "E",
+            3,
+            7,
+            "h",
+            "ACSL Sr-5 c2",
+        ),
+        (
+            "E",
+            0,
+            1,
+            "s",
+            "Python Programming is easier than programming in Java.",
+        ),
         (
             "D",
             2,
@@ -46,7 +58,13 @@ if __name__ == "__main__":
             "j",
             "396 404 447 472 329 380 381 341 423 411 436 408 474 428 383 405 414 431 332 437 474 485 347 407 453 377 430 459 471 421 401 353 413 446 456 424 392 457 447 441 419 435 413 442 330",
         ),
-        ("E", 7, 10, "a", "Fibonacci Numbers are found in many places including the Mandelbrot Set."),
+        (
+            "E",
+            7,
+            10,
+            "a",
+            "Fibonacci Numbers are found in many places including the Mandelbrot Set.",
+        ),
         (
             "D",
             6,
@@ -54,7 +72,13 @@ if __name__ == "__main__":
             "z",
             "379 479 341 447 448 329 381 397 402 402 395 462 404 383 425 434 446 383 469 468 405 464 408 449 433 329 390 425 429 395 446 420 449 368 417 397 363 363 395 429 443 383 464 395 446 344 408 458 445 431 335 367 402 394 475 419 391",
         ),
-        ("E", 1, 2, "a", "Fibonacci cyphers are fun to encode and decode."),
+        (
+            "E",
+            1,
+            2,
+            "a",
+            "Fibonacci cyphers are fun to encode and decode.",
+        ),
         (
             "D",
             4,
@@ -69,7 +93,13 @@ if __name__ == "__main__":
             "p",
             "434 403 409 430 421 401 323 397 342 466 392 398 463 403 424 359 429 454 353 465 413 410 362 426 453 332 425 431 419 377 418 405 466 473 362 462 414 427 430 444 434 377 427 463 471 444 470 415 417 459 400 416 427 385",
         ),
-        ("E", 16, 9, "l", "What happens when the first number is greater than the second?"),
+        (
+            "E",
+            16,
+            9,
+            "l",
+            "What happens when the first number is greater than the second?",
+        ),
         (
             "D",
             11,
