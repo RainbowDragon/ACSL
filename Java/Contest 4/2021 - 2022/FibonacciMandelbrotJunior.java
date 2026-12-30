@@ -32,7 +32,7 @@ public class FibonacciMandelbrotJunior {
     }
 
     public static void main(String[] args) {
-        double[][] input = {
+        double[][] inputs = {
             {0.3, -0.67},
             {2.0, -0.3},
             {-0.5, 0.56},
@@ -45,7 +45,7 @@ public class FibonacciMandelbrotJunior {
             {-0.053, 0.0}
         };
 
-        String[] output = {
+        String[] expectedOutputs = {
             "0.817",
             "ESCAPES 2",
             "0.018",
@@ -58,12 +58,12 @@ public class FibonacciMandelbrotJunior {
             "0.050"
         };
 
-        for (int i = 0; i < input.length; i++) {
-            String result = absResult(input[i][0], input[i][1]);
-            if (output[i].equals(result)) {
+        for (int i = 0; i < inputs.length; i++) {
+            String actual = absResult(inputs[i][0], inputs[i][1]);
+            if (expectedOutputs[i].equals(actual)) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }

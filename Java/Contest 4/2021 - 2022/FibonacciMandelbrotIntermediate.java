@@ -1,9 +1,9 @@
-import java.util.ArrayList;
-import java.util.List;
-
 /**
  * ACSL 2021-2022 - Contest 4 - Fibonacci & Mandelbrot - Intermediate Division
  */
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class FibonacciMandelbrotIntermediate {
 
@@ -70,7 +70,7 @@ public class FibonacciMandelbrotIntermediate {
     }
 
     public static void main(String[] args) {
-        double[][] input = {
+        double[][] inputs = {
             {-0.1, 0.75},
             {2.0, -0.3},
             {-0.5, 0.56},
@@ -83,7 +83,7 @@ public class FibonacciMandelbrotIntermediate {
             {0.26, -0.02}
         };
 
-        String[] output = {
+        String[] expectedOutputs = {
             "3",
             "ESCAPES 2",
             "5",
@@ -96,12 +96,12 @@ public class FibonacciMandelbrotIntermediate {
             "1"
         };
 
-        for (int i = 0; i < input.length; i++) {
-            String result = cycleLength(input[i][0], input[i][1]);
-            if (output[i].equals(result)) {
+        for (int i = 0; i < inputs.length; i++) {
+            String actual = cycleLength(inputs[i][0], inputs[i][1]);
+            if (expectedOutputs[i].equals(actual)) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %s, got %s%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }

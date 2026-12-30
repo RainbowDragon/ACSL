@@ -1,11 +1,11 @@
+/**
+ * ACSL 2021-2022 - Contest 4 - Fibonacci & Mandelbrot - Senior Division
+ */
+
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-
-/**
- * ACSL 2021-2022 - Contest 4 - Fibonacci & Mandelbrot - Senior Division
- */
 
 public class FibonacciMandelbrotSenior {
 
@@ -115,7 +115,7 @@ public class FibonacciMandelbrotSenior {
     }
 
     public static void main(String[] args) {
-        double[][] input = {
+        double[][] inputs = {
             {0.1, 0.2, 0.4, 0.35, 0.075},
             {-0.1, -0.1, 0.0, 0.1, 0.05},
             {-2.5, -1.0, -2.0, 0.0, 0.05},
@@ -128,16 +128,27 @@ public class FibonacciMandelbrotSenior {
             {-0.375, -0.1, 0.075, 0.5, 0.025}
         };
 
-        int[] output = {9, 15, 1, 222, 34, 30, 127, 764, 388, 456};
+        int[] expectedOutputs = {
+            9,
+            15,
+            1,
+            222,
+            34,
+            30,
+            127,
+            764,
+            388,
+            456
+        };
 
-        for (int i = 0; i < input.length; i++) {
-            int result = numFibonacciCycles(
-                input[i][0], input[i][1], input[i][2], input[i][3], input[i][4]
+        for (int i = 0; i < inputs.length; i++) {
+            int actual = numFibonacciCycles(
+                inputs[i][0], inputs[i][1], inputs[i][2], inputs[i][3], inputs[i][4]
             );
-            if (output[i] == result) {
+            if (expectedOutputs[i] == actual) {
                 System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %d, got %d%n", i + 1, output[i], result);
+                System.out.printf("Test Case %d: Failed! Expected %d, got %d%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }
