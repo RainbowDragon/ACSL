@@ -58,23 +58,45 @@ int count_unique_values(long long fib_number) {
 
 int main() {
     const std::array<long long, 10> inputs = {
-        8, 89, 610, 10946, 317811, 55, 1597, 832040, 9227465, 1836311903
+        8,
+        89,
+        610,
+        10946,
+        317811,
+        55,
+        1597,
+        832040,
+        9227465,
+        1836311903,
     };
 
     const std::array<int, 10> expected_outputs = {
-        2, 8, 16, 31, 58, 6, 21, 67, 96, 171
+        2,
+        8,
+        16,
+        31,
+        58,
+        6,
+        21,
+        67,
+        96,
+        171,
     };
 
+    std::size_t passed = 0;
     for (std::size_t i = 0; i < inputs.size(); ++i) {
         int actual = count_unique_values(inputs[i]);
 
         if (expected_outputs[i] == actual) {
+            ++passed;
             std::cout << "Test Case " << (i + 1) << ": Passed!\n";
         } else {
             std::cout << "Test Case " << (i + 1) << ": Failed! "
                       << "Expected " << expected_outputs[i] << ", got " << actual << '\n';
         }
     }
+
+    std::cout << "Summary: " << passed << "/" << inputs.size() << " passed.\n";
 
     return 0;
 }

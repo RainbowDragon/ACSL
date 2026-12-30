@@ -47,7 +47,16 @@ std::string print_numbers(int fib_number) {
 
 int main() {
     const std::array<int, 10> inputs = {
-        8, 89, 610, 10946, 317811, 2, 55, 1597, 17711, 832040
+        8,
+        89,
+        610,
+        10946,
+        317811,
+        2,
+        55,
+        1597,
+        17711,
+        832040,
     };
 
     const std::array<std::string, 10> expected_outputs = {
@@ -63,16 +72,20 @@ int main() {
         "1 28 351 2600 12650 42504 100947 170544 203490 167960 92378 31824 6188 560 15",
     };
 
+    std::size_t passed = 0;
     for (std::size_t i = 0; i < inputs.size(); ++i) {
         std::string actual = print_numbers(inputs[i]);
 
         if (expected_outputs[i] == actual) {
+            ++passed;
             std::cout << "Test Case " << (i + 1) << ": Passed!\n";
         } else {
             std::cout << "Test Case " << (i + 1) << ": Failed! "
                       << "Expected " << expected_outputs[i] << ", got " << actual << '\n';
         }
     }
+
+    std::cout << "Summary: " << passed << "/" << inputs.size() << " passed.\n";
 
     return 0;
 }
