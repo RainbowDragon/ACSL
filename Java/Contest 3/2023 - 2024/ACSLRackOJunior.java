@@ -109,7 +109,7 @@ public class ACSLRackOJunior {
     }
 
     public static void main(String[] args) {
-        String[][] testInput = {
+        String[][] inputs = {
             {"10", "60", "40 35 20 56 32 58 42 17 45 34", "31 44 10 28 19 46 7 37 16 2"},
             {"15", "90", "15 56 38 9 28 17 46 51 7 53 65 70 74 84 47", "45 73 52 54 16 21 44 40 68 30 20 87"},
             {"8", "100", "6 13 47 62 32 70 76 12", "3 67 80 10 39 44 2 43 40 85 21 33 4 52"},
@@ -121,19 +121,20 @@ public class ACSLRackOJunior {
             {"15", "60", "2 10 13 19 20 26 30 34 39 41 47 48 52 58 60", "9 31 50 59 1"},
             {"10", "75", "70 65 60 55 50 45 40 35 30 10", "44 8 15 46 23 72 3 68 53 37 75 39"}
         };
-        int[] testOutput = {326, 772, 421, 775, 0, 713, 0, 285, 499, 411};
 
-        for (int i = 0; i < testInput.length; i++) {
+        int[] expectedOutputs = {326, 772, 421, 775, 0, 713, 0, 285, 499, 411};
+
+        for (int i = 0; i < inputs.length; i++) {
             int actual = playRackO(
-                Integer.parseInt(testInput[i][0]),
-                Integer.parseInt(testInput[i][1]),
-                testInput[i][2],
-                testInput[i][3]
+                Integer.parseInt(inputs[i][0]),
+                Integer.parseInt(inputs[i][1]),
+                inputs[i][2],
+                inputs[i][3]
             );
-            if (actual == testOutput[i]) {
-                System.out.printf("Test Case %d: Passed!%n", i);
+            if (expectedOutputs[i] == actual) {
+                System.out.printf("Test Case %d: Passed!%n", i + 1);
             } else {
-                System.out.printf("Test Case %d: Failed! Expected %d, got %d%n", i, testOutput[i], actual);
+                System.out.printf("Test Case %d: Failed! Expected %d, got %d%n", i + 1, expectedOutputs[i], actual);
             }
         }
     }
